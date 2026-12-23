@@ -132,12 +132,16 @@
     };
     document.getElementById("src-label").textContent = `${SOURCE_META.sourceName} • ${SOURCE_META.sourceType}`;
 
-    const returnUrl = urlP.get("return") || "https://yeskpn.in";
+    const returnUrl = urlP.get("return") || "";
     document.getElementById("back-btn").onclick = () => {
-      if (window.history.length > 1 && document.referrer) {
+      if (window.history.length > 1) {
         window.history.back();
-      } else {
+      } else if (returnUrl) {
         window.location.href = returnUrl;
+      } else if (window.opener && !window.opener.closed) {
+        window.close();
+      } else {
+        window.location.href = "https://yeskpn.in";
       }
     };
 

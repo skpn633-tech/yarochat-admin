@@ -396,7 +396,7 @@
       <div class="drawer-stage">
         <div id="drawer-root" class="drawer-view">
           <button class="drawer-row" data-sub="sources" type="button"><div><strong>🔗 Sites &amp; APK Links</strong><small>Add source names, copy link, no HTML edit</small></div><span>›</span></button>
-          <button class="drawer-row" data-sub="notify" type="button"><div><strong>🔔 Notifications &amp; Ringtone</strong><small>YaroChat voice, 10 tones, source/phone rules</small></div><span>›</span></button>
+          <button class="drawer-row" data-sub="notify" type="button"><div><strong>🔔 Notifications &amp; Ringtone</strong><small>YaroChat voice, 10 tones, repeat 1/2/3 times</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="privacy" type="button"><div><strong>🔐 Privacy &amp; PIN</strong><small>App lock, hide details</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="chat" type="button"><div><strong>💬 Chat &amp; Language</strong><small>Hindi / English, Enter to send</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="payment" type="button"><div><strong>💳 Payment QR Defaults</strong><small>UPI / Account / IFSC</small></div><span>›</span></button>
@@ -450,7 +450,7 @@
     const defaults = {
       lang: "hi", sound: true, speakSource: true, enterSend: true, hideOwnerIdentity: true,
       upi: "", acc: "", ifsc: "", lastQrUrl: "",
-      ringtoneName: "", toneId: "voice_child", voiceText: "YaroChat",
+      ringtoneName: "", toneId: "voice_child", voiceText: "YaroChat", alertRepeat: 1,
       sourceProfiles: { "yeskpn.in": { label: "yeskpn.in", type: "website" } },
       sourceTones: {}, phoneTones: {}
     };
@@ -458,6 +458,7 @@
     settings.sourceProfiles = settings.sourceProfiles || {};
     settings.sourceTones = settings.sourceTones || {};
     settings.phoneTones = settings.phoneTones || {};
+    settings.alertRepeat = Number(settings.alertRepeat || 1);
     const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     const maskPhoneText = (txt) => String(txt || "").replace(/(\+?\d[\d\s-]{8,}\d)/g, "••••••");
     const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
@@ -528,8 +529,7 @@
     }
 
     let ringAudioEl = null;
-    async function playBell(forcePreview = false, ctxInfo = {}) {
-      if (!settings.sound && !forcePreview) return;
+    async function playBellOnce(ctxInfo = {}) {
       const tid = pickToneForContext(ctxInfo);
       if (tid === "custom") {
         const custom = await getCustomRingtone();
@@ -559,6 +559,22 @@
       playSynthSeq(patterns[tid] || patterns.tone_1);
     }
 
+    let alertTimerIds = [];
+    async function playBell(forcePreview = false, ctxInfo = {}) {
+      if (!settings.sound && !forcePreview) return;
+      alertTimerIds.forEach((id) => clearTimeout(id));
+      alertTimerIds = [];
+      const repeatCount = Math.min(3, Math.max(1, Number(settings.alertRepeat || 1)));
+      for (let i = 0; i < repeatCount; i++) {
+        if (i === 0) {
+          playBellOnce(ctxInfo);
+        } else {
+          const tid = setTimeout(() => playBellOnce(ctxInfo), i * 1600);
+          alertTimerIds.push(tid);
+        }
+      }
+    }
+
     const loginScreen = document.getElementById("login-screen"), pinScreen = document.getElementById("pin-screen"), appEl = document.getElementById("app");
     const roomsEl = document.getElementById("rooms"), msgsEl = document.getElementById("messages"), replyInput = document.getElementById("reply-input");
     const pinInput = document.getElementById("pin-input"), pinStatus = document.getElementById("pin-status");
@@ -571,6 +587,8 @@
     let currentRoom = "support_general", currentMsgsRef = null, pendingPayload = null, pinUnlocked = false;
     let mediaRecorder = null, audioChunks = [], isRecording = false, recInterval = null, recSec = 0, lastQrUrl = settings.lastQrUrl || "";
     let selectMode = false, roomsListenerAttached = false, lastRoomsData = {};
+    let roomsInitialized = false;
+    const roomLastVisitorTs = {};
     const selectedKeys = new Set(), rowNodes = new Map();
 
     const isMobileView = () => window.matchMedia("(max-width: 780px)").matches;
@@ -798,10 +816,30 @@
         } else if (sub === "notify") {
           drawerTitle.textContent = "Notifications & Ringtone";
           const opts = BUILTIN_TONES.map((t) => `<option value="${t.id}" ${settings.toneId === t.id ? "selected" : ""}>${t.label}</option>`).join("");
-          drawerSub.innerHTML = `<div class="toggle-row"><span>Ring / Voice alert ON</span><input type="checkbox" id="t-snd" ${settings.sound ? "checked" : ""} /></div><div class="toggle-row"><span>Speak Source Name (Site/APK)</span><input type="checkbox" id="t-src" ${settings.speakSource ? "checked" : ""} /></div><div class="box-card"><label class="tone-label">Default Tone</label><select id="rt-select" class="tone-select">${opts}</select><label class="tone-label">Voice Text</label><input id="rt-vtext" class="tone-select" value="${settings.voiceText || "YaroChat"}" /><div style="font-size:12px;margin-bottom:8px;">Custom File: <b id="rt-name">${settings.ringtoneName || "None"}</b></div><button class="btn" id="rt-test" type="button">▶️ Test / सुनें</button><button class="btn btn-secondary" id="rt-pick" type="button">🔄 Update Ringtone (मोबाइल से)</button></div><div class="box-card"><label class="tone-label">🌐 Site / APK Specific Ringtone</label><input id="src-name-inp" class="tone-select" placeholder="Source नाम" /><select id="src-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="src-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Source Tone</button><div id="src-rules-list"></div></div><div class="box-card"><label class="tone-label">📞 Number Specific Ringtone</label><input id="ph-tone-inp" class="tone-select" placeholder="10 अंक का नंबर" /><select id="ph-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="ph-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Number Tone</button><div id="ph-rules-list"></div></div>`;
+          drawerSub.innerHTML = `
+            <div class="toggle-row"><span>Ring / Voice alert ON</span><input type="checkbox" id="t-snd" ${settings.sound ? "checked" : ""} /></div>
+            <div class="toggle-row"><span>Speak Source Name (Site/APK)</span><input type="checkbox" id="t-src" ${settings.speakSource ? "checked" : ""} /></div>
+            <div class="box-card">
+              <label class="tone-label">Default Tone</label>
+              <select id="rt-select" class="tone-select">${opts}</select>
+              <label class="tone-label">मैसेज आने पर कितनी बार बजे?</label>
+              <select id="rt-repeat" class="tone-select">
+                <option value="1" ${Number(settings.alertRepeat) === 1 ? "selected" : ""}>1 बार बजे</option>
+                <option value="2" ${Number(settings.alertRepeat) === 2 ? "selected" : ""}>2 बार बजे</option>
+                <option value="3" ${Number(settings.alertRepeat) === 3 ? "selected" : ""}>3 बार बजे</option>
+              </select>
+              <label class="tone-label">Voice Text</label>
+              <input id="rt-vtext" class="tone-select" value="${settings.voiceText || "YaroChat"}" />
+              <div style="font-size:12px;margin-bottom:8px;">Custom File: <b id="rt-name">${settings.ringtoneName || "None"}</b></div>
+              <button class="btn" id="rt-test" type="button">▶️ Test / सुनें</button>
+              <button class="btn btn-secondary" id="rt-pick" type="button">🔄 Update Ringtone (मोबाइल से)</button>
+            </div>
+            <div class="box-card"><label class="tone-label">🌐 Site / APK Specific Ringtone</label><input id="src-name-inp" class="tone-select" placeholder="Source नाम" /><select id="src-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="src-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Source Tone</button><div id="src-rules-list"></div></div>
+            <div class="box-card"><label class="tone-label">📞 Number Specific Ringtone</label><input id="ph-tone-inp" class="tone-select" placeholder="10 अंक का नंबर" /><select id="ph-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="ph-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Number Tone</button><div id="ph-rules-list"></div></div>`;
           document.getElementById("t-snd").onchange = (e) => { settings.sound = e.target.checked; saveSettings(); if (settings.sound) playBell(true, { sourceName: currentRoom }); };
           document.getElementById("t-src").onchange = (e) => { settings.speakSource = e.target.checked; saveSettings(); };
           document.getElementById("rt-select").onchange = (e) => { settings.toneId = e.target.value; saveSettings(); playBell(true, { sourceName: "yeskpn.in" }); };
+          document.getElementById("rt-repeat").onchange = (e) => { settings.alertRepeat = Number(e.target.value || 1); saveSettings(); };
           document.getElementById("rt-vtext").onchange = (e) => { settings.voiceText = e.target.value.trim() || "YaroChat"; saveSettings(); };
           document.getElementById("rt-pick").onclick = () => ringtoneInput.click();
           document.getElementById("rt-test").onclick = () => playBell(true, { sourceName: "yeskpn.in" });
@@ -965,7 +1003,34 @@
       });
     }
 
-    function loadRooms() { if (roomsListenerAttached) return; roomsListenerAttached = true; db.ref("chats").on("value", (snap) => { lastRoomsData = snap.val() || {}; renderRoomsList(lastRoomsData); }); }
+    function loadRooms() {
+      if (roomsListenerAttached) return;
+      roomsListenerAttached = true;
+      db.ref("chats").on("value", (snap) => {
+        const data = snap.val() || {};
+        lastRoomsData = data;
+        // सिर्फ़ सचमुच नया विज़िटर मैसेज आने पर ही आवाज़ बजे (क्लिक करने पर नहीं)
+        if (roomsInitialized) {
+          for (const [id, roomData] of Object.entries(data)) {
+            const latestVisitorTs = getLastVisitorMsgTime(roomData);
+            const prevTs = Number(roomLastVisitorTs[id] || 0);
+            if (latestVisitorTs > prevTs) {
+              roomLastVisitorTs[id] = latestVisitorTs;
+              const rMeta = roomData?.meta || {};
+              const srcInfo = detectSourceInfo(id, rMeta, roomData?.messages || {});
+              playBell(false, { sourceName: srcInfo.sourceName, phone: rMeta.visitorPhone || "" });
+              break;
+            }
+          }
+        } else {
+          for (const [id, roomData] of Object.entries(data)) {
+            roomLastVisitorTs[id] = getLastVisitorMsgTime(roomData);
+          }
+          roomsInitialized = true;
+        }
+        renderRoomsList(lastRoomsData);
+      });
+    }
 
     function selectRoom(roomId, openOnMobile = false) {
       currentRoom = roomId; exitSelectMode(); markRoomSeen(roomId, Date.now());
@@ -979,9 +1044,8 @@
       document.getElementById("admin-info").textContent = `${cSrc.badgeText} • क्लिक करके नंबर देखें`;
 
       if (currentMsgsRef) currentMsgsRef.off();
-      msgsEl.innerHTML = ""; rowNodes.clear(); let ready = false;
+      msgsEl.innerHTML = ""; rowNodes.clear();
       currentMsgsRef = db.ref(`chats/${roomId}/messages`).limitToLast(100);
-      currentMsgsRef.once("value", () => (ready = true));
       currentMsgsRef.on("child_added", (snap) => {
         const m = snap.val(), key = snap.key; if (!m || !key) return;
         const row = document.createElement("div"); row.className = `msg-row ${m.senderRole === "admin" ? "admin" : "visitor"}`;
@@ -1001,11 +1065,7 @@
         const sm = document.createElement("small"); const mSrc = m.sourceName || m.sourceSite || "";
         sm.textContent = `${m.senderRole === "admin" ? (settings.hideOwnerIdentity ? "yeskpn.in" : "Admin") : "Visitor"}${mSrc ? ` (${mSrc})` : ""} • ${m.createdAt ? new Date(m.createdAt).toLocaleTimeString() : ""}`;
         div.appendChild(sm); row.append(chk, div); rowNodes.set(key, row); msgsEl.appendChild(row); msgsEl.scrollTop = msgsEl.scrollHeight;
-        if (ready && m.senderRole !== "admin") {
-          markRoomSeen(roomId, m.createdAt || Date.now());
-          const rMeta = lastRoomsData[roomId]?.meta || {}, srcInfo = detectSourceInfo(roomId, rMeta, lastRoomsData[roomId]?.messages || {});
-          playBell(false, { sourceName: m.sourceName || srcInfo.sourceName, phone: m.visitorPhone || rMeta.visitorPhone || "" });
-        }
+        if (m.senderRole !== "admin") markRoomSeen(roomId, m.createdAt || Date.now());
       });
       currentMsgsRef.on("child_removed", (snap) => { const key = snap.key; selectedKeys.delete(key); rowNodes.get(key)?.remove(); rowNodes.delete(key); updateSelectBar(); });
     }
