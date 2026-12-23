@@ -22,7 +22,7 @@
       box-shadow: 0 18px 40px rgba(21,107,59,0.16); text-align: center;
     }
     .logo-badge { width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 50%; object-fit: cover; display: block; }
-    .btn { width: 100%; border: none; border-radius: 12px; padding: 12px 16px; background: #156B3B; color: #FFF; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .btn { width: 100%; border: none; border-radius: 12px; padding: 11px 15px; background: #156B3B; color: #FFF; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn:hover { background: #10552E; }
     .btn-secondary { background: #E9F6E3; color: #156B3B; border: 1px solid #B7D5BE; margin-top: 8px; }
     .btn-link { background: transparent; color: #156B3B; border: none; margin-top: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; }
@@ -31,19 +31,25 @@
     #app { display: none; width: 100%; height: 100vh; flex-direction: column; overflow: hidden; }
     header {
       position: relative; background: linear-gradient(90deg, #156B3B, #1D8348); color: #FFF;
-      padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 60; flex-shrink: 0;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 60; flex-shrink: 0;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .header-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    header .sub { font-size: 12px; color: #DFF7C2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    #mobile-back-btn {
+      display: none; border: none; background: rgba(255,255,255,0.18); color: #FFF;
+      border-radius: 50%; width: 34px; height: 34px; font-size: 18px; cursor: pointer; flex-shrink: 0;
+    }
+    .header-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #E9F6E3; color: #156B3B; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+    .hdr-title-box { min-width: 0; }
+    .hdr-title-box strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header .sub { font-size: 11px; color: #DFF7C2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .hdr-chip {
       background: rgba(255,255,255,0.16); color: #FFF; border: 1px solid rgba(255,255,255,0.32);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
     .more-btn {
       background: rgba(255,255,255,0.16); color: #FFF; border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 20px;
+      border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 20px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
@@ -69,17 +75,35 @@
     .menu-sep { height: 1px; background: #E6EFE9; margin: 4px 0; }
     .menu-tag { font-size: 11px; background: #DCE7DF; color: #156B3B; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
 
-    .workspace { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 0; width: 100%; overflow: hidden; position: relative; }
-    aside { background: #FFFFFF; border-right: 1px solid #DCE7DF; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    .workspace { flex: 1; display: grid; grid-template-columns: 320px minmax(0, 1fr); min-height: 0; width: 100%; overflow: hidden; position: relative; }
+    aside { background: #FFFFFF; border-right: 1px solid #DCE7DF; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
     .room-create { padding: 10px; border-bottom: 1px solid #E6EFE9; display: flex; gap: 6px; }
     .room-create input { flex: 1; min-width: 0; border: 1px solid #C8D7CD; border-radius: 9px; padding: 8px 10px; font-size: 13px; }
     .room-create button { border: none; border-radius: 9px; background: #7CC427; color: #102614; font-weight: 700; padding: 0 13px; cursor: pointer; font-size: 16px; }
+    .room-filter { padding: 6px 10px; border-bottom: 1px solid #E6EFE9; background: #F7FAF8; }
+    .room-filter select { width: 100%; border: 1px solid #C8D7CD; border-radius: 8px; padding: 6px 8px; font-size: 12px; background: #FFF; }
     #rooms { flex: 1; overflow-y: auto; }
-    .room-item { padding: 11px 12px; border-bottom: 1px solid #F0F5F2; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .room-item { padding: 11px 12px; border-bottom: 1px solid #F0F5F2; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .room-item.active { background: #E9F6E3; border-left: 4px solid #156B3B; }
-    .room-item strong { display: block; font-size: 14px; }
-    .room-item small { color: #56685E; font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
-    .room-more { border: none; background: transparent; color: #54656F; border-radius: 6px; padding: 3px 6px; cursor: pointer; font-size: 15px; }
+    .room-item.unread { background: #F0F7FF; }
+    .room-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #E8F5E9; color: #156B3B; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .room-item .room-info { min-width: 0; flex: 1; }
+    .room-item .room-title-row { display: flex; align-items: center; gap: 6px; }
+    .room-item strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .room-item small { color: #56685E; font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .room-item.unread small { color: #0B5ED7; font-weight: 600; }
+    .src-badge {
+      display: inline-block; margin-top: 4px; padding: 1px 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; background: #E8F5E9; color: #156B3B; border: 1px solid #C8E6C9;
+    }
+    .src-badge.app { background: #E3F2FD; color: #0D47A1; border-color: #BBDEFB; }
+    .unread-tick {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #1A73E8; color: #FFFFFF; font-size: 11px; font-weight: 700;
+      flex-shrink: 0; box-shadow: 0 1px 3px rgba(26,115,232,0.4);
+    }
+    .room-more { border: none; background: transparent; color: #54656F; border-radius: 6px; padding: 3px 6px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
     .room-more:hover { background: rgba(0,0,0,0.06); }
 
     main {
@@ -94,7 +118,7 @@
     .msg-row.visitor { justify-content: flex-start; }
     .msg-check { display: none; margin-top: 12px; width: 18px; height: 18px; accent-color: #156B3B; cursor: pointer; flex-shrink: 0; }
     .select-mode .msg-check { display: inline-block; }
-    .msg { position: relative; max-width: min(72%, 520px); padding: 9px 28px 9px 12px; border-radius: 12px; font-size: 14px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); user-select: text; -webkit-user-select: text; }
+    .msg { position: relative; max-width: min(78%, 520px); padding: 9px 28px 9px 12px; border-radius: 12px; font-size: 14px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); user-select: text; -webkit-user-select: text; }
     .msg.admin { background: #D9FDD3; color: #111B21; border-top-right-radius: 3px; }
     .msg.visitor { background: #FFFFFF; color: #111B21; border-top-left-radius: 3px; }
     .msg-del-one { position: absolute; top: 4px; right: 4px; border: none; background: transparent; color: #54656F; font-size: 12px; cursor: pointer; opacity: 0.65; padding: 2px 5px; border-radius: 6px; user-select: none; }
@@ -125,7 +149,7 @@
 
     #settings-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.28); display: none; z-index: 145; }
     #settings-backdrop.open { display: block; }
-    #settings-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 370px; max-width: 96vw; background: #FFFFFF; box-shadow: -14px 0 40px rgba(0,0,0,0.22); display: flex; flex-direction: column; overflow: hidden; }
+    #settings-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 410px; max-width: 96vw; background: #FFFFFF; box-shadow: -14px 0 40px rgba(0,0,0,0.22); display: flex; flex-direction: column; overflow: hidden; }
     .drawer-head { background: #156B3B; color: #FFF; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .drawer-head h3 { margin: 0; font-size: 16px; }
     .drawer-stage { position: relative; flex: 1; overflow: hidden; }
@@ -135,6 +159,12 @@
     .drawer-row:hover { background: #F4F9F5; }
     .drawer-row small { display: block; color: #56685E; font-size: 12px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #EEF3F0; font-size: 14px; }
+    .box-card { margin-top: 10px; padding: 12px; border: 1px solid #DCE7DF; border-radius: 12px; background: #F7FAF8; }
+    .tone-select { width: 100%; border: 1px solid #B7D5BE; border-radius: 9px; padding: 8px 10px; font-size: 13px; margin-bottom: 8px; background: #FFF; }
+    .tone-label { display: block; font-size: 12px; color: #56685E; margin: 8px 0 4px; font-weight: 600; }
+    .rule-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: #FFF; border: 1px solid #DCE7DF; border-radius: 9px; padding: 7px 9px; margin-top: 6px; font-size: 12px; }
+    .rule-del { border: none; background: #FEE4E2; color: #B42318; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-weight: 700; }
+    .copy-box { width: 100%; font-size: 11px; border: 1px dashed #9AC2A7; border-radius: 8px; padding: 8px; background: #FFF; color: #16201A; margin-top: 6px; }
 
     .popover { position: absolute; bottom: 72px; z-index: 40; display: none; background: #202C33; color: #E9EDEF; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
     #emoji-popover { left: 16px; width: 320px; max-width: calc(100% - 32px); padding: 10px; }
@@ -153,9 +183,9 @@
     #media-preview-bar audio { height: 32px; max-width: 210px; display: none; }
     #remove-media-btn { margin-left: auto; border: none; background: #FFF; color: #B42318; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-weight: 600; }
 
-    #reply-form { background: #F0F2F5; border-top: 1px solid #DCE7DF; padding: 9px 14px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0; }
-    .input-wrap { flex: 1; display: flex; align-items: center; gap: 6px; background: #FFF; border-radius: 24px; padding: 4px 10px; min-width: 0; }
-    .icon-btn { background: none; border: none; cursor: pointer; color: #54656F; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #reply-form { background: #F0F2F5; border-top: 1px solid #DCE7DF; padding: 9px 12px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0; }
+    .input-wrap { flex: 1; display: flex; align-items: center; gap: 4px; background: #FFF; border-radius: 24px; padding: 4px 8px; min-width: 0; }
+    .icon-btn { background: none; border: none; cursor: pointer; color: #54656F; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
     .icon-btn.recording { background: #FEE4E2; color: #D92D20; animation: pulse 1s infinite; }
     @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
@@ -163,14 +193,10 @@
     #rec-status { display: none; flex: 1; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; background: #FEF3F2; color: #B42318; font-size: 13px; font-weight: 600; min-width: 0; }
     #rec-status.active { display: inline-flex; }
     .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #D92D20; flex-shrink: 0; }
-    #reply-form button[type="submit"] { border: none; border-radius: 50%; background: #156B3B; color: #FFF; width: 44px; height: 44px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #reply-form button[type="submit"] { border: none; border-radius: 50%; background: #156B3B; color: #FFF; width: 42px; height: 42px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     #reply-form button[type="submit"] svg { width: 20px; height: 20px; fill: currentColor; }
 
-    .ctx-menu {
-      position: fixed; display: none; min-width: 195px; background: #FFFFFF;
-      border: 1px solid #DCE7DF; border-radius: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.22);
-      padding: 5px 0; z-index: 210;
-    }
+    .ctx-menu { position: fixed; display: none; min-width: 195px; background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.22); padding: 5px 0; z-index: 210; }
     .ctx-menu.open { display: block; }
     .ctx-menu button { width: 100%; border: none; background: transparent; padding: 9px 14px; text-align: left; font-size: 13px; cursor: pointer; color: #16201A; }
     .ctx-menu button:hover { background: #E9F6E3; }
@@ -183,7 +209,17 @@
     .modal-actions button { border: none; border-radius: 10px; padding: 9px 13px; font-weight: 600; cursor: pointer; }
     .btn-cancel { background: #E9EDEF; color: #202C33; }
     .btn-ok { background: #156B3B; color: #FFF; }
-    @media (max-width: 780px) { .workspace { grid-template-columns: 1fr; grid-template-rows: 165px minmax(0, 1fr); } }
+
+    /* WhatsApp-like Mobile View */
+    @media (max-width: 780px) {
+      .workspace { grid-template-columns: 1fr; }
+      #app.mobile-chat-open aside { display: none; }
+      #app.mobile-chat-open main { display: flex; }
+      #app:not(.mobile-chat-open) aside { display: flex; width: 100%; height: 100%; }
+      #app:not(.mobile-chat-open) main { display: none; }
+      #app.mobile-chat-open #mobile-back-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .hdr-chip { padding: 6px 8px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -213,8 +249,9 @@
   <div id="app">
     <header>
       <div class="brand-wrap">
-        <img src="./yarochat-192.png" alt="YaroChat" class="header-logo" />
-        <div>
+        <button id="mobile-back-btn" type="button" title="Chats List">←</button>
+        <div id="header-avatar" class="header-avatar"><img src="./yarochat-192.png" alt="YaroChat" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" /></div>
+        <div class="hdr-title-box">
           <strong id="active-room-title">YaroChat</strong>
           <div class="sub" id="admin-info">yeskpn.in Support Desk</div>
         </div>
@@ -252,6 +289,13 @@
         <div class="room-create">
           <input id="new-room-input" type="text" placeholder="नया ग्रुप/रूम ID" />
           <button id="create-room-btn" type="button">+</button>
+        </div>
+        <div class="room-filter">
+          <select id="source-filter">
+            <option value="ALL">All Sources (Sites + Apps)</option>
+            <option value="TYPE:website">🌐 All Websites</option>
+            <option value="TYPE:app">📱 All Apps / APK</option>
+          </select>
         </div>
         <div id="rooms"></div>
       </aside>
@@ -306,6 +350,7 @@
           <input id="media-input" type="file" accept="image/*,video/*" style="display:none;" />
           <input id="camera-input" type="file" accept="image/*" capture="environment" style="display:none;" />
           <input id="audio-input" type="file" accept="audio/*" style="display:none;" />
+          <input id="ringtone-input" type="file" accept="audio/*" style="display:none;" />
           <div class="input-wrap">
             <button id="emoji-btn" class="icon-btn" type="button">😊</button>
             <button id="pin-btn" class="icon-btn" type="button" title="Attach">
@@ -334,9 +379,10 @@
       </div>
       <div class="drawer-stage">
         <div id="drawer-root" class="drawer-view">
+          <button class="drawer-row" data-sub="sources" type="button"><div><strong>🔗 Sites &amp; APK Links</strong><small>Add source names, copy link, no HTML edit</small></div><span>›</span></button>
+          <button class="drawer-row" data-sub="notify" type="button"><div><strong>🔔 Notifications &amp; Ringtone</strong><small>YaroChat voice, 10 tones, source/phone rules</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="privacy" type="button"><div><strong>🔐 Privacy &amp; PIN</strong><small>App lock, hide details</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="chat" type="button"><div><strong>💬 Chat &amp; Language</strong><small>Hindi / English, Enter to send</small></div><span>›</span></button>
-          <button class="drawer-row" data-sub="notify" type="button"><div><strong>🔔 Notifications</strong><small>Bell sound</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="payment" type="button"><div><strong>💳 Payment QR Defaults</strong><small>UPI / Account / IFSC</small></div><span>›</span></button>
         </div>
         <div id="drawer-sub" class="drawer-view hidden-right"></div>
@@ -352,8 +398,11 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const ADMIN_EMAIL = "digitalk43@gmail.com";
+    const VISITOR_CHAT_URL = "https://skpn633-tech.github.io/yarochat-admin/visitor-chat-faq.html";
     const PIN_KEY = "yc_pin_hash_v1";
-    const SETTINGS_KEY = "yc_settings_v2";
+    const SETTINGS_KEY = "yc_settings_v4";
+    const SEEN_KEY = "yc_seen_rooms_v1";
+    const RINGTONE_DB = "yc_ringtone_db_v1";
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
       authDomain: "yarochat-a5794.firebaseapp.com",
@@ -366,10 +415,138 @@
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth(), db = firebase.database();
 
-    const defaults = { lang: "hi", sound: true, enterSend: true, hideOwnerIdentity: true, upi: "", acc: "", ifsc: "", lastQrUrl: "" };
+    const BUILTIN_TONES = [
+      { id: "voice_child", label: "🗣️ YaroChat Voice (Cute/Kids Pitch)" },
+      { id: "voice_normal", label: "🗣️ YaroChat Voice (Normal)" },
+      { id: "tone_1", label: "1. Classic Bell" },
+      { id: "tone_2", label: "2. Sweet Ding" },
+      { id: "tone_3", label: "3. Double Chime" },
+      { id: "tone_4", label: "4. Soft Pop" },
+      { id: "tone_5", label: "5. Digital Ping" },
+      { id: "tone_6", label: "6. Rising Happy" },
+      { id: "tone_7", label: "7. Quick Pulse" },
+      { id: "tone_8", label: "8. Soft Whistle" },
+      { id: "tone_9", label: "9. Triple Drop" },
+      { id: "tone_10", label: "10. Warm Crystal" },
+      { id: "custom", label: "📱 Custom Uploaded Ringtone" }
+    ];
+
+    const defaults = {
+      lang: "hi", sound: true, speakSource: true, enterSend: true, hideOwnerIdentity: true,
+      upi: "", acc: "", ifsc: "", lastQrUrl: "",
+      ringtoneName: "", toneId: "voice_child", voiceText: "YaroChat",
+      sourceProfiles: { "yeskpn.in": { label: "yeskpn.in", type: "website" } },
+      sourceTones: {},
+      phoneTones: {}
+    };
     let settings = { ...defaults, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") };
+    settings.sourceProfiles = settings.sourceProfiles || {};
+    settings.sourceTones = settings.sourceTones || {};
+    settings.phoneTones = settings.phoneTones || {};
     const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     const maskPhoneText = (txt) => String(txt || "").replace(/(\+?\d[\d\s-]{8,}\d)/g, "••••••");
+    const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+
+    let seenRooms = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
+    const markRoomSeen = (roomId, ts = Date.now()) => {
+      if (!roomId) return;
+      seenRooms[roomId] = Math.max(Number(seenRooms[roomId] || 0), Number(ts || Date.now()));
+      localStorage.setItem(SEEN_KEY, JSON.stringify(seenRooms));
+    };
+
+    function openRingtoneDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(RINGTONE_DB, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("tones");
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveCustomRingtone(file) {
+      const idb = await openRingtoneDb();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction("tones", "readwrite");
+        tx.objectStore("tones").put({ name: file.name, type: file.type, blob: file }, "active");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function getCustomRingtone() {
+      try {
+        const idb = await openRingtoneDb();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction("tones", "readonly");
+          const req = tx.objectStore("tones").get("active");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch { return null; }
+    }
+
+    function playSynthSeq(notes) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let t = ctx.currentTime;
+        notes.forEach(([freq, dur, type = "sine", vol = 0.14]) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + dur + 0.02);
+          t += dur * 0.85;
+        });
+      } catch {}
+    }
+
+    function speakYaroChat(pitch = 1.0, rate = 1.0, sourceName = "") {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const base = settings.voiceText || "YaroChat";
+        const phrase = (settings.speakSource && sourceName) ? `${base}, ${sourceName}` : base;
+        const msg = new SpeechSynthesisUtterance(phrase);
+        msg.lang = "hi-IN"; msg.pitch = pitch; msg.rate = rate;
+        window.speechSynthesis.speak(msg);
+      } catch {}
+    }
+
+    function pickToneForContext({ sourceName = "", phone = "" } = {}) {
+      const pKey = normPhone(phone);
+      if (pKey && settings.phoneTones[pKey]) return settings.phoneTones[pKey];
+      if (sourceName && settings.sourceTones[sourceName]) return settings.sourceTones[sourceName];
+      return settings.toneId || "voice_child";
+    }
+
+    let ringAudioEl = null;
+    async function playBell(forcePreview = false, ctxInfo = {}) {
+      if (!settings.sound && !forcePreview) return;
+      const tid = pickToneForContext(ctxInfo);
+      if (tid === "custom") {
+        const custom = await getCustomRingtone();
+        if (custom && custom.blob) {
+          try {
+            if (ringAudioEl) ringAudioEl.pause();
+            const url = URL.createObjectURL(custom.blob);
+            ringAudioEl = new Audio(url); ringAudioEl.onended = () => URL.revokeObjectURL(url);
+            await ringAudioEl.play(); return;
+          } catch {}
+        }
+      }
+      if (tid === "voice_child") { playSynthSeq([[880, 0.11, "sine", 0.11], [1174, 0.14, "sine", 0.11]]); setTimeout(() => speakYaroChat(1.45, 1.05, ctxInfo.sourceName || ""), 140); return; }
+      if (tid === "voice_normal") { playSynthSeq([[659, 0.11, "triangle", 0.1]]); setTimeout(() => speakYaroChat(1.0, 1.0, ctxInfo.sourceName || ""), 120); return; }
+      const patterns = {
+        tone_1: [[880, 0.22, "triangle", 0.14], [587, 0.24, "triangle", 0.12]],
+        tone_2: [[1046, 0.18, "sine", 0.15], [1318, 0.25, "sine", 0.12]],
+        tone_3: [[784, 0.12, "sine", 0.14], [784, 0.12, "sine", 0.14], [1046, 0.22, "sine", 0.14]],
+        tone_4: [[523, 0.09, "sine", 0.16], [784, 0.12, "sine", 0.14]],
+        tone_5: [[1200, 0.08, "square", 0.06], [1500, 0.14, "square", 0.06]],
+        tone_6: [[523, 0.1, "sine", 0.12], [659, 0.1, "sine", 0.12], [784, 0.1, "sine", 0.12], [1046, 0.2, "sine", 0.14]],
+        tone_7: [[900, 0.08, "triangle", 0.15], [900, 0.08, "triangle", 0.15]],
+        tone_8: [[1100, 0.12, "sine", 0.12], [1480, 0.2, "sine", 0.1]],
+        tone_9: [[880, 0.09, "triangle", 0.14], [740, 0.09, "triangle", 0.14], [587, 0.18, "triangle", 0.12]],
+        tone_10: [[698, 0.18, "sine", 0.13], [880, 0.18, "sine", 0.13], [1396, 0.3, "sine", 0.11]]
+      };
+      playSynthSeq(patterns[tid] || patterns.tone_1);
+    }
 
     const loginScreen = document.getElementById("login-screen"), pinScreen = document.getElementById("pin-screen"), appEl = document.getElementById("app");
     const roomsEl = document.getElementById("rooms"), msgsEl = document.getElementById("messages"), replyInput = document.getElementById("reply-input");
@@ -378,47 +555,59 @@
     const selectBar = document.getElementById("select-bar"), selCountEl = document.getElementById("sel-count");
     const settingsBackdrop = document.getElementById("settings-backdrop"), drawerSub = document.getElementById("drawer-sub"), drawerBack = document.getElementById("drawer-back"), drawerTitle = document.getElementById("drawer-title");
     const modalBackdrop = document.getElementById("modal-backdrop"), modalBox = document.getElementById("modal-box");
+    const sourceFilterEl = document.getElementById("source-filter"), headerAvatarEl = document.getElementById("header-avatar");
 
     let currentRoom = "support_general", currentMsgsRef = null, pendingPayload = null, pinUnlocked = false;
     let mediaRecorder = null, audioChunks = [], isRecording = false, recInterval = null, recSec = 0, lastQrUrl = settings.lastQrUrl || "";
-    let selectMode = false;
+    let selectMode = false, roomsListenerAttached = false, lastRoomsData = {};
     const selectedKeys = new Set(), rowNodes = new Map();
 
-    function closeAllOverlays() {
-      headerMenu.classList.remove("open");
-      ctxMenu.classList.remove("open");
-      settingsBackdrop.classList.remove("open");
-      modalBackdrop.style.display = "none";
+    const isMobileView = () => window.matchMedia("(max-width: 780px)").matches;
+    function setMobileChatOpen(open) {
+      if (!isMobileView()) { appEl.classList.remove("mobile-chat-open"); return; }
+      appEl.classList.toggle("mobile-chat-open", !!open);
+    }
+    document.getElementById("mobile-back-btn").onclick = () => setMobileChatOpen(false);
+    window.addEventListener("resize", () => { if (!isMobileView()) appEl.classList.remove("mobile-chat-open"); });
+
+    function getAvatarHtml(id, meta = {}) {
+      const url = meta.avatarUrl || meta.photoUrl || "";
+      if (url) return `<img src="${url}" alt="avatar" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`;
+      if (id === "support_general") return `<img src="./yarochat-192.png" alt="YaroChat" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`;
+      const letter = (meta.visitorName || meta.roomId || id || "V").trim().charAt(0).toUpperCase();
+      return letter;
     }
 
+    function detectSourceInfo(id, meta = {}, msgs = {}) {
+      let rawName = meta.sourceName || meta.sourceSite || meta.appName || "";
+      let sourceType = (meta.sourceType || "").toLowerCase();
+      if (!rawName) {
+        const vals = Object.values(msgs || {});
+        const last = vals[vals.length - 1] || {};
+        rawName = last.sourceName || last.sourceSite || last.appName || "yeskpn.in";
+        sourceType = (last.sourceType || sourceType || "").toLowerCase();
+      }
+      const mapped = settings.sourceProfiles[rawName];
+      const sourceName = mapped?.label || rawName;
+      if (!sourceType) sourceType = mapped?.type || (/apk|app|android/i.test(sourceName) ? "app" : "website");
+      return { rawName, sourceName, sourceType, badgeText: `${sourceType === "app" ? "📱" : "🌐"} ${sourceName}` };
+    }
+
+    function syncRemoteConfig() {
+      db.ref("chatsConfig/sources").on("value", (snap) => {
+        const remote = snap.val();
+        if (remote && typeof remote === "object") { settings.sourceProfiles = { ...settings.sourceProfiles, ...remote }; saveSettings(); renderRoomsList(lastRoomsData); }
+      });
+    }
+
+    function closeAllOverlays() { headerMenu.classList.remove("open"); ctxMenu.classList.remove("open"); settingsBackdrop.classList.remove("open"); modalBackdrop.style.display = "none"; }
     function openCtxMenu(x, y, items) {
       ctxMenu.innerHTML = "";
-      items.forEach((it) => {
-        const b = document.createElement("button"); b.type = "button"; b.textContent = it.label;
-        if (it.danger) b.className = "danger";
-        b.onclick = async () => { ctxMenu.classList.remove("open"); await it.onClick(); };
-        ctxMenu.appendChild(b);
-      });
-      ctxMenu.style.left = Math.min(x, window.innerWidth - 210) + "px";
-      ctxMenu.style.top = Math.min(y, window.innerHeight - 160) + "px";
-      ctxMenu.classList.add("open");
+      items.forEach((it) => { const b = document.createElement("button"); b.type = "button"; b.textContent = it.label; if (it.danger) b.className = "danger"; b.onclick = async () => { ctxMenu.classList.remove("open"); await it.onClick(); }; ctxMenu.appendChild(b); });
+      ctxMenu.style.left = Math.min(x, window.innerWidth - 210) + "px"; ctxMenu.style.top = Math.min(y, window.innerHeight - 160) + "px"; ctxMenu.classList.add("open");
     }
-
-    function syncQrPreview(url) {
-      const box = document.getElementById("qr-preview-box"), img = document.getElementById("pay-qr-img");
-      if (url) { img.src = url; box.classList.add("has-qr"); } else { img.removeAttribute("src"); box.classList.remove("has-qr"); }
-    }
-
-    function updateSelectBar() {
-      selCountEl.textContent = `${selectedKeys.size} selected`;
-      selectBar.classList.toggle("open", selectMode);
-      msgsEl.classList.toggle("select-mode", selectMode);
-      rowNodes.forEach((row, key) => {
-        const chk = row.querySelector(".msg-check"), box = row.querySelector(".msg"), checked = selectedKeys.has(key);
-        if (chk) chk.checked = checked;
-        if (box) box.classList.toggle("selected", checked);
-      });
-    }
+    function syncQrPreview(url) { const box = document.getElementById("qr-preview-box"), img = document.getElementById("pay-qr-img"); if (url) { img.src = url; box.classList.add("has-qr"); } else { img.removeAttribute("src"); box.classList.remove("has-qr"); } }
+    function updateSelectBar() { selCountEl.textContent = `${selectedKeys.size} selected`; selectBar.classList.toggle("open", selectMode); msgsEl.classList.toggle("select-mode", selectMode); rowNodes.forEach((row, key) => { const chk = row.querySelector(".msg-check"), box = row.querySelector(".msg"), checked = selectedKeys.has(key); if (chk) chk.checked = checked; if (box) box.classList.toggle("selected", checked); }); }
     function enterSelectMode(initialKey = "") { selectMode = true; if (initialKey) selectedKeys.add(initialKey); updateSelectBar(); }
     function exitSelectMode() { selectMode = false; selectedKeys.clear(); updateSelectBar(); }
 
@@ -427,66 +616,31 @@
     async function deleteSelectedMessages() {
       if (!selectedKeys.size) return alert("पहले मैसेज चुनें।");
       if (!confirm(`${selectedKeys.size} मैसेज डिलीट करें?`)) return;
-      const updates = {};
-      selectedKeys.forEach((k) => { updates[`chats/${currentRoom}/messages/${k}`] = null; });
-      await db.ref().update(updates);
-      exitSelectMode();
+      try { const updates = {}; selectedKeys.forEach((k) => { updates[`chats/${currentRoom}/messages/${k}`] = null; }); await db.ref().update(updates); exitSelectMode(); } catch (e) { alert("Delete failed: " + (e.message || e)); }
     }
     document.getElementById("delete-selected-btn").onclick = deleteSelectedMessages;
     document.getElementById("delete-all-btn").onclick = async () => {
       if (!confirm(`${currentRoom} के सभी मैसेज डिलीट करें?`)) return;
-      await db.ref(`chats/${currentRoom}/messages`).remove();
-      await db.ref(`chats/${currentRoom}/meta`).update({ lastMessage: "Cleared", updatedAt: Date.now() });
-      exitSelectMode();
+      try { await db.ref(`chats/${currentRoom}/messages`).remove(); await db.ref(`chats/${currentRoom}/meta`).update({ lastMessage: "Cleared", updatedAt: Date.now() }); exitSelectMode(); } catch (e) { alert("Delete failed: " + (e.message || e)); }
     };
 
-    function applyLang() {
-      const en = settings.lang === "en";
-      document.getElementById("lang-badge").textContent = en ? "EN" : "HI";
-      replyInput.placeholder = en ? "Type a message" : "मैसेज लिखें...";
-      document.getElementById("new-room-input").placeholder = en ? "New group / room ID" : "नया ग्रुप/रूम ID";
-    }
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-    function playBell() {
-      if (!settings.sound) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = "triangle"; osc.frequency.setValueAtTime(880, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(587, ctx.currentTime + 0.18);
-        g.gain.setValueAtTime(0.14, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.3);
-      } catch {}
-    }
+    function applyLang() { const en = settings.lang === "en"; document.getElementById("lang-badge").textContent = en ? "EN" : "HI"; replyInput.placeholder = en ? "Type a message" : "मैसेज लिखें..."; document.getElementById("new-room-input").placeholder = en ? "New group / room ID" : "नया ग्रुप/रूम ID"; }
+    async function sha256(str) { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)); return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join(""); }
 
-    // PIN Unlock + Enter + Reset
     async function unlockWithPin() {
-      const raw = pinInput.value.trim();
-      const saved = localStorage.getItem(PIN_KEY);
+      const raw = pinInput.value.trim(), saved = localStorage.getItem(PIN_KEY);
       if (!saved) { openSetPinModal(); return; }
-      if ((await sha256(raw)) === saved) {
-        pinUnlocked = true; pinStatus.textContent = ""; pinInput.value = "";
-        pinScreen.style.display = "none"; showApp();
-      } else {
-        pinStatus.textContent = "Wrong PIN (या नीचे Reset PIN दबाएँ)";
-      }
+      if ((await sha256(raw)) === saved) { pinUnlocked = true; pinStatus.textContent = ""; pinInput.value = ""; pinScreen.style.display = "none"; showApp(); }
+      else { pinStatus.textContent = "Wrong PIN (या नीचे Reset PIN दबाएँ)"; }
     }
     document.getElementById("pin-submit").onclick = unlockWithPin;
     pinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); unlockWithPin(); } });
     document.getElementById("pin-logout").onclick = () => { pinUnlocked = false; pinScreen.style.display = "none"; auth.signOut(); };
     document.getElementById("pin-reset").onclick = async () => {
       if (!confirm("Google से दोबारा पुष्टि करके पुराना PIN रीसेट करें?")) return;
-      try {
-        await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-        localStorage.removeItem(PIN_KEY);
-        pinStatus.textContent = "";
-        openSetPinModal();
-      } catch (e) { pinStatus.textContent = e.message || "Reset failed"; }
+      try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(PIN_KEY); pinStatus.textContent = ""; openSetPinModal(); } catch (e) { pinStatus.textContent = e.message || "Reset failed"; }
     };
 
-    // Keyboard shortcuts (Alt + key)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closeAllOverlays(); exitSelectMode(); return; }
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -495,28 +649,22 @@
         else if (k === "q") { e.preventDefault(); togglePayPanel(); }
         else if (k === "s") { e.preventDefault(); openSettingsDrawer(); }
         else if (k === "l") { e.preventDefault(); if (!localStorage.getItem(PIN_KEY)) openSetPinModal(); else { pinUnlocked = false; appEl.style.display = "none"; pinScreen.style.display = "flex"; pinInput.focus(); } }
-        else if (k === "n") { e.preventDefault(); document.getElementById("new-room-input").focus(); }
+        else if (k === "n") { e.preventDefault(); setMobileChatOpen(false); document.getElementById("new-room-input").focus(); }
         else if (k === "a" && selectMode) { e.preventDefault(); rowNodes.forEach((_, id) => selectedKeys.add(id)); updateSelectBar(); }
       }
-      if (selectMode && (e.key === "Delete" || e.key === "Backspace") && document.activeElement?.tagName !== "INPUT") {
-        e.preventDefault(); deleteSelectedMessages();
-      }
+      if (selectMode && (e.key === "Delete" || e.key === "Backspace") && document.activeElement?.tagName !== "INPUT") { e.preventDefault(); deleteSelectedMessages(); }
     });
 
     const moreBtn = document.getElementById("more-menu-btn");
     moreBtn.onclick = (e) => { e.stopPropagation(); ctxMenu.classList.remove("open"); headerMenu.classList.toggle("open"); };
-    document.addEventListener("click", (e) => {
-      if (!headerMenu.contains(e.target) && e.target !== moreBtn) headerMenu.classList.remove("open");
-      if (!ctxMenu.contains(e.target)) ctxMenu.classList.remove("open");
-    });
+    document.addEventListener("click", (e) => { if (!headerMenu.contains(e.target) && e.target !== moreBtn) headerMenu.classList.remove("open"); if (!ctxMenu.contains(e.target)) ctxMenu.classList.remove("open"); });
 
     headerMenu.querySelectorAll("[data-m]").forEach((btn) => {
       btn.onclick = () => {
-        headerMenu.classList.remove("open");
-        const m = btn.dataset.m;
+        headerMenu.classList.remove("open"); const m = btn.dataset.m;
         if (m === "select") return enterSelectMode();
         if (m === "pay") return togglePayPanel(true);
-        if (m === "group") return document.getElementById("new-room-input").focus();
+        if (m === "group") { setMobileChatOpen(false); return document.getElementById("new-room-input").focus(); }
         if (m === "phone") return openPhoneModal();
         if (m === "lang") { settings.lang = settings.lang === "hi" ? "en" : "hi"; saveSettings(); applyLang(); return; }
         if (m === "lock") { if (!localStorage.getItem(PIN_KEY)) return openSetPinModal(); pinUnlocked = false; appEl.style.display = "none"; pinScreen.style.display = "flex"; pinInput.focus(); return; }
@@ -526,15 +674,8 @@
     });
 
     function togglePayPanel(open) {
-      const next = open ?? !payPanel.classList.contains("open");
-      payPanel.classList.toggle("open", next);
-      if (next) {
-        document.getElementById("pay-upi").value = settings.upi || "";
-        document.getElementById("pay-acc").value = settings.acc || "";
-        document.getElementById("pay-ifsc").value = settings.ifsc || "";
-        lastQrUrl = settings.lastQrUrl || lastQrUrl || "";
-        syncQrPreview(lastQrUrl);
-      }
+      const next = open ?? !payPanel.classList.contains("open"); payPanel.classList.toggle("open", next);
+      if (next) { document.getElementById("pay-upi").value = settings.upi || ""; document.getElementById("pay-acc").value = settings.acc || ""; document.getElementById("pay-ifsc").value = settings.ifsc || ""; lastQrUrl = settings.lastQrUrl || lastQrUrl || ""; syncQrPreview(lastQrUrl); }
     }
     document.getElementById("pay-panel-btn").onclick = () => togglePayPanel();
     document.getElementById("close-pay-panel").onclick = () => togglePayPanel(false);
@@ -546,12 +687,7 @@
       lastQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(payload)}`;
       settings.lastQrUrl = lastQrUrl; saveSettings(); syncQrPreview(lastQrUrl);
     };
-    document.getElementById("send-qr-chat-btn").onclick = async () => {
-      if (!lastQrUrl) return alert("पहले QR बनाएँ।");
-      const amt = document.getElementById("pay-amt").value.trim();
-      await sendMessage({ type: "qr", qrUrl: lastQrUrl, text: `yeskpn.in QR${amt ? ` • ₹${amt}` : ""}`, summary: "yeskpn.in: 💳 QR" });
-      togglePayPanel(false);
-    };
+    document.getElementById("send-qr-chat-btn").onclick = async () => { if (!lastQrUrl) return alert("पहले QR बनाएँ।"); const amt = document.getElementById("pay-amt").value.trim(); await sendMessage({ type: "qr", qrUrl: lastQrUrl, text: `yeskpn.in QR${amt ? ` • ₹${amt}` : ""}`, summary: "yeskpn.in: 💳 QR" }); togglePayPanel(false); };
 
     function openPhoneModal() {
       modalBox.innerHTML = `<h3>📞 WhatsApp / SMS Link</h3><input id="ph-n" type="tel" placeholder="Number (9198xxxxxxxx)" /><input id="ph-t" type="text" placeholder="Message" /><div class="modal-actions"><button class="btn-cancel" id="ph-wa" type="button">Open wa.me</button><button class="btn-cancel" id="ph-sms" type="button">SMS</button><button class="btn-ok" id="ph-c" type="button">Close</button></div>`;
@@ -566,10 +702,55 @@
     settingsBackdrop.onclick = (e) => { if (e.target === settingsBackdrop) settingsBackdrop.classList.remove("open"); };
     drawerBack.onclick = () => { drawerBack.style.display = "none"; drawerTitle.textContent = "Settings"; drawerSub.classList.add("hidden-right"); };
 
+    const ringtoneInput = document.getElementById("ringtone-input");
+    ringtoneInput.onchange = async (e) => {
+      const file = e.target.files?.[0]; ringtoneInput.value = ""; if (!file) return;
+      if (file.size > 8 * 1024 * 1024) return alert("8 MB से छोटी ऑडियो फ़ाइल चुनें।");
+      await saveCustomRingtone(file); settings.ringtoneName = file.name; settings.toneId = "custom"; saveSettings();
+      const label = document.getElementById("rt-name"), sel = document.getElementById("rt-select");
+      if (label) label.textContent = `Custom File: ${file.name}`; if (sel) sel.value = "custom";
+      alert("कस्टम रिंगटोन अपडेट हो गई!");
+    };
+
+    function renderToneRuleLists() {
+      const srcBox = document.getElementById("src-rules-list"), phBox = document.getElementById("ph-rules-list");
+      if (srcBox) { const entries = Object.entries(settings.sourceTones || {}); srcBox.innerHTML = entries.length ? entries.map(([k, v]) => `<div class="rule-row"><span>🌐 <b>${k}</b> → ${v}</span><button class="rule-del" data-del-src="${k}" type="button">✕</button></div>`).join("") : `<small style="color:#56685E;">कोई Source Rule नहीं</small>`; srcBox.querySelectorAll("[data-del-src]").forEach((b) => (b.onclick = () => { delete settings.sourceTones[b.dataset.delSrc]; saveSettings(); renderToneRuleLists(); })); }
+      if (phBox) { const entries = Object.entries(settings.phoneTones || {}); phBox.innerHTML = entries.length ? entries.map(([k, v]) => `<div class="rule-row"><span>📞 <b>${k}</b> → ${v}</span><button class="rule-del" data-del-ph="${k}" type="button">✕</button></div>`).join("") : `<small style="color:#56685E;">कोई Number Rule नहीं</small>`; phBox.querySelectorAll("[data-del-ph]").forEach((b) => (b.onclick = () => { delete settings.phoneTones[b.dataset.delPh]; saveSettings(); renderToneRuleLists(); })); }
+    }
+
+    function renderSourceProfilesList() {
+      const box = document.getElementById("src-profiles-list");
+      if (!box) return;
+      const entries = Object.entries(settings.sourceProfiles || {});
+      box.innerHTML = entries.map(([key, prof]) => {
+        const link = `${VISITOR_CHAT_URL}?src=${encodeURIComponent(key)}&type=${encodeURIComponent(prof.type || "website")}`;
+        return `<div class="rule-row" style="flex-direction:column;align-items:flex-start;"><div style="width:100%;display:flex;justify-content:space-between;align-items:center;"><span><b>${prof.label || key}</b> (${prof.type || "website"})</span><button class="rule-del" data-rm-prof="${key}" type="button">✕</button></div><input class="copy-box" readonly value="${link}" onclick="this.select()" /></div>`;
+      }).join("");
+      box.querySelectorAll("[data-rm-prof]").forEach((b) => (b.onclick = async () => { const k = b.dataset.rmProf; delete settings.sourceProfiles[k]; saveSettings(); try { await db.ref(`chatsConfig/sources/${k}`).remove(); } catch {} renderSourceProfilesList(); renderRoomsList(lastRoomsData); }));
+    }
+
     document.querySelectorAll("#drawer-root .drawer-row").forEach((row) => {
       row.onclick = () => {
         const sub = row.dataset.sub; drawerBack.style.display = "inline-block"; drawerSub.classList.remove("hidden-right");
-        if (sub === "privacy") {
+        if (sub === "sources") {
+          drawerTitle.textContent = "Sites & APK Links";
+          drawerSub.innerHTML = `<div class="box-card"><label class="tone-label">Source Key / Domain</label><input id="sp-key" class="tone-select" placeholder="yeskpn-demo" /><label class="tone-label">Friendly Name</label><input id="sp-label" class="tone-select" placeholder="YesKPN Home APK" /><label class="tone-label">Type</label><select id="sp-type" class="tone-select"><option value="website">🌐 Website</option><option value="app">📱 App / APK</option></select><button class="btn" id="sp-save" type="button">Save &amp; Generate Link</button></div><div id="src-profiles-list"></div>`;
+          document.getElementById("sp-save").onclick = async () => { const key = document.getElementById("sp-key").value.trim().replace(/[.#$[\]]/g, "_"); const label = document.getElementById("sp-label").value.trim() || key; const type = document.getElementById("sp-type").value; if (!key) return alert("Source key लिखें।"); settings.sourceProfiles[key] = { label, type }; saveSettings(); try { await db.ref(`chatsConfig/sources/${key}`).set({ label, type }); } catch {} renderSourceProfilesList(); renderRoomsList(lastRoomsData); };
+          renderSourceProfilesList();
+        } else if (sub === "notify") {
+          drawerTitle.textContent = "Notifications & Ringtone";
+          const opts = BUILTIN_TONES.map((t) => `<option value="${t.id}" ${settings.toneId === t.id ? "selected" : ""}>${t.label}</option>`).join("");
+          drawerSub.innerHTML = `<div class="toggle-row"><span>Ring / Voice alert ON</span><input type="checkbox" id="t-snd" ${settings.sound ? "checked" : ""} /></div><div class="toggle-row"><span>Speak Source Name (Site/APK)</span><input type="checkbox" id="t-src" ${settings.speakSource ? "checked" : ""} /></div><div class="box-card"><label class="tone-label">Default Tone</label><select id="rt-select" class="tone-select">${opts}</select><label class="tone-label">Voice Text</label><input id="rt-vtext" class="tone-select" value="${settings.voiceText || "YaroChat"}" /><div style="font-size:12px;margin-bottom:8px;">Custom File: <b id="rt-name">${settings.ringtoneName || "None"}</b></div><button class="btn" id="rt-test" type="button">▶️ Test / सुनें</button><button class="btn btn-secondary" id="rt-pick" type="button">🔄 Update Ringtone (मोबाइल से)</button></div><div class="box-card"><label class="tone-label">🌐 Site / APK Specific Ringtone</label><input id="src-name-inp" class="tone-select" placeholder="Source नाम" /><select id="src-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="src-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Source Tone</button><div id="src-rules-list"></div></div><div class="box-card"><label class="tone-label">📞 Number Specific Ringtone</label><input id="ph-tone-inp" class="tone-select" placeholder="10 अंक का नंबर" /><select id="ph-tone-sel" class="tone-select">${opts}</select><button class="btn btn-secondary" id="ph-add-btn" type="button" style="padding:8px;font-size:12px;">+ Add Number Tone</button><div id="ph-rules-list"></div></div>`;
+          document.getElementById("t-snd").onchange = (e) => { settings.sound = e.target.checked; saveSettings(); if (settings.sound) playBell(true, { sourceName: currentRoom }); };
+          document.getElementById("t-src").onchange = (e) => { settings.speakSource = e.target.checked; saveSettings(); };
+          document.getElementById("rt-select").onchange = (e) => { settings.toneId = e.target.value; saveSettings(); playBell(true, { sourceName: "yeskpn.in" }); };
+          document.getElementById("rt-vtext").onchange = (e) => { settings.voiceText = e.target.value.trim() || "YaroChat"; saveSettings(); };
+          document.getElementById("rt-pick").onclick = () => ringtoneInput.click();
+          document.getElementById("rt-test").onclick = () => playBell(true, { sourceName: "yeskpn.in" });
+          document.getElementById("src-add-btn").onclick = () => { const name = document.getElementById("src-name-inp").value.trim(); const tone = document.getElementById("src-tone-sel").value; if (!name) return alert("नाम लिखें।"); settings.sourceTones[name] = tone; saveSettings(); renderToneRuleLists(); };
+          document.getElementById("ph-add-btn").onclick = () => { const ph = normPhone(document.getElementById("ph-tone-inp").value); const tone = document.getElementById("ph-tone-sel").value; if (ph.length < 10) return alert("10 अंक का नंबर लिखें।"); settings.phoneTones[ph] = tone; saveSettings(); renderToneRuleLists(); };
+          renderToneRuleLists();
+        } else if (sub === "privacy") {
           drawerTitle.textContent = "Privacy & PIN";
           drawerSub.innerHTML = `<div class="toggle-row"><span>Show only yeskpn.in</span><input type="checkbox" id="t-hide" ${settings.hideOwnerIdentity ? "checked" : ""} /></div><button class="btn btn-secondary" id="t-pin" type="button">Set / Change PIN</button>`;
           document.getElementById("t-hide").onchange = (e) => { settings.hideOwnerIdentity = e.target.checked; saveSettings(); renderAdminHeader(); };
@@ -579,18 +760,10 @@
           drawerSub.innerHTML = `<div class="toggle-row"><span>English UI</span><input type="checkbox" id="t-en" ${settings.lang === "en" ? "checked" : ""} /></div><div class="toggle-row"><span>Enter to send</span><input type="checkbox" id="t-enter" ${settings.enterSend ? "checked" : ""} /></div>`;
           document.getElementById("t-en").onchange = (e) => { settings.lang = e.target.checked ? "en" : "hi"; saveSettings(); applyLang(); };
           document.getElementById("t-enter").onchange = (e) => { settings.enterSend = e.target.checked; saveSettings(); };
-        } else if (sub === "notify") {
-          drawerTitle.textContent = "Notifications";
-          drawerSub.innerHTML = `<div class="toggle-row"><span>Bell sound</span><input type="checkbox" id="t-snd" ${settings.sound ? "checked" : ""} /></div>`;
-          document.getElementById("t-snd").onchange = (e) => { settings.sound = e.target.checked; saveSettings(); playBell(); };
         } else {
           drawerTitle.textContent = "Payment QR Defaults";
           drawerSub.innerHTML = `<input id="d-upi" value="${settings.upi || ""}" placeholder="UPI ID" style="width:100%;padding:8px;margin-bottom:8px;" /><input id="d-acc" value="${settings.acc || ""}" placeholder="Account No." style="width:100%;padding:8px;margin-bottom:8px;" /><input id="d-ifsc" value="${settings.ifsc || ""}" placeholder="IFSC" style="width:100%;padding:8px;margin-bottom:8px;" /><button class="btn" id="d-save" type="button">Save</button>`;
-          document.getElementById("d-save").onclick = () => {
-            settings.upi = document.getElementById("d-upi").value.trim(); settings.acc = document.getElementById("d-acc").value.trim(); settings.ifsc = document.getElementById("d-ifsc").value.trim();
-            if (settings.upi) { const payload = `upi://pay?pa=${encodeURIComponent(settings.upi)}&pn=${encodeURIComponent("yeskpn.in")}&cu=INR`; lastQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(payload)}`; settings.lastQrUrl = lastQrUrl; syncQrPreview(lastQrUrl); }
-            saveSettings(); alert("Saved in browser!");
-          };
+          document.getElementById("d-save").onclick = () => { settings.upi = document.getElementById("d-upi").value.trim(); settings.acc = document.getElementById("d-acc").value.trim(); settings.ifsc = document.getElementById("d-ifsc").value.trim(); if (settings.upi) { const payload = `upi://pay?pa=${encodeURIComponent(settings.upi)}&pn=${encodeURIComponent("yeskpn.in")}&cu=INR`; lastQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(payload)}`; settings.lastQrUrl = lastQrUrl; syncQrPreview(lastQrUrl); } saveSettings(); alert("Saved in browser!"); };
         }
       };
     });
@@ -600,13 +773,12 @@
       modalBackdrop.style.display = "flex";
       const p1 = document.getElementById("p1"); p1.focus();
       const savePin = async () => { const v = p1.value.trim(); if (!/^\d{4,6}$/.test(v)) return alert("4–6 digits"); localStorage.setItem(PIN_KEY, await sha256(v)); pinUnlocked = true; modalBackdrop.style.display = "none"; showApp(); };
-      document.getElementById("psave").onclick = savePin;
-      p1.addEventListener("keydown", (e) => { if (e.key === "Enter") savePin(); });
+      document.getElementById("psave").onclick = savePin; p1.addEventListener("keydown", (e) => { if (e.key === "Enter") savePin(); });
     }
     document.getElementById("google-login").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => (document.getElementById("login-status").textContent = e.message));
 
     function renderAdminHeader() { document.getElementById("admin-info").textContent = settings.hideOwnerIdentity ? "Brand: yeskpn.in (Private)" : (auth.currentUser?.email || "yeskpn.in"); }
-    function showApp() { applyLang(); renderAdminHeader(); loginScreen.style.display = "none"; pinScreen.style.display = "none"; appEl.style.display = "flex"; loadRooms(); selectRoom(currentRoom); }
+    function showApp() { applyLang(); renderAdminHeader(); loginScreen.style.display = "none"; pinScreen.style.display = "none"; appEl.style.display = "flex"; syncRemoteConfig(); loadRooms(); selectRoom(currentRoom); setMobileChatOpen(false); }
     auth.onAuthStateChanged(async (u) => { if (!u) { loginScreen.style.display = "flex"; appEl.style.display = "none"; return; } if ((u.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) { await auth.signOut(); return; } if (localStorage.getItem(PIN_KEY) && !pinUnlocked) { loginScreen.style.display = "none"; pinScreen.style.display = "flex"; pinInput.focus(); return; } showApp(); });
 
     const docInput = document.getElementById("doc-input"), mediaInput = document.getElementById("media-input"), cameraInput = document.getElementById("camera-input"), audioInput = document.getElementById("audio-input");
@@ -660,17 +832,11 @@
       if (!auth.currentUser) return;
       const text = replyInput.value.trim(), p = pendingPayload || extra;
       if (!text && !(p && (p.dataUrl || p.qrUrl || p.sticker || (p.lat && p.lng)))) return;
-      const msg = {
-        type: p?.type || "text", text: text || p?.text || "",
-        imageUrl: p?.type === "image" ? p.dataUrl : "", qrUrl: p?.type === "qr" ? p.qrUrl : "",
-        audioData: p?.type === "audio" ? p.dataUrl : "", docData: p?.type === "doc" ? p.dataUrl : "",
-        fileName: p?.fileName || "", sticker: p?.sticker || "",
-        lat: p?.lat || "", lng: p?.lng || "", accuracy: p?.accuracy || "",
-        senderRole: "admin", senderBrand: "yeskpn.in", createdAt: Date.now()
-      };
+      const now = Date.now();
+      const msg = { type: p?.type || "text", text: text || p?.text || "", imageUrl: p?.type === "image" ? p.dataUrl : "", qrUrl: p?.type === "qr" ? p.qrUrl : "", audioData: p?.type === "audio" ? p.dataUrl : "", docData: p?.type === "doc" ? p.dataUrl : "", fileName: p?.fileName || "", sticker: p?.sticker || "", lat: p?.lat || "", lng: p?.lng || "", accuracy: p?.accuracy || "", senderRole: "admin", senderBrand: "yeskpn.in", createdAt: now };
       await db.ref(`chats/${currentRoom}/messages`).push(msg);
-      await db.ref(`chats/${currentRoom}/meta`).update({ roomId: currentRoom, lastMessage: p?.summary || `yeskpn.in: ${text}`, updatedAt: Date.now() });
-      replyInput.value = ""; clearPending();
+      await db.ref(`chats/${currentRoom}/meta`).update({ roomId: currentRoom, lastMessage: p?.summary || `yeskpn.in: ${text}`, updatedAt: now });
+      markRoomSeen(currentRoom, now); replyInput.value = ""; clearPending();
     }
 
     document.getElementById("reply-form").onsubmit = async (e) => { e.preventDefault(); if (isRecording) { mediaRecorder?.stop(); isRecording = false; micBtn.classList.remove("recording"); return; } await sendMessage(); };
@@ -679,105 +845,107 @@
     function showRoomMenu(e, id) {
       e.preventDefault(); e.stopPropagation();
       const items = [
-        { label: "Open Room", onClick: () => selectRoom(id) },
-        {
-          label: "✏️ Rename Group",
-          onClick: () => {
-            modalBox.innerHTML = `<h3>✏️ Rename Group</h3><input id="rn-inp" value="${id}" /><div class="modal-actions"><button class="btn-cancel" id="rn-c" type="button">Cancel</button><button class="btn-ok" id="rn-ok" type="button">Save</button></div>`;
-            modalBackdrop.style.display = "flex";
-            document.getElementById("rn-c").onclick = () => (modalBackdrop.style.display = "none");
-            document.getElementById("rn-ok").onclick = async () => {
-              const label = document.getElementById("rn-inp").value.trim();
-              if (!label) return;
-              await db.ref(`chats/${id}/meta`).update({ roomId: label, updatedAt: Date.now() });
-              modalBackdrop.style.display = "none";
-            };
-          }
-        },
-        { label: "☑️ Select Messages", onClick: () => { selectRoom(id); enterSelectMode(); } }
+        { label: "Open Room", onClick: () => selectRoom(id, true) },
+        { label: "✏️ Rename Group", onClick: () => {
+          modalBox.innerHTML = `<h3>✏️ Rename Group</h3><input id="rn-inp" value="${id}" /><div class="modal-actions"><button class="btn-cancel" id="rn-c" type="button">Cancel</button><button class="btn-ok" id="rn-ok" type="button">Save</button></div>`;
+          modalBackdrop.style.display = "flex";
+          document.getElementById("rn-c").onclick = () => (modalBackdrop.style.display = "none");
+          document.getElementById("rn-ok").onclick = async () => { const label = document.getElementById("rn-inp").value.trim(); if (!label) return; await db.ref(`chats/${id}/meta`).update({ roomId: label, updatedAt: Date.now() }); modalBackdrop.style.display = "none"; };
+        }},
+        { label: "☑️ Select Messages", onClick: () => { selectRoom(id, true); enterSelectMode(); } }
       ];
       if (id !== "support_general") {
-        items.push({
-          label: "🗑 Delete Group", danger: true,
-          onClick: async () => {
-            if (!confirm(`ग्रुप "${id}" डिलीट करें?`)) return;
-            await db.ref(`chats/${id}`).remove();
-            if (currentRoom === id) selectRoom("support_general");
-          }
-        });
+        items.push({ label: "🗑 Delete Group", danger: true, onClick: async () => { if (!confirm(`ग्रुप "${id}" डिलीट करें?`)) return; try { await db.ref(`chats/${id}`).remove(); if (currentRoom === id) selectRoom("support_general", false); } catch (err) { alert("Delete failed: " + (err.message || err)); } } });
       }
       openCtxMenu(e.clientX, e.clientY, items);
     }
 
-    function loadRooms() {
-      db.ref("chats").on("value", (snap) => {
-        const d = snap.val() || {}, ids = Object.keys(d);
-        if (!ids.includes("support_general")) ids.unshift("support_general");
-        roomsEl.innerHTML = "";
-        ids.forEach((id) => {
-          const meta = d[id]?.meta || {}, div = document.createElement("div");
-          div.className = `room-item ${id === currentRoom ? "active" : ""}`;
-          div.innerHTML = `<div><strong>${meta.roomId || id}</strong><small>${maskPhoneText(meta.lastMessage || "No messages")}</small></div><button class="room-more" type="button" title="Options">⋯</button>`;
-          div.onclick = () => selectRoom(id);
-          div.oncontextmenu = (e) => showRoomMenu(e, id);
-          div.querySelector(".room-more").onclick = (e) => showRoomMenu(e, id);
-          roomsEl.appendChild(div);
-        });
+    function formatRoomTitle(id, meta = {}) { return meta.visitorName ? (meta.visitorPhone ? `${meta.visitorName} • ${meta.visitorPhone}` : meta.visitorName) : (meta.roomId || id); }
+    function getLastVisitorMsgTime(roomData) { let latest = 0; Object.values(roomData?.messages || {}).forEach((m) => { if (m && m.senderRole !== "admin" && Number(m.createdAt || 0) > latest) latest = Number(m.createdAt || 0); }); return latest; }
+
+    function syncSourceFilterOptions(d) {
+      const prev = sourceFilterEl.value, names = new Set();
+      Object.entries(d || {}).forEach(([id, roomData]) => { const info = detectSourceInfo(id, roomData?.meta || {}, roomData?.messages || {}); if (info.sourceName) names.add(info.sourceName); });
+      sourceFilterEl.innerHTML = `<option value="ALL">All Sources (Sites + Apps)</option><option value="TYPE:website">🌐 All Websites</option><option value="TYPE:app">📱 All Apps / APK</option>${Array.from(names).map((n) => `<option value="SRC:${n}">• ${n}</option>`).join("")}`;
+      if ([...sourceFilterEl.options].some((o) => o.value === prev)) sourceFilterEl.value = prev;
+    }
+    sourceFilterEl.onchange = () => renderRoomsList(lastRoomsData);
+
+    function renderRoomsList(d) {
+      syncSourceFilterOptions(d);
+      const filterVal = sourceFilterEl.value, ids = Object.keys(d || {});
+      if (!ids.includes("support_general")) ids.unshift("support_general");
+      roomsEl.innerHTML = "";
+      ids.forEach((id) => {
+        const roomData = d[id] || {}, meta = roomData.meta || {}, srcInfo = detectSourceInfo(id, meta, roomData.messages || {});
+        if (filterVal === "TYPE:website" && srcInfo.sourceType !== "website" && id !== "support_general") return;
+        if (filterVal === "TYPE:app" && srcInfo.sourceType !== "app") return;
+        if (filterVal.startsWith("SRC:") && srcInfo.sourceName !== filterVal.slice(4) && id !== "support_general") return;
+        const hasUnread = id !== currentRoom && getLastVisitorMsgTime(roomData) > Number(seenRooms[id] || 0);
+        const div = document.createElement("div"); div.className = `room-item ${id === currentRoom ? "active" : ""} ${hasUnread ? "unread" : ""}`;
+        div.innerHTML = `<div class="room-avatar">${getAvatarHtml(id, meta)}</div><div class="room-info"><div class="room-title-row"><strong>${formatRoomTitle(id, meta)}</strong>${hasUnread ? `<span class="unread-tick" title="नया मैसेज आया है">✓</span>` : ""}</div><small>${maskPhoneText(meta.lastMessage || "No messages")}</small><span class="src-badge ${srcInfo.sourceType === "app" ? "app" : ""}">${srcInfo.badgeText}</span></div><button class="room-more" type="button" title="Options">⋯</button>`;
+        div.onclick = () => selectRoom(id, true); div.oncontextmenu = (e) => showRoomMenu(e, id); div.querySelector(".room-more").onclick = (e) => showRoomMenu(e, id);
+        roomsEl.appendChild(div);
       });
     }
 
-    function selectRoom(roomId) {
-      currentRoom = roomId; exitSelectMode();
-      document.getElementById("active-room-title").textContent = `yeskpn.in • ${roomId}`;
+    function loadRooms() { if (roomsListenerAttached) return; roomsListenerAttached = true; db.ref("chats").on("value", (snap) => { lastRoomsData = snap.val() || {}; renderRoomsList(lastRoomsData); }); }
+
+    function selectRoom(roomId, openOnMobile = false) {
+      currentRoom = roomId; exitSelectMode(); markRoomSeen(roomId, Date.now()); renderRoomsList(lastRoomsData);
+      if (openOnMobile) setMobileChatOpen(true);
+
+      const cached = lastRoomsData[roomId] || {};
+      const cMeta = cached.meta || {};
+      const cSrc = detectSourceInfo(roomId, cMeta, cached.messages || {});
+      headerAvatarEl.innerHTML = getAvatarHtml(roomId, cMeta);
+      document.getElementById("active-room-title").textContent = `${formatRoomTitle(roomId, cMeta)}`;
+      document.getElementById("admin-info").textContent = `${cSrc.badgeText} • yeskpn.in`;
+
+      db.ref(`chats/${roomId}`).once("value", (s) => {
+        const val = s.val() || {}, meta = val.meta || {}, srcInfo = detectSourceInfo(roomId, meta, val.messages || {});
+        headerAvatarEl.innerHTML = getAvatarHtml(roomId, meta);
+        document.getElementById("active-room-title").textContent = `${formatRoomTitle(roomId, meta)}`;
+        document.getElementById("admin-info").textContent = `${srcInfo.badgeText} • yeskpn.in`;
+      });
+
       if (currentMsgsRef) currentMsgsRef.off();
-      msgsEl.innerHTML = ""; rowNodes.clear();
-      let ready = false;
+      msgsEl.innerHTML = ""; rowNodes.clear(); let ready = false;
       currentMsgsRef = db.ref(`chats/${roomId}/messages`).limitToLast(100);
       currentMsgsRef.once("value", () => (ready = true));
-
       currentMsgsRef.on("child_added", (snap) => {
         const m = snap.val(), key = snap.key; if (!m || !key) return;
         const row = document.createElement("div"); row.className = `msg-row ${m.senderRole === "admin" ? "admin" : "visitor"}`;
         const chk = document.createElement("input"); chk.type = "checkbox"; chk.className = "msg-check";
         chk.onchange = () => { if (chk.checked) selectedKeys.add(key); else selectedKeys.delete(key); updateSelectBar(); };
-
         const div = document.createElement("div"); div.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
-        div.oncontextmenu = (e) => {
-          e.preventDefault(); e.stopPropagation();
-          openCtxMenu(e.clientX, e.clientY, [
-            { label: "☑️ Select Message", onClick: () => enterSelectMode(key) },
-            { label: "🗑 Delete Message", danger: true, onClick: async () => { if (!confirm("मैसेज डिलीट करें?")) return; await db.ref(`chats/${roomId}/messages/${key}`).remove(); } }
-          ]);
-        };
+        div.oncontextmenu = (e) => { e.preventDefault(); e.stopPropagation(); openCtxMenu(e.clientX, e.clientY, [{ label: "☑️ Select Message", onClick: () => enterSelectMode(key) }, { label: "🗑 Delete Message", danger: true, onClick: async () => { if (!confirm("मैसेज डिलीट करें?")) return; try { await db.ref(`chats/${roomId}/messages/${key}`).remove(); } catch (err) { alert("Delete failed: " + (err.message || err)); } } }]); };
         const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "msg-del-one"; delBtn.title = "Delete"; delBtn.textContent = "🗑";
-        delBtn.onclick = async (e) => { e.stopPropagation(); if (!confirm("यह मैसेज डिलीट करें?")) return; await db.ref(`chats/${roomId}/messages/${key}`).remove(); };
+        delBtn.onclick = async (e) => { e.stopPropagation(); if (!confirm("यह मैसेज डिलीट करें?")) return; try { await db.ref(`chats/${roomId}/messages/${key}`).remove(); } catch (err) { alert("Delete failed: " + (err.message || err)); } };
         div.appendChild(delBtn);
-
         if (m.sticker) { const s = document.createElement("div"); s.className = "sticker-view"; s.textContent = m.sticker; div.appendChild(s); }
         else if (m.text) { const t = document.createElement("div"); t.textContent = maskPhoneText(m.text); div.appendChild(t); }
         if (m.qrUrl) { const qb = document.createElement("div"); qb.className = "qr-msg-box"; qb.innerHTML = `<img src="${m.qrUrl}" alt="QR" /><small style="text-align:center;">yeskpn.in QR</small>`; div.appendChild(qb); }
         if (m.imageUrl) { const im = document.createElement("img"); im.className = "media-img"; im.src = m.imageUrl; div.appendChild(im); }
         if (m.audioData) { const au = document.createElement("audio"); au.className = "media-aud"; au.controls = true; au.src = m.audioData; div.appendChild(au); }
         if (m.lat && m.lng) { const lb = document.createElement("div"); lb.className = "file-box"; lb.innerHTML = `📍 <a target="_blank" rel="noopener" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps (${m.lat}, ${m.lng})${m.accuracy ? ` • ±${m.accuracy}m` : ""}</a>`; div.appendChild(lb); }
-        const sm = document.createElement("small");
-        sm.textContent = `${m.senderRole === "admin" ? (settings.hideOwnerIdentity ? "yeskpn.in" : "Admin") : "Visitor"} • ${m.createdAt ? new Date(m.createdAt).toLocaleTimeString() : ""}`;
-        div.appendChild(sm);
-
-        row.append(chk, div); rowNodes.set(key, row); msgsEl.appendChild(row); msgsEl.scrollTop = msgsEl.scrollHeight;
-        if (ready && m.senderRole !== "admin") playBell();
+        const sm = document.createElement("small"); const mSrc = m.sourceName || m.sourceSite || "";
+        sm.textContent = `${m.senderRole === "admin" ? (settings.hideOwnerIdentity ? "yeskpn.in" : "Admin") : "Visitor"}${mSrc ? ` (${mSrc})` : ""} • ${m.createdAt ? new Date(m.createdAt).toLocaleTimeString() : ""}`;
+        div.appendChild(sm); row.append(chk, div); rowNodes.set(key, row); msgsEl.appendChild(row); msgsEl.scrollTop = msgsEl.scrollHeight;
+        if (ready && m.senderRole !== "admin") {
+          markRoomSeen(roomId, m.createdAt || Date.now());
+          const rMeta = lastRoomsData[roomId]?.meta || {}, srcInfo = detectSourceInfo(roomId, rMeta, lastRoomsData[roomId]?.messages || {});
+          playBell(false, { sourceName: m.sourceName || srcInfo.sourceName, phone: m.visitorPhone || rMeta.visitorPhone || "" });
+        }
       });
-
-      currentMsgsRef.on("child_removed", (snap) => {
-        const key = snap.key; selectedKeys.delete(key); rowNodes.get(key)?.remove(); rowNodes.delete(key); updateSelectBar();
-      });
-      loadRooms();
+      currentMsgsRef.on("child_removed", (snap) => { const key = snap.key; selectedKeys.delete(key); rowNodes.get(key)?.remove(); rowNodes.delete(key); updateSelectBar(); });
     }
 
     document.getElementById("create-room-btn").onclick = async () => {
       const inp = document.getElementById("new-room-input"), id = inp.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
       if (!id) return;
-      await db.ref(`chats/${id}/meta`).update({ roomId: id, displayBrand: "yeskpn.in", lastMessage: "yeskpn.in Group", updatedAt: Date.now() });
-      inp.value = ""; selectRoom(id);
+      await db.ref(`chats/${id}/meta`).update({ roomId: id, displayBrand: "yeskpn.in", sourceName: "yeskpn.in", sourceType: "website", lastMessage: "yeskpn.in Group", updatedAt: Date.now() });
+      inp.value = ""; selectRoom(id, true);
     };
   </script>
 </body>

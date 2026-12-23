@@ -3,162 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YaroChat — सहायता व चैट</title>
+  <title>YaroChat • yeskpn.in Support</title>
+  <link rel="icon" type="image/png" href="./yarochat-192.png" />
+  <meta name="theme-color" content="#156B3B" />
   <style>
-    :root {
-      --yc-dark: #156B3B;
-      --yc-main: #1D8348;
-      --yc-accent: #16a34a;
-      --yc-bg: #EFEAE2;
-      --yc-user: #D9FDD3;
-      --yc-bot: #FFFFFF;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #e5e7eb;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 10px;
-    }
-    .chat-app {
-      width: 100%;
-      max-width: 440px;
-      height: 92vh;
-      max-height: 760px;
-      background: var(--yc-bg);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
-    }
-    .header {
-      background: linear-gradient(90deg, var(--yc-dark), var(--yc-main));
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .header-left img {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: #fff; object-fit: cover; border: 2px solid #bbf7d0;
-    }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11px; color: #dcfce7; }
-    .reset-btn {
-      background: rgba(255,255,255,0.2); color: #fff; border: none;
-      padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
-      cursor: pointer; display: none;
-    }
-    #entryGate {
-      flex: 1; background: #fff; padding: 26px 22px;
-      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-    }
-    #entryGate img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--yc-dark); margin-bottom: 12px; }
-    #entryGate h2 { font-size: 19px; margin-bottom: 6px; color: #16201A; }
-    #entryGate p { font-size: 13px; color: #4b5563; margin-bottom: 16px; }
-    .field { width: 100%; margin-bottom: 12px; text-align: left; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
-    .field input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-    .start-btn {
-      width: 100%; background: var(--yc-accent); color: #fff; border: none;
-      padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer;
-    }
-    .err-msg { color: #dc2626; font-size: 12px; margin-top: 8px; display: none; font-weight: 700; }
-    #chatScreen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
-    .user-strip {
-      background: #dcfce7; border-bottom: 1px solid #86efac;
-      padding: 6px 12px; font-size: 12px; color: #14532d;
-      display: flex; justify-content: space-between; font-weight: 700;
-    }
-    .messages {
-      flex: 1; overflow-y: auto; padding: 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .msg {
-      max-width: 85%; padding: 9px 12px; border-radius: 12px;
-      font-size: 13.5px; line-height: 1.45; white-space: pre-line;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-    }
-    .msg.visitor { align-self: flex-end; background: var(--yc-user); color: #111B21; }
-    .msg.bot { align-self: flex-start; background: var(--yc-bot); color: #111B21; border-left: 3px solid var(--yc-dark); }
-    .msg-meta { font-size: 10px; color: #6b7280; margin-top: 4px; text-align: right; }
-    .faq-panel {
-      background: #f8fafc; border-top: 1px solid #cbd5e1;
-      padding: 8px 10px; max-height: 205px; overflow-y: auto;
-    }
-    .faq-title { font-size: 11.5px; font-weight: 800; color: var(--yc-dark); margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .faq-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .faq-btn {
-      background: #fff; color: #111827; border: 1px solid #86efac;
-      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .faq-btn:hover { background: var(--yc-dark); color: #fff; }
-    .faq-btn.custom-trigger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
-    .composer {
-      background: #f0f2f5; padding: 8px 10px; display: none; gap: 8px; align-items: center; border-top: 1px solid #cbd5e1;
-    }
-    .composer.active { display: flex; }
-    .composer input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; background: #fff; }
-    .send-btn {
-      background: var(--yc-dark); color: #fff; border: none; width: 42px; height: 42px;
-      border-radius: 50%; font-size: 16px; cursor: pointer;
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #EFEAE2; color: #16201A; }
+    .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: #FFF; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    header { background: linear-gradient(90deg, #156B3B, #1D8348); color: #FFF; padding: 12px 14px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    header img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #FFF; }
+    header small { display: block; color: #DFF7C2; font-size: 11px; }
+
+    #setup-box { padding: 14px; background: #F4F9F5; border-bottom: 1px solid #DCE7DF; display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; flex-shrink: 0; }
+    #setup-box input { border: 1px solid #C8D7CD; border-radius: 9px; padding: 8px 10px; font-size: 13px; min-width: 0; }
+    #setup-box button { border: none; border-radius: 9px; background: #156B3B; color: #FFF; padding: 0 14px; font-weight: 600; cursor: pointer; }
+
+    #faq-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #FAFDFB; border-bottom: 1px solid #E6EFE9; flex-shrink: 0; }
+    .faq-chip { border: 1px solid #B7D5BE; background: #E9F6E3; color: #156B3B; border-radius: 999px; padding: 6px 10px; font-size: 12px; white-space: nowrap; cursor: pointer; font-weight: 600; }
+    .faq-chip:hover { background: #D7EED0; }
+
+    #messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px; background-color: #EFEAE2; background-image: radial-gradient(rgba(21,107,59,0.08) 1px, transparent 1px); background-size: 18px 18px; }
+    .msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 14px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .msg.visitor { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 3px; }
+    .msg.admin { align-self: flex-start; background: #FFF; border-top-left-radius: 3px; }
+    .msg img.media-img { width: 230px; max-width: 100%; border-radius: 8px; margin-top: 6px; display: block; }
+    .msg audio.media-aud { width: 230px; max-width: 100%; margin-top: 6px; display: block; }
+    .msg small { display: block; opacity: 0.65; font-size: 10px; margin-top: 4px; text-align: right; }
+
+    #preview-bar { display: none; align-items: center; gap: 8px; padding: 6px 12px; background: #E9F6E3; border-top: 1px solid #DCE7DF; font-size: 12px; }
+    #preview-bar button { margin-left: auto; border: none; background: #FFF; color: #B42318; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-weight: 600; }
+
+    form { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #F0F2F5; border-top: 1px solid #DCE7DF; flex-shrink: 0; }
+    form input[type="text"] { flex: 1; border: none; background: #FFF; border-radius: 20px; padding: 9px 12px; font-size: 14px; outline: none; min-width: 0; }
+    .icon-btn { border: none; background: #FFF; color: #54656F; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 16px; flex-shrink: 0; }
+    .send-btn { border: none; background: #156B3B; color: #FFF; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; flex-shrink: 0; }
   </style>
 </head>
 <body>
-  <div class="chat-app">
-    <div class="header">
-      <div class="header-left">
-        <img src="./yarochat-192.png" alt="YaroChat" />
-        <div>
-          <div class="brand-title">YaroChat</div>
-          <div class="brand-sub">yeskpn.in सहायता</div>
-        </div>
-      </div>
-      <button class="reset-btn" id="resetBtn" onclick="resetUser()">बदलें</button>
-    </div>
-
-    <div id="entryGate">
+  <div class="wrap">
+    <header>
       <img src="./yarochat-192.png" alt="YaroChat" />
-      <h2>चैट शुरू करें</h2>
-      <p>कृपया अपना <strong>नाम</strong> और <strong>10 अंकों का मोबाइल नंबर</strong> डालें।</p>
-      <div class="field">
-        <label for="vName">आपका नाम *</label>
-        <input type="text" id="vName" placeholder="उदाहरण: अमित वर्मा" maxlength="50" />
+      <div>
+        <strong>YaroChat Support</strong>
+        <small id="src-label">yeskpn.in • website</small>
       </div>
-      <div class="field">
-        <label for="vPhone">मोबाइल नंबर *</label>
-        <input type="tel" id="vPhone" placeholder="उदाहरण: 9876543210" maxlength="10" inputmode="numeric" />
-      </div>
-      <button class="start-btn" onclick="startChat()">आगे बढ़ें</button>
-      <div class="err-msg" id="errMsg"></div>
+    </header>
+
+    <div id="setup-box">
+      <input id="v-name" type="text" placeholder="आपका नाम (जैसे Kamlesh)" />
+      <input id="v-phone" type="tel" inputmode="numeric" placeholder="मोबाइल नंबर (10 अंक)" />
+      <button id="save-profile" type="button">जोड़ें</button>
     </div>
 
-    <div id="chatScreen">
-      <div class="user-strip">
-        <span id="userLabel"></span>
-        <span id="modeBadge">विकल्प चुनें</span>
-      </div>
-      <div class="messages" id="messagesBox"></div>
-      <div class="faq-panel">
-        <div class="faq-title">
-          <span>सवाल चुनें (7-8 विकल्प)</span>
-          <span id="faqCount">0/8</span>
-        </div>
-        <div class="faq-list" id="faqList"></div>
-      </div>
-      <div class="composer" id="composerBox">
-        <input type="text" id="msgInput" placeholder="अपना सवाल या शिकायत लिखें..." onkeydown="if(event.key==='Enter') sendCustomMsg();" />
-        <button class="send-btn" onclick="sendCustomMsg()">➤</button>
-      </div>
+    <div id="faq-bar"></div>
+    <div id="messages"></div>
+
+    <div id="preview-bar">
+      <span id="preview-name">फ़ाइल तैयार</span>
+      <button id="clear-media" type="button">हटाएँ</button>
     </div>
+
+    <form id="chat-form">
+      <input id="img-input" type="file" accept="image/*" style="display:none;" />
+      <button id="img-btn" class="icon-btn" type="button" title="Photo">📷</button>
+      <button id="loc-btn" class="icon-btn" type="button" title="Location">📍</button>
+      <input id="msg-input" type="text" placeholder="अपना मैसेज लिखें..." />
+      <button class="send-btn" type="submit" title="भेजें">➤</button>
+    </form>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -176,162 +87,151 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    const FAQ_ITEMS = [
-      { id: "q1", q: "1. प्लान और कीमत क्या है?", a: "प्लान की जानकारी यहाँ एडिट करें।" },
-      { id: "q2", q: "2. QR कोड / पेमेंट कैसे मिलेगा?", a: "नीचे 'मेरा सवाल अलग है' दबाकर एडमिन से QR माँगें।" },
-      { id: "q3", q: "3. डेमो कैसे देखें?", a: "अपनी समस्या लिखें, टीम डेमो लिंक भेज देगी।" },
-      { id: "q4", q: "4. APK इंस्टॉल में दिक्कत है?", a: "फ़ोन मॉडल और एरर लिखकर भेजें।" },
-      { id: "q5", q: "5. एक्टिवेशन कब होगा?", a: "पेमेंट की पुष्टि के बाद एक्टिवेशन किया जाता है।" },
-      { id: "q6", q: "6. रिफंड / कैंसिलेशन नियम?", a: "नियम वेबसाइट के Terms पेज पर देखें।" },
-      { id: "q7", q: "7. शिकायत कैसे दर्ज करें?", a: "नीचे 'मेरा सवाल अलग है' चुनकर शिकायत लिखें।" },
-      { id: "q8", q: "8. सपोर्ट का समय क्या है?", a: "सामान्यतः सुबह 10 से रात 8 बजे तक।" }
+    const urlP = new URLSearchParams(location.search);
+    const SOURCE_META = {
+      sourceName: (urlP.get("src") || location.hostname || "yeskpn.in").trim(),
+      sourceType: (urlP.get("type") || "website").trim(),
+      sourceOrigin: (urlP.get("origin") || location.hostname || "web").trim()
+    };
+    document.getElementById("src-label").textContent = `${SOURCE_META.sourceName} • ${SOURCE_META.sourceType}`;
+
+    const FAQS = [
+      "1. प्लान और कीमत क्या है?",
+      "2. QR कोड / पेमेंट कैसे मिलेगा?",
+      "3. डेमो कैसे देखें?",
+      "4. APK इंस्टॉल में दिक्कत है?",
+      "5. एक्टिवेशन कब होगा?",
+      "6. रिफंड / कैंसिलेशन नियम?",
+      "7. शिकायत कैसे दर्ज करें?",
+      "8. सपोर्ट का समय क्या है?"
     ];
+    const faqBar = document.getElementById("faq-bar");
+    FAQS.forEach((q) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "faq-chip"; b.textContent = q;
+      b.onclick = () => sendVisitorMsg({ text: q });
+      faqBar.appendChild(b);
+    });
 
-    let currentUser = null, roomId = null, askedCount = 0, chatUnlocked = false;
-    const seenKeys = new Set();
+    const PROFILE_KEY = "yc_visitor_profile_v1";
+    let profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    const nameInp = document.getElementById("v-name"), phoneInp = document.getElementById("v-phone");
+    nameInp.value = profile.name || "";
+    phoneInp.value = profile.phone || "";
 
-    function startChat() {
-      const name = document.getElementById("vName").value.trim();
-      const phone = document.getElementById("vPhone").value.replace(/\D/g, "").trim();
-      const err = document.getElementById("errMsg");
-      if (name.length < 2) { err.textContent = "सही नाम लिखें।"; err.style.display = "block"; return; }
-      if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "सही 10 अंकों का मोबाइल नंबर लिखें।"; err.style.display = "block"; return; }
-      err.style.display = "none";
-      currentUser = { name, phone };
-      roomId = "visitor_" + phone;
-      localStorage.setItem("yc_visitor_user", JSON.stringify(currentUser));
-      openChat();
-    }
-
-    function resetUser() {
-      localStorage.removeItem("yc_visitor_user");
-      currentUser = null; roomId = null; askedCount = 0; chatUnlocked = false; seenKeys.clear();
-      document.getElementById("chatScreen").style.display = "none";
-      document.getElementById("entryGate").style.display = "flex";
-      document.getElementById("resetBtn").style.display = "none";
-      document.getElementById("composerBox").classList.remove("active");
-    }
-
-    function openChat() {
-      document.getElementById("entryGate").style.display = "none";
-      document.getElementById("chatScreen").style.display = "flex";
-      document.getElementById("resetBtn").style.display = "inline-block";
-      document.getElementById("userLabel").textContent = currentUser.name + " • " + currentUser.phone;
-      document.getElementById("messagesBox").innerHTML = "";
-      renderFaq();
-      appendBubble("नमस्ते " + currentUser.name + "! पहले नीचे 7-8 सवालों में से चुनें।", "bot", nowTime());
-
-      db.ref("chats/" + roomId + "/meta").update({
-        roomId: roomId,
-        visitorName: currentUser.name,
-        visitorPhone: currentUser.phone,
-        lastMessage: "Visitor: " + currentUser.name + " (" + currentUser.phone + ")",
-        updatedAt: Date.now()
-      });
-
-      db.ref("chats/" + roomId + "/messages").on("child_added", (snap) => {
-        if (seenKeys.has(snap.key)) return;
-        seenKeys.add(snap.key);
-        const m = snap.val();
-        if (!m || m.type === "faq") return;
-        appendBubble(m.text || "", m.senderRole === "admin" ? "bot" : "visitor", m.time || "");
-      });
-    }
-
-    function renderFaq() {
-      const list = document.getElementById("faqList");
-      list.innerHTML = "";
-      FAQ_ITEMS.forEach((item) => {
-        const b = document.createElement("button");
-        b.className = "faq-btn"; b.type = "button"; b.textContent = item.q;
-        b.onclick = () => selectFaq(item);
-        list.appendChild(b);
-      });
-      const custom = document.createElement("button");
-      custom.className = "faq-btn custom-trigger"; custom.type = "button";
-      custom.textContent = "मेरा सवाल अलग है / सीधे चैट करें";
-      custom.onclick = () => unlockChat();
-      list.appendChild(custom);
-      updateCount();
-    }
-
-    function updateCount() {
-      document.getElementById("faqCount").textContent = Math.min(askedCount, FAQ_ITEMS.length) + "/" + FAQ_ITEMS.length;
-    }
-
-    function selectFaq(item) {
-      askedCount++; updateCount();
-      const t = nowTime();
-      appendBubble(item.q, "visitor", t);
-      appendBubble(item.a, "bot", t);
-      pushMsg(item.q, "visitor", "faq");
-      if (askedCount >= FAQ_ITEMS.length) unlockChat();
-    }
-
-    function unlockChat() {
-      if (!chatUnlocked) {
-        chatUnlocked = true;
-        document.getElementById("composerBox").classList.add("active");
-        document.getElementById("modeBadge").textContent = "लाइव चैट चालू";
-        appendBubble("अब आप नीचे अपना सवाल या शिकायत लिखकर भेज सकते हैं।", "bot", nowTime());
+    function getRoomId() {
+      const clean = String(profile.phone || "").replace(/\D/g, "").slice(-10);
+      if (clean.length >= 10) return `visitor_${clean}`;
+      if (!profile.anonId) {
+        profile.anonId = "guest_" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
       }
-      document.getElementById("msgInput").focus();
+      return `visitor_${profile.anonId}`;
     }
 
-    function sendCustomMsg() {
-      const inp = document.getElementById("msgInput");
-      const text = inp.value.trim();
-      if (!text || !currentUser) return;
-      inp.value = "";
-      pushMsg(text, "visitor", "text");
-    }
+    let currentRoom = getRoomId(), msgsRef = null, pendingImg = null;
 
-    function pushMsg(text, role, type) {
-      const t = nowTime();
-      const ref = db.ref("chats/" + roomId + "/messages").push();
-      seenKeys.add(ref.key);
-      const payload = {
-        type: type,
-        text: text,
-        time: t,
-        senderRole: role,
-        visitorName: currentUser.name,
-        visitorPhone: currentUser.phone,
-        createdAt: Date.now()
-      };
-      ref.set(payload);
-      db.ref("chats/" + roomId + "/meta").update({
-        roomId: roomId,
-        visitorName: currentUser.name,
-        visitorPhone: currentUser.phone,
-        lastMessage: currentUser.name + " (" + currentUser.phone + "): " + text,
+    async function syncMeta(lastMessage = "") {
+      const roomId = getRoomId();
+      const meta = {
+        roomId,
+        visitorName: (profile.name || "").trim(),
+        visitorPhone: (profile.phone || "").replace(/\D/g, "").slice(-10),
+        ...SOURCE_META,
         updatedAt: Date.now()
+      };
+      if (lastMessage) meta.lastMessage = lastMessage;
+      await db.ref(`chats/${roomId}/meta`).update(meta);
+    }
+
+    function attachRoomListener() {
+      currentRoom = getRoomId();
+      if (msgsRef) msgsRef.off();
+      const box = document.getElementById("messages");
+      box.innerHTML = "";
+      msgsRef = db.ref(`chats/${currentRoom}/messages`).limitToLast(100);
+      msgsRef.on("child_added", (snap) => {
+        const m = snap.val(); if (!m) return;
+        const div = document.createElement("div");
+        div.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
+        if (m.text) { const t = document.createElement("div"); t.textContent = m.text; div.appendChild(t); }
+        if (m.imageUrl) { const im = document.createElement("img"); im.className = "media-img"; im.src = m.imageUrl; div.appendChild(im); }
+        if (m.qrUrl) { const im = document.createElement("img"); im.className = "media-img"; im.src = m.qrUrl; div.appendChild(im); }
+        if (m.audioData) { const au = document.createElement("audio"); au.className = "media-aud"; au.controls = true; au.src = m.audioData; div.appendChild(au); }
+        if (m.lat && m.lng) { const a = document.createElement("a"); a.href = `https://maps.google.com/?q=${m.lat},${m.lng}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = `📍 Maps (${m.lat}, ${m.lng})`; div.appendChild(a); }
+        const sm = document.createElement("small");
+        sm.textContent = `${m.senderRole === "admin" ? "yeskpn.in" : (profile.name || "Visitor")} • ${m.createdAt ? new Date(m.createdAt).toLocaleTimeString() : ""}`;
+        div.appendChild(sm);
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
       });
     }
 
-    function appendBubble(text, who, t) {
-      const box = document.getElementById("messagesBox");
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      const sm = document.createElement("div");
-      sm.className = "msg-meta"; sm.textContent = t;
-      div.appendChild(sm);
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
+    document.getElementById("save-profile").onclick = async () => {
+      profile.name = nameInp.value.trim();
+      profile.phone = phoneInp.value.replace(/\D/g, "").slice(-10);
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      attachRoomListener();
+      await syncMeta(`${profile.name || "Visitor"} connected`);
+      alert("जानकारी सेव हो गई!");
+    };
+
+    const imgInput = document.getElementById("img-input"), previewBar = document.getElementById("preview-bar");
+    document.getElementById("img-btn").onclick = () => imgInput.click();
+    document.getElementById("clear-media").onclick = () => { pendingImg = null; imgInput.value = ""; previewBar.style.display = "none"; };
+    imgInput.onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const im = new Image();
+        im.onload = () => {
+          const s = im.width > 800 ? 800 / im.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          pendingImg = c.toDataURL("image/jpeg", 0.72);
+          document.getElementById("preview-name").textContent = f.name;
+          previewBar.style.display = "flex";
+        };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("loc-btn").onclick = () => {
+      navigator.geolocation?.getCurrentPosition(
+        (p) => sendVisitorMsg({ lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), text: "📍 Location shared" }),
+        () => alert("Location permission नहीं मिली।")
+      );
+    };
+
+    async function sendVisitorMsg(extra = {}) {
+      const inp = document.getElementById("msg-input");
+      const text = (extra.text ?? inp.value).trim();
+      if (!text && !pendingImg && !extra.lat) return;
+      const now = Date.now();
+      const payload = {
+        type: pendingImg ? "image" : (extra.lat ? "location" : "text"),
+        text,
+        imageUrl: pendingImg || "",
+        lat: extra.lat || "",
+        lng: extra.lng || "",
+        visitorName: (profile.name || "").trim(),
+        visitorPhone: (profile.phone || "").replace(/\D/g, "").slice(-10),
+        ...SOURCE_META,
+        senderRole: "visitor",
+        createdAt: now
+      };
+      await db.ref(`chats/${getRoomId()}/messages`).push(payload);
+      const summary = `${profile.name || "Visitor"}: ${text || "📷 Photo"}`;
+      await syncMeta(summary);
+      if (!extra.text) inp.value = "";
+      pendingImg = null; imgInput.value = ""; previewBar.style.display = "none";
     }
 
-    function nowTime() {
-      return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    const saved = localStorage.getItem("yc_visitor_user");
-    if (saved) {
-      try {
-        const u = JSON.parse(saved);
-        if (u && u.name && u.phone) { currentUser = u; roomId = "visitor_" + u.phone; openChat(); }
-      } catch (e) {}
-    }
+    document.getElementById("chat-form").onsubmit = async (e) => { e.preventDefault(); await sendVisitorMsg(); };
+    attachRoomListener();
+    syncMeta().catch(() => {});
   </script>
 </body>
 </html>
