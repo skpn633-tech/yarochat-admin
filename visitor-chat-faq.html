@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YaroChat — सहायता व चैट</title>
+  <style>
+    :root {
+      --yc-dark: #156B3B;
+      --yc-main: #1D8348;
+      --yc-accent: #16a34a;
+      --yc-bg: #EFEAE2;
+      --yc-user: #D9FDD3;
+      --yc-bot: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 10px;
+    }
+    .chat-app {
+      width: 100%;
+      max-width: 440px;
+      height: 92vh;
+      max-height: 760px;
+      background: var(--yc-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+    .header {
+      background: linear-gradient(90deg, var(--yc-dark), var(--yc-main));
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-left img {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; object-fit: cover; border: 2px solid #bbf7d0;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: #dcfce7; }
+    .reset-btn {
+      background: rgba(255,255,255,0.2); color: #fff; border: none;
+      padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      cursor: pointer; display: none;
+    }
+    #entryGate {
+      flex: 1; background: #fff; padding: 26px 22px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    #entryGate img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--yc-dark); margin-bottom: 12px; }
+    #entryGate h2 { font-size: 19px; margin-bottom: 6px; color: #16201A; }
+    #entryGate p { font-size: 13px; color: #4b5563; margin-bottom: 16px; }
+    .field { width: 100%; margin-bottom: 12px; text-align: left; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
+    .field input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+    .start-btn {
+      width: 100%; background: var(--yc-accent); color: #fff; border: none;
+      padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .err-msg { color: #dc2626; font-size: 12px; margin-top: 8px; display: none; font-weight: 700; }
+    #chatScreen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    .user-strip {
+      background: #dcfce7; border-bottom: 1px solid #86efac;
+      padding: 6px 12px; font-size: 12px; color: #14532d;
+      display: flex; justify-content: space-between; font-weight: 700;
+    }
+    .messages {
+      flex: 1; overflow-y: auto; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .msg {
+      max-width: 85%; padding: 9px 12px; border-radius: 12px;
+      font-size: 13.5px; line-height: 1.45; white-space: pre-line;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .msg.visitor { align-self: flex-end; background: var(--yc-user); color: #111B21; }
+    .msg.bot { align-self: flex-start; background: var(--yc-bot); color: #111B21; border-left: 3px solid var(--yc-dark); }
+    .msg-meta { font-size: 10px; color: #6b7280; margin-top: 4px; text-align: right; }
+    .faq-panel {
+      background: #f8fafc; border-top: 1px solid #cbd5e1;
+      padding: 8px 10px; max-height: 205px; overflow-y: auto;
+    }
+    .faq-title { font-size: 11.5px; font-weight: 800; color: var(--yc-dark); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .faq-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .faq-btn {
+      background: #fff; color: #111827; border: 1px solid #86efac;
+      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .faq-btn:hover { background: var(--yc-dark); color: #fff; }
+    .faq-btn.custom-trigger { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    .composer {
+      background: #f0f2f5; padding: 8px 10px; display: none; gap: 8px; align-items: center; border-top: 1px solid #cbd5e1;
+    }
+    .composer.active { display: flex; }
+    .composer input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; background: #fff; }
+    .send-btn {
+      background: var(--yc-dark); color: #fff; border: none; width: 42px; height: 42px;
+      border-radius: 50%; font-size: 16px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-app">
+    <div class="header">
+      <div class="header-left">
+        <img src="./yarochat-192.png" alt="YaroChat" />
+        <div>
+          <div class="brand-title">YaroChat</div>
+          <div class="brand-sub">yeskpn.in सहायता</div>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn" onclick="resetUser()">बदलें</button>
+    </div>
+
+    <div id="entryGate">
+      <img src="./yarochat-192.png" alt="YaroChat" />
+      <h2>चैट शुरू करें</h2>
+      <p>कृपया अपना <strong>नाम</strong> और <strong>10 अंकों का मोबाइल नंबर</strong> डालें।</p>
+      <div class="field">
+        <label for="vName">आपका नाम *</label>
+        <input type="text" id="vName" placeholder="उदाहरण: अमित वर्मा" maxlength="50" />
+      </div>
+      <div class="field">
+        <label for="vPhone">मोबाइल नंबर *</label>
+        <input type="tel" id="vPhone" placeholder="उदाहरण: 9876543210" maxlength="10" inputmode="numeric" />
+      </div>
+      <button class="start-btn" onclick="startChat()">आगे बढ़ें</button>
+      <div class="err-msg" id="errMsg"></div>
+    </div>
+
+    <div id="chatScreen">
+      <div class="user-strip">
+        <span id="userLabel"></span>
+        <span id="modeBadge">विकल्प चुनें</span>
+      </div>
+      <div class="messages" id="messagesBox"></div>
+      <div class="faq-panel">
+        <div class="faq-title">
+          <span>सवाल चुनें (7-8 विकल्प)</span>
+          <span id="faqCount">0/8</span>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+      <div class="composer" id="composerBox">
+        <input type="text" id="msgInput" placeholder="अपना सवाल या शिकायत लिखें..." onkeydown="if(event.key==='Enter') sendCustomMsg();" />
+        <button class="send-btn" onclick="sendCustomMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
+      authDomain: "yarochat-a5794.firebaseapp.com",
+      databaseURL: "https://yarochat-a5794-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "yarochat-a5794",
+      storageBucket: "yarochat-a5794.firebasestorage.app",
+      messagingSenderId: "79872821389",
+      appId: "1:79872821389:web:3d6a4eb421bc5b7f3fbac4"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const FAQ_ITEMS = [
+      { id: "q1", q: "1. प्लान और कीमत क्या है?", a: "प्लान की जानकारी यहाँ एडिट करें।" },
+      { id: "q2", q: "2. QR कोड / पेमेंट कैसे मिलेगा?", a: "नीचे 'मेरा सवाल अलग है' दबाकर एडमिन से QR माँगें।" },
+      { id: "q3", q: "3. डेमो कैसे देखें?", a: "अपनी समस्या लिखें, टीम डेमो लिंक भेज देगी।" },
+      { id: "q4", q: "4. APK इंस्टॉल में दिक्कत है?", a: "फ़ोन मॉडल और एरर लिखकर भेजें।" },
+      { id: "q5", q: "5. एक्टिवेशन कब होगा?", a: "पेमेंट की पुष्टि के बाद एक्टिवेशन किया जाता है।" },
+      { id: "q6", q: "6. रिफंड / कैंसिलेशन नियम?", a: "नियम वेबसाइट के Terms पेज पर देखें।" },
+      { id: "q7", q: "7. शिकायत कैसे दर्ज करें?", a: "नीचे 'मेरा सवाल अलग है' चुनकर शिकायत लिखें।" },
+      { id: "q8", q: "8. सपोर्ट का समय क्या है?", a: "सामान्यतः सुबह 10 से रात 8 बजे तक।" }
+    ];
+
+    let currentUser = null, roomId = null, askedCount = 0, chatUnlocked = false;
+    const seenKeys = new Set();
+
+    function startChat() {
+      const name = document.getElementById("vName").value.trim();
+      const phone = document.getElementById("vPhone").value.replace(/\D/g, "").trim();
+      const err = document.getElementById("errMsg");
+      if (name.length < 2) { err.textContent = "सही नाम लिखें।"; err.style.display = "block"; return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = "सही 10 अंकों का मोबाइल नंबर लिखें।"; err.style.display = "block"; return; }
+      err.style.display = "none";
+      currentUser = { name, phone };
+      roomId = "visitor_" + phone;
+      localStorage.setItem("yc_visitor_user", JSON.stringify(currentUser));
+      openChat();
+    }
+
+    function resetUser() {
+      localStorage.removeItem("yc_visitor_user");
+      currentUser = null; roomId = null; askedCount = 0; chatUnlocked = false; seenKeys.clear();
+      document.getElementById("chatScreen").style.display = "none";
+      document.getElementById("entryGate").style.display = "flex";
+      document.getElementById("resetBtn").style.display = "none";
+      document.getElementById("composerBox").classList.remove("active");
+    }
+
+    function openChat() {
+      document.getElementById("entryGate").style.display = "none";
+      document.getElementById("chatScreen").style.display = "flex";
+      document.getElementById("resetBtn").style.display = "inline-block";
+      document.getElementById("userLabel").textContent = currentUser.name + " • " + currentUser.phone;
+      document.getElementById("messagesBox").innerHTML = "";
+      renderFaq();
+      appendBubble("नमस्ते " + currentUser.name + "! पहले नीचे 7-8 सवालों में से चुनें।", "bot", nowTime());
+
+      db.ref("chats/" + roomId + "/meta").update({
+        roomId: roomId,
+        visitorName: currentUser.name,
+        visitorPhone: currentUser.phone,
+        lastMessage: "Visitor: " + currentUser.name + " (" + currentUser.phone + ")",
+        updatedAt: Date.now()
+      });
+
+      db.ref("chats/" + roomId + "/messages").on("child_added", (snap) => {
+        if (seenKeys.has(snap.key)) return;
+        seenKeys.add(snap.key);
+        const m = snap.val();
+        if (!m || m.type === "faq") return;
+        appendBubble(m.text || "", m.senderRole === "admin" ? "bot" : "visitor", m.time || "");
+      });
+    }
+
+    function renderFaq() {
+      const list = document.getElementById("faqList");
+      list.innerHTML = "";
+      FAQ_ITEMS.forEach((item) => {
+        const b = document.createElement("button");
+        b.className = "faq-btn"; b.type = "button"; b.textContent = item.q;
+        b.onclick = () => selectFaq(item);
+        list.appendChild(b);
+      });
+      const custom = document.createElement("button");
+      custom.className = "faq-btn custom-trigger"; custom.type = "button";
+      custom.textContent = "मेरा सवाल अलग है / सीधे चैट करें";
+      custom.onclick = () => unlockChat();
+      list.appendChild(custom);
+      updateCount();
+    }
+
+    function updateCount() {
+      document.getElementById("faqCount").textContent = Math.min(askedCount, FAQ_ITEMS.length) + "/" + FAQ_ITEMS.length;
+    }
+
+    function selectFaq(item) {
+      askedCount++; updateCount();
+      const t = nowTime();
+      appendBubble(item.q, "visitor", t);
+      appendBubble(item.a, "bot", t);
+      pushMsg(item.q, "visitor", "faq");
+      if (askedCount >= FAQ_ITEMS.length) unlockChat();
+    }
+
+    function unlockChat() {
+      if (!chatUnlocked) {
+        chatUnlocked = true;
+        document.getElementById("composerBox").classList.add("active");
+        document.getElementById("modeBadge").textContent = "लाइव चैट चालू";
+        appendBubble("अब आप नीचे अपना सवाल या शिकायत लिखकर भेज सकते हैं।", "bot", nowTime());
+      }
+      document.getElementById("msgInput").focus();
+    }
+
+    function sendCustomMsg() {
+      const inp = document.getElementById("msgInput");
+      const text = inp.value.trim();
+      if (!text || !currentUser) return;
+      inp.value = "";
+      pushMsg(text, "visitor", "text");
+    }
+
+    function pushMsg(text, role, type) {
+      const t = nowTime();
+      const ref = db.ref("chats/" + roomId + "/messages").push();
+      seenKeys.add(ref.key);
+      const payload = {
+        type: type,
+        text: text,
+        time: t,
+        senderRole: role,
+        visitorName: currentUser.name,
+        visitorPhone: currentUser.phone,
+        createdAt: Date.now()
+      };
+      ref.set(payload);
+      db.ref("chats/" + roomId + "/meta").update({
+        roomId: roomId,
+        visitorName: currentUser.name,
+        visitorPhone: currentUser.phone,
+        lastMessage: currentUser.name + " (" + currentUser.phone + "): " + text,
+        updatedAt: Date.now()
+      });
+    }
+
+    function appendBubble(text, who, t) {
+      const box = document.getElementById("messagesBox");
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      const sm = document.createElement("div");
+      sm.className = "msg-meta"; sm.textContent = t;
+      div.appendChild(sm);
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    const saved = localStorage.getItem("yc_visitor_user");
+    if (saved) {
+      try {
+        const u = JSON.parse(saved);
+        if (u && u.name && u.phone) { currentUser = u; roomId = "visitor_" + u.phone; openChat(); }
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
