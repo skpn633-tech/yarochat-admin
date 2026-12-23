@@ -12,7 +12,7 @@
     body.theme-dark { --bg:#0B141A; --card:#111B21; --text:#E9EDEF; --muted:#8696A0; --border:#222E35; --mine:#005C4B; --hdr:linear-gradient(90deg,#0B3D22,#125431); }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     html, body { margin: 0; width: 100%; height: 100%; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: var(--card); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+    .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: var(--card); box-shadow: 0 10px 30px rgba(0,0,0,0.12); position: relative; }
     header { background: var(--hdr); color: #FFF; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
     .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .back-btn { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.18); color: #FFF; border-radius: 50%; width: 34px; height: 34px; font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
@@ -20,19 +20,26 @@
     header small { display: flex; align-items: center; gap: 6px; color: #DFF7C2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #EF4444; display: inline-block; }
     .dot.live { background: #22C55E; }
-    .hdr-btn { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: #FFF; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
-    #setup-box { padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-    #setup-box.hidden { display: none; }
+    .menu-btn { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.18); color: #FFF; border-radius: 50%; width: 36px; height: 36px; font-size: 19px; cursor: pointer; flex-shrink: 0; }
+
+    #v-menu { display: none; position: fixed; top: 60px; right: 12px; width: 250px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 32px rgba(0,0,0,0.25); z-index: 85; padding: 6px 0; }
+    #v-menu.open { display: block; }
+    #v-menu button { width: 100%; border: none; background: transparent; color: inherit; padding: 10px 14px; text-align: left; font-size: 13px; cursor: pointer; }
+    #v-menu button:hover { background: rgba(21,107,59,0.12); }
+
+    #setup-box { padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border); display: none; flex-direction: column; gap: 8px; flex-shrink: 0; }
+    #setup-box.open { display: flex; }
     .grid3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; }
     input, select { border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; font-size: 13px; background: var(--card); color: var(--text); min-width: 0; }
     .btn-g { border: none; border-radius: 9px; background: #156B3B; color: #FFF; padding: 8px 12px; font-weight: 600; cursor: pointer; }
-    .btn-s { border: 1px solid var(--border); border-radius: 9px; background: transparent; color: var(--text); padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 11px; background: transparent; color: var(--text); cursor: pointer; }
+
     #banner { display: none; padding: 6px 14px; font-size: 12px; font-weight: 600; }
     #banner.ok { display: block; background: #DCFCE7; color: #14532D; }
     #banner.warn { display: block; background: #FEF3C7; color: #92400E; }
     #banner.err { display: block; background: #FEE2E2; color: #991B1B; }
+
     #messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
     .welcome-card { background: var(--card); border-radius: 14px; padding: 12px 14px; border-left: 4px solid #1A73E8; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .opt-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -51,8 +58,12 @@
     form input[type="text"] { flex: 1; border-radius: 20px; padding: 9px 12px; }
     .icon-btn { border: 1px solid var(--border); background: transparent; color: var(--text); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; }
     .send-btn { border: none; background: #156B3B; color: #FFF; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
-    #pin-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 90; padding: 16px; }
-    .pin-card { background: var(--card); color: var(--text); border-radius: 16px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
+
+    #lock-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 95; padding: 16px; }
+    .lock-card { background: var(--card); color: var(--text); border-radius: 16px; padding: 20px; width: 100%; max-width: 340px; text-align: center; }
+    .pat-grid { display: grid; grid-template-columns: repeat(3, 56px); gap: 10px; justify-content: center; margin: 12px 0; }
+    .pat-dot { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #156B3B; background: transparent; color: var(--text); font-weight: 700; cursor: pointer; }
+    .pat-dot.picked { background: #156B3B; color: #FFF; }
   </style>
 </head>
 <body>
@@ -66,11 +77,19 @@
           <small><span id="status-dot" class="dot"></span><span id="status-text">ऑफ़लाइन • मैसेज छोड़ें</span></small>
         </div>
       </div>
-      <div style="display:flex;gap:5px;">
-        <button id="theme-btn" class="hdr-btn" type="button">थीम</button>
-        <button id="edit-profile-btn" class="hdr-btn" type="button">प्रोफ़ाइल</button>
-      </div>
+      <button id="v-menu-btn" class="menu-btn" type="button" title="मेनू">⋮</button>
     </header>
+
+    <div id="v-menu">
+      <button data-act="profile" type="button">👤 प्रोफ़ाइल / नंबर बदलें</button>
+      <button data-act="theme-light" type="button">☀️ Theme: White</button>
+      <button data-act="theme-dim" type="button">🌥️ Theme: Dim</button>
+      <button data-act="theme-dark" type="button">🌙 Theme: Black</button>
+      <button data-act="pin" type="button">🔐 लोकल PIN सेट/हटाएँ</button>
+      <button data-act="pattern" type="button">⠿ पैटर्न लॉक सेट/हटाएँ</button>
+      <button data-act="keep" type="button">📌 30d+ अनुमति माँगें</button>
+      <button data-act="social" type="button">🔗 सोशल लिंक्स</button>
+    </div>
 
     <div id="setup-box">
       <div class="grid3">
@@ -80,10 +99,7 @@
       </div>
       <div class="chips" id="saved-profiles"></div>
       <div class="chips">
-        <select id="theme-select"><option value="light">White</option><option value="dim">Dim</option><option value="dark">Black</option></select>
-        <button id="set-pin-btn" class="btn-s" type="button">PIN</button>
-        <button id="switch-btn" class="btn-s" type="button">नंबर बदलें</button>
-        <button id="req-keep-btn" class="btn-s" type="button">30d+ अनुमति माँगें</button>
+        <button id="switch-btn" class="chip" type="button">+ नया नंबर जोड़ें</button>
       </div>
     </div>
 
@@ -114,7 +130,16 @@
     </form>
   </div>
 
-  <div id="pin-modal"><div class="pin-card"><h3 style="margin:0 0 8px;">PIN लॉक</h3><input id="pin-inp" type="password" maxlength="6" style="width:100%;text-align:center;margin-bottom:10px;"/><button id="pin-ok" class="btn-g" type="button" style="width:100%;">Unlock</button></div></div>
+  <div id="lock-modal">
+    <div class="lock-card">
+      <h3 id="lock-title" style="margin:0 0 8px;">लॉक खोलें</h3>
+      <div id="pin-area" style="display:none;"><input id="pin-inp" type="password" maxlength="6" style="width:100%;text-align:center;margin-bottom:10px;"/><button id="pin-ok" class="btn-g" type="button" style="width:100%;">Unlock</button></div>
+      <div id="pat-area" style="display:none;">
+        <div class="pat-grid" id="pat-grid"></div>
+        <button id="pat-ok" class="btn-g" type="button" style="width:100%;">Verify Pattern</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -136,50 +161,61 @@
     const returnUrl = urlP.get("return") || "";
     document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); else if (returnUrl) window.location.href = returnUrl; else if (window.opener && !window.opener.closed) window.close(); else window.location.href = "https://yeskpn.in"; };
 
-    const STORE_KEY = "yc_visitor_store_v3";
-    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"profiles":[],"activePhone":"","theme":"light","pin":""}');
-    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); document.getElementById("theme-select").value = store.theme; localStorage.setItem(STORE_KEY, JSON.stringify(store)); };
+    const STORE_KEY = "yc_visitor_store_v4";
+    const store = JSON.parse(localStorage.getItem(STORE_KEY) || '{"profiles":[],"activePhone":"","theme":"light","pin":"","pattern":""}');
+    const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); localStorage.setItem(STORE_KEY, JSON.stringify(store)); };
     applyTheme(store.theme);
-    const cycle = ["light","dim","dark"];
-    document.getElementById("theme-btn").onclick = () => applyTheme(cycle[(cycle.indexOf(store.theme)+1)%3]);
-    document.getElementById("theme-select").onchange = (e) => applyTheme(e.target.value);
+
+    const vMenu = document.getElementById("v-menu"), setupBox = document.getElementById("setup-box");
+    document.getElementById("v-menu-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.toggle("open"); };
+    document.addEventListener("click", (e) => { if (!vMenu.contains(e.target) && e.target.id !== "v-menu-btn") vMenu.classList.remove("open"); });
+
+    vMenu.querySelectorAll("[data-act]").forEach((b) => {
+      b.onclick = async () => {
+        vMenu.classList.remove("open"); const a = b.dataset.act;
+        if (a === "profile") setupBox.classList.toggle("open");
+        else if (a === "theme-light") applyTheme("light");
+        else if (a === "theme-dim") applyTheme("dim");
+        else if (a === "theme-dark") applyTheme("dark");
+        else if (a === "pin") { const p = prompt("4-6 अंक PIN (हटाने के लिए खाली छोड़ें):", store.pin || ""); if (p !== null) { store.pin = p.trim(); localStorage.setItem(STORE_KEY, JSON.stringify(store)); setBanner(store.pin ? "✓ PIN सेव" : "PIN हटाया", "ok"); } }
+        else if (a === "pattern") { const pat = prompt("3-6 अंक का पैटर्न क्रम (जैसे 12589, हटाने के लिए खाली छोड़ें):", store.pattern || ""); if (pat !== null) { store.pattern = pat.trim(); localStorage.setItem(STORE_KEY, JSON.stringify(store)); setBanner(store.pattern ? "✓ Pattern सेव" : "Pattern हटाया", "ok"); } }
+        else if (a === "keep") { await db.ref(`chats/${getRoomId()}/meta`).update({ retentionRequest: "pending", updatedAt: Date.now() }); setBanner("✓ 30d+ अनुमति भेज दी गई", "ok"); }
+        else if (a === "social") { const s = (await db.ref("chatsConfig/social").once("value")).val() || {}; alert(`WhatsApp: ${s.whatsapp || "-"}\nTelegram: ${s.telegram || "-"}`); }
+      };
+    });
+
+    if (store.pin || store.pattern) {
+      const lm = document.getElementById("lock-modal"); lm.style.display = "flex";
+      if (store.pin) {
+        document.getElementById("pin-area").style.display = "block";
+        document.getElementById("pin-ok").onclick = () => document.getElementById("pin-inp").value.trim() === store.pin ? (lm.style.display = "none") : alert("गलत PIN");
+      } else {
+        document.getElementById("pat-area").style.display = "block";
+        const grid = document.getElementById("pat-grid"); let seq = [];
+        for (let i = 1; i <= 9; i++) { const d = document.createElement("button"); d.type = "button"; d.className = "pat-dot"; d.textContent = String(i); d.onclick = () => { seq.push(String(i)); d.classList.add("picked"); }; grid.appendChild(d); }
+        document.getElementById("pat-ok").onclick = () => seq.join("") === store.pattern ? (lm.style.display = "none") : (seq = [], grid.querySelectorAll(".pat-dot").forEach((x) => x.classList.remove("picked")), alert("गलत Pattern"));
+      }
+    }
 
     const normPhone = (p) => String(p||"").replace(/\D/g,"").slice(-10);
     let active = store.profiles.find((p)=>p.phone===store.activePhone) || store.profiles[0] || { name:"", phone:"", anonId:"g_"+Math.random().toString(36).slice(2,7) };
-    const nameInp = document.getElementById("v-name"), phoneInp = document.getElementById("v-phone"), setupBox = document.getElementById("setup-box"), banner = document.getElementById("banner");
+    const nameInp = document.getElementById("v-name"), phoneInp = document.getElementById("v-phone"), banner = document.getElementById("banner");
     const setBanner = (m,c="ok") => { banner.textContent=m; banner.className=c; };
     let roomMeta = {}, msgsRef = null, pendingImg = null, lastSent = 0, strikes = 0, blocked = false;
-
     const getRoomId = () => normPhone(active.phone).length >= 10 ? `visitor_${normPhone(active.phone)}` : `visitor_${active.anonId}`;
-    function renderChips() { const b = document.getElementById("saved-profiles"); b.innerHTML = ""; store.profiles.slice(0,3).forEach((p) => { const btn = document.createElement("button"); btn.type="button"; btn.className="chip"; btn.textContent=`${p.name||"User"} (${p.phone})`; btn.onclick=()=>{ active={...p}; store.activePhone=p.phone; localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(false); attachRoom(); }; b.appendChild(btn); }); }
-    function syncUI(open=false) { nameInp.value=active.name||""; phoneInp.value=active.phone||""; setupBox.classList.toggle("hidden", !!(active.name||active.phone) && !open); document.getElementById("hdr-title").textContent = active.name ? `${active.name}${active.phone?` • ${active.phone}`:""}` : "YaroChat Support"; renderChips(); }
-    syncUI(false);
-    document.getElementById("edit-profile-btn").onclick = () => setupBox.classList.toggle("hidden");
-    document.getElementById("set-pin-btn").onclick = () => { const p = prompt("4-6 अंक PIN:", store.pin||""); if (p!==null){ store.pin=p.trim(); localStorage.setItem(STORE_KEY,JSON.stringify(store)); setBanner(store.pin?"✓ PIN सेव":"PIN हटाया","ok"); } };
-    document.getElementById("switch-btn").onclick = () => { active={name:"",phone:"",anonId:"g_"+Math.random().toString(36).slice(2,7)}; store.activePhone=""; localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(true); attachRoom(); };
-    document.getElementById("req-keep-btn").onclick = async () => { await db.ref(`chats/${getRoomId()}/meta`).update({ retentionRequest:"pending", updatedAt:Date.now() }); setBanner("✓ 30 दिन से आगे रखने की अनुमति भेज दी गई", "ok"); };
-    if (store.pin) { const pm=document.getElementById("pin-modal"); pm.style.display="flex"; document.getElementById("pin-ok").onclick=()=>document.getElementById("pin-inp").value.trim()===store.pin?(pm.style.display="none"):alert("गलत PIN"); }
+    function renderChips() { const box = document.getElementById("saved-profiles"); box.innerHTML = ""; store.profiles.slice(0,3).forEach((p) => { const btn = document.createElement("button"); btn.type="button"; btn.className="chip"; btn.textContent=`${p.name||"User"} (${p.phone})`; btn.onclick=()=>{ active={...p}; store.activePhone=p.phone; localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(); attachRoom(); }; box.appendChild(btn); }); }
+    function syncUI() { nameInp.value=active.name||""; phoneInp.value=active.phone||""; document.getElementById("hdr-title").textContent = active.name ? `${active.name}${active.phone?` • ${active.phone}`:""}` : "YaroChat Support"; renderChips(); }
+    syncUI();
+    document.getElementById("switch-btn").onclick = () => { active={name:"",phone:"",anonId:"g_"+Math.random().toString(36).slice(2,7)}; store.activePhone=""; localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(); attachRoom(); };
 
     let FAQS = [{q:"प्लान और सब्सक्रिप्शन क्या हैं?",a:"प्लान की रिक्वेस्ट दर्ज हो गई है।"},{q:"आज के ऑफ़र क्या चल रहे हैं?",a:"ऑफ़र रिक्वेस्ट दर्ज हो गई है।"},{q:"QR कोड / पेमेंट कैसे मिलेगा?",a:"QR अनुरोध भेज दिया गया है।"}];
-    function renderFaq() {
-      const top=document.getElementById("top-options"), picker=document.getElementById("faq-picker"); top.innerHTML="";
-      FAQS.slice(0,3).forEach((f)=>{ const b=document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({text:f.q,autoReply:f.a}); top.appendChild(b); });
-      const m=document.createElement("button"); m.type="button"; m.className="opt-btn"; m.textContent="अन्य / सर्च ▾"; m.onclick=()=>picker.classList.toggle("open"); top.appendChild(m);
-    }
+    function renderFaq() { const top=document.getElementById("top-options"), picker=document.getElementById("faq-picker"); top.innerHTML=""; FAQS.slice(0,3).forEach((f)=>{ const b=document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({text:f.q,autoReply:f.a}); top.appendChild(b); }); const m=document.createElement("button"); m.type="button"; m.className="opt-btn"; m.textContent="अन्य / सर्च ▾"; m.onclick=()=>picker.classList.toggle("open"); top.appendChild(m); }
     renderFaq();
     db.ref("faqItems").on("value",(s)=>{ const v=s.val(); if(!v)return; const arr=Array.isArray(v)?v.filter(Boolean):Object.values(v).filter(Boolean); if(arr.length){ FAQS=arr; renderFaq(); } });
     document.getElementById("faq-search").oninput=(e)=>{ const q=e.target.value.trim().toLowerCase(), l=document.getElementById("faq-list"); l.innerHTML=""; FAQS.filter((f)=>!q||f.q.toLowerCase().includes(q)).forEach((f)=>{ const b=document.createElement("button"); b.type="button"; b.className="faq-row"; b.textContent=f.q; b.onclick=()=>sendMsg({text:f.q,autoReply:f.a}); l.appendChild(b); }); };
-
     db.ref("chatsConfig/presence").on("value",(s)=>{ const live=s.val()?.status==="live"; document.getElementById("status-dot").classList.toggle("live",live); document.getElementById("status-text").textContent=live?"ऑनलाइन • तुरंत बात संभव":"ऑफ़लाइन • मैसेज छोड़ें"; });
 
-    async function checkBlock() {
-      const ph=normPhone(active.phone); if(ph.length<10){blocked=false;return;}
-      const b=(await db.ref(`blocked/phones/${ph}`).once("value")).val();
-      if(!b){blocked=false;return;}
-      blocked = !!(b.permanent || (Number(b.until||0) > Date.now()));
-      if(blocked) setBanner(b.permanent?"यह नंबर ब्लॉक है।":`यह नंबर ${new Date(b.until).toLocaleString()} तक ब्लॉक है।`,"err");
-    }
-
+    async function checkBlock() { const ph=normPhone(active.phone); if(ph.length<10){blocked=false;return;} const b=(await db.ref(`blocked/phones/${ph}`).once("value")).val(); if(!b){blocked=false;return;} blocked = !!(b.permanent || (Number(b.until||0) > Date.now())); if(blocked) setBanner(b.permanent?"यह नंबर ब्लॉक है।":`यह नंबर ${new Date(b.until).toLocaleString()} तक ब्लॉक है।`,"err"); }
     const tickHtml=(m)=>m.senderRole!=="visitor"?"":(Number(roomMeta.lastAdminReplyAt||0)>=Number(m.createdAt||0)?`<span class="tick seen">✓✓</span>`:(Number(roomMeta.adminSeenAt||0)>=Number(m.createdAt||0)?`<span class="tick seen">✓</span>`:`<span>•</span>`));
     function attachRoom() {
       const id=getRoomId(); checkBlock().catch(()=>{});
@@ -193,7 +229,7 @@
     document.getElementById("save-profile").onclick=async()=>{
       const name=nameInp.value.trim(), phone=normPhone(phoneInp.value); active.name=name; active.phone=phone;
       if(phone.length>=10){ const idx=store.profiles.findIndex((p)=>p.phone===phone); const e={name,phone,anonId:active.anonId}; if(idx>=0)store.profiles[idx]=e; else store.profiles.unshift(e); store.profiles=store.profiles.slice(0,3); store.activePhone=phone; }
-      localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(false); await checkBlock(); if(blocked)return; attachRoom();
+      localStorage.setItem(STORE_KEY,JSON.stringify(store)); syncUI(); setupBox.classList.remove("open"); await checkBlock(); if(blocked)return; attachRoom();
       const ref=db.ref(`chats/${getRoomId()}/meta`), cur=(await ref.once("value")).val()||{};
       await ref.update({roomId:getRoomId(),visitorName:name,visitorPhone:phone,...SOURCE_META,registeredAt:cur.registeredAt||Date.now(),retentionDays:cur.retentionDays||7,updatedAt:Date.now()});
       setBanner("✓ प्रोफ़ाइल सेव","ok");
@@ -208,7 +244,7 @@
     async function sendMsg(extra={}) {
       await checkBlock(); if(blocked)return;
       const now=Date.now();
-      if(now-lastSent<2500){ strikes++; if(strikes>=3){ const ph=normPhone(active.phone); if(ph.length>=10)await db.ref(`blocked/phones/${ph}`).set({until:now+86400000,reason:"spam",updatedAt:now}); blocked=true; return setBanner("स्पैम के कारण 24 घंटे के लिए ब्लॉक।","err"); } return setBanner(`चेतावनी ${strikes}/3: नंबर ब्लॉक हो सकता है।`,"warn"); }
+      if(now-lastSent<2500){ strikes++; if(strikes>=3){ const ph=normPhone(active.phone); if(ph.length>=10)await db.ref(`blocked/phones/${ph}`).set({until:now+43200000,strikes:1,reason:"spam_12h",updatedAt:now}); blocked=true; return setBanner("स्पैम के कारण 12 घंटे के लिए ब्लॉक।","err"); } return setBanner(`चेतावनी ${strikes}/3: नंबर ब्लॉक हो सकता है।`,"warn"); }
       const inp=document.getElementById("msg-input"), text=(extra.text??inp.value).trim();
       if(!text&&!pendingImg&&!extra.lat)return;
       lastSent=now;

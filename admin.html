@@ -44,7 +44,7 @@
     .sel-btn { border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #FFF; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .sel-btn.danger { background: #C62828; border-color: #C62828; }
 
-    #header-menu { position: fixed; top: 58px; right: 14px; width: 285px; max-width: calc(100vw - 28px); background: #FFF; color: #16201A; border-radius: 14px; box-shadow: 0 16px 38px rgba(0,0,0,0.24); border: 1px solid #DCE7DF; padding: 6px 0; display: none; flex-direction: column; z-index: 140; max-height: calc(100vh - 80px); overflow-y: auto; }
+    #header-menu { position: fixed; top: 58px; right: 14px; width: 295px; max-width: calc(100vw - 28px); background: #FFF; color: #16201A; border-radius: 14px; box-shadow: 0 16px 38px rgba(0,0,0,0.24); border: 1px solid #DCE7DF; padding: 6px 0; display: none; flex-direction: column; z-index: 140; max-height: calc(100vh - 80px); overflow-y: auto; }
     #header-menu.open { display: flex; }
     .menu-item { width: 100%; border: none; background: transparent; color: #16201A; padding: 10px 16px; text-align: left; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .menu-item:hover { background: #E9F6E3; }
@@ -75,36 +75,34 @@
     .unread-tick { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; background: #1A73E8; color: #FFF; font-size: 11px; font-weight: 800; flex-shrink: 0; }
     .room-meta-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
     .src-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: #E8F5E9; color: #156B3B; border: 1px solid #C8E6C9; }
-    .src-badge.app { background: #E3F2FD; color: #0D47A1; border-color: #BBDEFB; }
     .src-badge.keep { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-    .room-more { border: none; background: transparent; color: #54656F; border-radius: 6px; padding: 4px 6px; cursor: pointer; font-size: 16px; flex-shrink: 0; }
 
     main { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background-color: #EFEAE2; background-image: radial-gradient(rgba(21,107,59,0.08) 1px, transparent 1px); background-size: 18px 18px; }
     #messages { flex: 1; padding: 16px; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; }
-    .msg-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; user-select: none; }
+    .msg-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; }
     .msg-row.admin { justify-content: flex-end; }
     .msg-row.visitor { justify-content: flex-start; }
     .msg-check { display: none; margin-top: 12px; width: 18px; height: 18px; accent-color: #156B3B; cursor: pointer; flex-shrink: 0; }
     .select-mode .msg-check { display: inline-block; }
-    .msg { position: relative; max-width: min(78%, 520px); padding: 9px 28px 9px 12px; border-radius: 12px; font-size: 14.5px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .msg { position: relative; max-width: min(78%, 520px); padding: 9px 34px 9px 12px; border-radius: 12px; font-size: 14.5px; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
     .msg.admin { background: #D9FDD3; color: #111B21; border-top-right-radius: 3px; }
     .msg.visitor { background: #FFF; color: #111B21; border-top-left-radius: 3px; }
-    .msg-del-one { position: absolute; top: 4px; right: 4px; border: none; background: transparent; color: #54656F; font-size: 12px; cursor: pointer; opacity: 0.65; padding: 2px 5px; border-radius: 6px; }
-    .msg.selected { outline: 2px solid #156B3B; }
+    .msg-del-one { position: absolute; top: 4px; right: 4px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155; font-size: 12px; cursor: pointer; opacity: 1; padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .msg-del-one:hover { background: #FEE2E2; color: #B42318; border-color: #FCA5A5; }
     .msg img.media-img { max-width: 100%; width: 260px; border-radius: 9px; margin-top: 6px; display: block; }
     .msg .qr-msg-box { margin-top: 6px; background: #FFF; border: 1px solid #C8D7CD; border-radius: 10px; padding: 10px; max-width: 240px; }
     .msg .qr-msg-box img { width: 170px; height: 170px; display: block; margin: 0 auto 6px; }
     .msg audio.media-aud { max-width: 100%; width: 250px; margin-top: 6px; display: block; }
     .msg .sticker-view { font-size: 52px; line-height: 1.1; }
     .msg .file-box { margin-top: 6px; padding: 8px 10px; background: rgba(0,0,0,0.06); border-radius: 8px; font-size: 12px; }
-    .msg small { display: block; opacity: 0.68; font-size: 11px; margin-top: 5px; text-align: right; }
+    .msg small { display: block; opacity: 0.72; font-size: 11px; margin-top: 5px; text-align: right; }
 
-    #pay-side-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 320px; max-width: 92vw; background: #FFF; border-left: 1px solid #DCE7DF; box-shadow: -10px 0 28px rgba(0,0,0,0.12); display: none; z-index: 45; flex-direction: column; overflow-y: auto; padding: 14px; }
+    #pay-side-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 320px; max-width: 92vw; background: #FFF; color: #16201A; border-left: 1px solid #DCE7DF; box-shadow: -10px 0 28px rgba(0,0,0,0.12); display: none; z-index: 45; flex-direction: column; overflow-y: auto; padding: 14px; }
     #pay-side-panel.open { display: flex; }
     .panel-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #E6EFE9; margin-bottom: 10px; }
     .panel-top h4 { margin: 0; color: #156B3B; font-size: 15px; }
     .x-btn { border: none; background: #F0F5F2; color: #16201A; border-radius: 8px; padding: 4px 9px; cursor: pointer; font-weight: 700; }
-    #pay-side-panel input { width: 100%; border: 1px solid #C8D7CD; border-radius: 9px; padding: 8px 10px; font-size: 13px; margin-bottom: 8px; }
+    #pay-side-panel input { width: 100%; border: 1px solid #C8D7CD; border-radius: 9px; padding: 8px 10px; font-size: 13px; margin-bottom: 8px; background: #FFF; color: #16201A; }
     .qr-preview { text-align: center; background: #F7FAF8; border: 1px dashed #B7D5BE; border-radius: 12px; padding: 10px; margin: 6px 0 10px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .qr-preview img { width: 175px; height: 175px; display: none; margin: 0 auto 6px; border-radius: 8px; }
     .qr-preview.has-qr img { display: block; }
@@ -118,7 +116,6 @@
     .drawer-view { position: absolute; inset: 0; overflow-y: auto; padding: 12px 16px; transition: transform 0.22s ease; background: #FFF; }
     .drawer-view.hidden-right { transform: translateX(100%); }
     .drawer-row { width: 100%; border: none; border-bottom: 1px solid #EEF3F0; background: #FFF; padding: 13px 6px; text-align: left; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
-    .drawer-row:hover { background: #F4F9F5; }
     .drawer-row small { display: block; color: #56685E; font-size: 12px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #EEF3F0; font-size: 14px; }
     .box-card { margin-top: 10px; padding: 12px; border: 1px solid #DCE7DF; border-radius: 12px; background: #F7FAF8; }
@@ -137,7 +134,6 @@
     .emoji-grid button { background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px; }
     #attach-menu { left: 56px; width: 255px; max-width: calc(100% - 72px); padding: 8px 0; }
     .attach-item { width: 100%; background: none; border: none; color: #E9EDEF; display: flex; align-items: center; gap: 12px; padding: 10px 16px; font-size: 14px; cursor: pointer; text-align: left; }
-    .attach-item:hover { background: #2A3942; }
     .attach-sep { height: 1px; background: #32414A; margin: 6px 0; }
 
     #media-preview-bar { display: none; align-items: center; gap: 10px; padding: 8px 14px; background: #E9F6E3; border-top: 1px solid #DCE7DF; font-size: 13px; flex-shrink: 0; }
@@ -152,12 +148,6 @@
     #reply-input { flex: 1; border: none; background: transparent; padding: 7px 6px; font-size: 14px; outline: none; min-width: 0; }
     #reply-form button[type="submit"] { border: none; border-radius: 50%; background: #156B3B; color: #FFF; width: 42px; height: 42px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     #reply-form button[type="submit"] svg { width: 20px; height: 20px; fill: currentColor; }
-
-    .ctx-menu { position: fixed; display: none; min-width: 205px; background: #FFF; border: 1px solid #DCE7DF; border-radius: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.22); padding: 5px 0; z-index: 210; }
-    .ctx-menu.open { display: block; }
-    .ctx-menu button { width: 100%; border: none; background: transparent; padding: 9px 14px; text-align: left; font-size: 13px; cursor: pointer; color: #16201A; }
-    .ctx-menu button:hover { background: #E9F6E3; }
-    .ctx-menu button.danger { color: #B42318; font-weight: 600; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 170; padding: 16px; }
     .modal { background: #FFF; border-radius: 16px; width: 100%; max-width: 440px; padding: 20px; }
@@ -184,7 +174,7 @@
       <img src="./yarochat-192.png" alt="YaroChat" class="logo-badge" />
       <h2 style="margin:0 0 6px;">YaroChat • yeskpn.in</h2>
       <p style="margin:0 0 18px;color:#55665D;font-size:14px;">Admin Sign-In</p>
-      <button id="google-login" class="btn">Google से लॉगिन करें</button>
+      <button id="google-login" class="btn" type="button">Google से लॉगिन करें</button>
       <p id="login-status" style="margin:12px 0 0;color:#B42318;font-size:13px;"></p>
     </div>
   </div>
@@ -230,17 +220,16 @@
     <div id="header-menu">
       <button class="menu-item" data-m="live" type="button"><span id="menu-live-label">🟢 Set Online (Live)</span><span class="menu-tag">Status</span></button>
       <button class="menu-item" data-m="keep" type="button"><span id="menu-keep-label">📌 Keep Room</span><span class="menu-tag">7/15/30d</span></button>
-      <button class="menu-item" data-m="hide" type="button"><span>🙈 Hide Room (Me Only)</span><span class="menu-tag">Safe</span></button>
+      <button class="menu-item" data-m="hide" type="button"><span id="menu-hide-label">🙈 Hide Room (Me Only)</span><span class="menu-tag">Safe</span></button>
       <div class="menu-sep"></div>
-      <button class="menu-item" data-m="block24" type="button"><span>⏳ Block 24 Hours</span><span class="menu-tag">Temp</span></button>
-      <button class="menu-item" data-m="block48" type="button"><span>⏳ Block 48 Hours</span><span class="menu-tag">Temp</span></button>
-      <button class="menu-item danger" data-m="blockperm" type="button"><span>🚫 Permanent Block</span><span class="menu-tag">Ban</span></button>
+      <button class="menu-item" data-m="tempblock" type="button"><span id="menu-temp-label">⏳ Temp Block (12h/24h/48h)</span><span class="menu-tag">Auto</span></button>
+      <button class="menu-item danger" data-m="blockperm" type="button"><span id="menu-perm-label">🚫 Permanent Block</span><span class="menu-tag">Ban</span></button>
       <div class="menu-sep"></div>
-      <button class="menu-item" data-m="select" type="button"><span>☑️ Select / Delete</span><span class="menu-tag">Alt+A</span></button>
+      <button class="menu-item" data-m="select" type="button"><span id="menu-select-label">☑️ Select / Delete</span><span class="menu-tag">Alt+A</span></button>
       <button class="menu-item" data-m="group" type="button"><span>👥 Privacy Group</span><span class="menu-tag">Alt+N</span></button>
       <button class="menu-item" data-m="pay" type="button"><span>💳 QR / Pay Panel</span><span class="menu-tag">Alt+Q</span></button>
       <button class="menu-item" data-m="phone" type="button"><span>📞 WhatsApp / SMS</span></button>
-      <button class="menu-item" data-m="lang" type="button"><span>🌐 भाषा / Language</span><span class="menu-tag" id="lang-badge">HI</span></button>
+      <button class="menu-item" data-m="lang" type="button"><span id="menu-lang-label">🌐 भाषा / Language</span><span class="menu-tag" id="lang-badge">HI</span></button>
       <button class="menu-item" data-m="lock" type="button"><span>🔒 Lock App (PIN)</span><span class="menu-tag">Alt+L</span></button>
       <button class="menu-item" data-m="settings" type="button"><span>⚙️ Settings &amp; Rules</span><span class="menu-tag">Alt+S</span></button>
       <div class="menu-sep"></div>
@@ -345,10 +334,10 @@
       <div class="drawer-stage">
         <div id="drawer-root" class="drawer-view">
           <button class="drawer-row" data-sub="retention" type="button"><div><strong>⏳ Retention &amp; Cleanup</strong><small>7/15/30 days from register, Keep, Manual Cleanup</small></div><span>›</span></button>
-          <button class="drawer-row" data-sub="blocklist" type="button"><div><strong>🚫 Block &amp; Unblock Numbers</strong><small>24h/48h/Perm ban &amp; Audit log</small></div><span>›</span></button>
+          <button class="drawer-row" data-sub="blocklist" type="button"><div><strong>🚫 Block &amp; Unblock Numbers</strong><small>Auto 12h→24h→48h &amp; Audit log</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="notify" type="button"><div><strong>🔔 Notifications &amp; Ringtone</strong><small>No site name, repeat 1/2/3 times, custom tone</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="sources" type="button"><div><strong>🔗 Sites &amp; APK Links</strong><small>Source names &amp; visitor links</small></div><span>›</span></button>
-          <button class="drawer-row" data-sub="privacy" type="button"><div><strong>🔐 Privacy, PIN &amp; Auto-Lock</strong><small>PIN lock, auto-lock timer, social links</small></div><span>›</span></button>
+          <button class="drawer-row" data-sub="privacy" type="button"><div><strong>🔐 Privacy, PIN, Auto-Lock &amp; Social</strong><small>Language (HI/EN/MR), auto-lock timer, social links</small></div><span>›</span></button>
           <button class="drawer-row" data-sub="payment" type="button"><div><strong>💳 Payment QR Defaults</strong><small>UPI / Account / IFSC</small></div><span>›</span></button>
         </div>
         <div id="drawer-sub" class="drawer-view hidden-right"></div>
@@ -356,7 +345,6 @@
     </div>
   </div>
 
-  <div id="ctx-menu" class="ctx-menu"></div>
   <div id="modal-backdrop" class="modal-backdrop"><div class="modal" id="modal-box"></div></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -365,7 +353,7 @@
   <script>
     const ADMIN_EMAIL = "digitalk43@gmail.com";
     const VISITOR_CHAT_URL = "https://skpn633-tech.github.io/yarochat-admin/visitor-chat-faq.html";
-    const PIN_KEY = "yc_pin_hash_v1", SETTINGS_KEY = "yc_settings_v5", SEEN_KEY = "yc_seen_rooms_v1", RINGTONE_DB = "yc_ringtone_db_v1";
+    const PIN_KEY = "yc_pin_hash_v1", SETTINGS_KEY = "yc_settings_v6", SEEN_KEY = "yc_seen_rooms_v1", RINGTONE_DB = "yc_ringtone_db_v1";
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
       authDomain: "yarochat-a5794.firebaseapp.com",
@@ -378,16 +366,22 @@
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth(), db = firebase.database();
 
+    const I18N = {
+      hi: { sendPh: "मैसेज लिखें...", roomPh: "नया ग्रुप/रूम ID", searchPh: "खोजें...", tempBlk: "⏳ अस्थायी ब्लॉक (12h/24h/48h)", permBlk: "🚫 परमानेंट ब्लॉक", hideRm: "🙈 छिपाएँ (सिर्फ़ मेरे लिए)", keepRm: "📌 सुरक्षित रखें (Keep)", selectDel: "☑️ चुनें / डिलीट करें" },
+      en: { sendPh: "Type a message...", roomPh: "New group / room ID", searchPh: "Search...", tempBlk: "⏳ Temp Block (12h/24h/48h)", permBlk: "🚫 Permanent Block", hideRm: "🙈 Hide Room (Me Only)", keepRm: "📌 Keep Room", selectDel: "☑️ Select / Delete" },
+      mr: { sendPh: "मेसेज लिहा...", roomPh: "नवीन ग्रुप / रूम ID", searchPh: "शोधा...", tempBlk: "⏳ तात्पुरता ब्लॉक (12h/24h/48h)", permBlk: "🚫 कायमचा ब्लॉक", hideRm: "🙈 लपवा (फक्त माझ्यासाठी)", keepRm: "📌 जतन करा (Keep)", selectDel: "☑️ निवडा / हटवा" }
+    };
+
     const BUILTIN_TONES = [
-      { id: "tone_3", label: "Double Chime (Recommended)" },
+      { id: "tone_3", label: "Double Chime" },
       { id: "voice_child", label: "🗣️ YaroChat Voice (No Site Name)" },
       { id: "tone_1", label: "Classic Bell" },
       { id: "tone_2", label: "Sweet Ding" },
       { id: "tone_9", label: "Triple Drop" },
-      { id: "custom", label: "📱 Custom Uploaded Ringtone" }
+      { id: "custom", label: "📱 Custom Ringtone" }
     ];
     const defaults = {
-      lang: "hi", sound: true, speakSource: false, enterSend: true, hideOwnerIdentity: true,
+      lang: "hi", sound: true, enterSend: true, hideOwnerIdentity: true,
       autoLockMins: 15, alertRepeat: 1, toneId: "tone_3", voiceText: "YaroChat", ringtoneName: "",
       upi: "", acc: "", ifsc: "", lastQrUrl: "",
       social: { whatsapp: "", telegram: "", instagram: "", youtube: "" },
@@ -399,6 +393,19 @@
     const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     const normPhone = (p) => String(p || "").replace(/\D/g, "").slice(-10);
     const maskPhoneText = (txt) => String(txt || "").replace(/(\+?\d[\d\s-]{8,}\d)/g, "••••••");
+
+    function applyLanguageUI() {
+      const t = I18N[settings.lang] || I18N.hi;
+      document.getElementById("lang-badge").textContent = (settings.lang || "hi").toUpperCase();
+      document.getElementById("reply-input").placeholder = t.sendPh;
+      document.getElementById("new-room-input").placeholder = t.roomPh;
+      document.getElementById("room-search").placeholder = t.searchPh;
+      document.getElementById("menu-temp-label").textContent = t.tempBlk;
+      document.getElementById("menu-perm-label").textContent = t.permBlk;
+      document.getElementById("menu-hide-label").textContent = t.hideRm;
+      document.getElementById("menu-keep-label").textContent = t.keepRm;
+      document.getElementById("menu-select-label").textContent = t.selectDel;
+    }
 
     let seenRooms = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
     const markRoomSeen = (id, ts = Date.now()) => { if (!id) return; seenRooms[id] = Math.max(Number(seenRooms[id] || 0), Number(ts || Date.now())); localStorage.setItem(SEEN_KEY, JSON.stringify(seenRooms)); };
@@ -446,13 +453,13 @@
 
     const loginScreen = document.getElementById("login-screen"), pinScreen = document.getElementById("pin-screen"), appEl = document.getElementById("app");
     const roomsEl = document.getElementById("rooms"), msgsEl = document.getElementById("messages"), replyInput = document.getElementById("reply-input");
-    const headerMenu = document.getElementById("header-menu"), payPanel = document.getElementById("pay-side-panel"), ctxMenu = document.getElementById("ctx-menu");
+    const headerMenu = document.getElementById("header-menu"), payPanel = document.getElementById("pay-side-panel");
     const settingsBackdrop = document.getElementById("settings-backdrop"), drawerSub = document.getElementById("drawer-sub"), drawerBack = document.getElementById("drawer-back"), drawerTitle = document.getElementById("drawer-title");
     const modalBackdrop = document.getElementById("modal-backdrop"), modalBox = document.getElementById("modal-box");
     const sourceFilterEl = document.getElementById("source-filter"), headerAvatarEl = document.getElementById("header-avatar");
 
     let currentRoom = "support_general", currentMsgsRef = null, pendingPayload = null, pinUnlocked = false;
-    let lastRoomsData = {}, presenceData = {}, roomsListener = false, roomsInit = false, lastVisitorTs = {};
+    let lastRoomsData = {}, presenceData = {}, roomsInit = false, lastVisitorTs = {}, listenersStarted = false;
     let selectMode = false, lastQrUrl = settings.lastQrUrl || "", autoLockTimer = null, liveStatus = "offline";
     const selectedKeys = new Set(), rowNodes = new Map();
 
@@ -480,52 +487,110 @@
         <div class="modal-actions"><button class="btn-cancel" id="c-close" type="button">बंद</button><button class="btn-ok" id="c-save" type="button">सेव</button></div>`;
       modalBackdrop.style.display = "flex";
       document.getElementById("c-close").onclick = () => (modalBackdrop.style.display = "none");
-      document.getElementById("c-save").onclick = async () => { await db.ref(`chats/${roomId}/meta`).update({ visitorName: document.getElementById("c-name").value.trim(), visitorPhone: normPhone(document.getElementById("c-phone").value) }); modalBackdrop.style.display = "none"; };
+      document.getElementById("c-save").onclick = async () => {
+        try { await db.ref(`chats/${roomId}/meta`).update({ visitorName: document.getElementById("c-name").value.trim(), visitorPhone: normPhone(document.getElementById("c-phone").value) }); modalBackdrop.style.display = "none"; }
+        catch (e) { alert("Save failed: " + (e.message || e)); }
+      };
     }
     document.getElementById("header-avatar").onclick = () => openContactModal(currentRoom);
     document.getElementById("header-contact-trigger").onclick = () => openContactModal(currentRoom);
 
-    function updateSelectBar() { document.getElementById("sel-count").textContent = `${selectedKeys.size} selected`; document.getElementById("select-bar").classList.toggle("open", selectMode); msgsEl.classList.toggle("select-mode", selectMode); }
+    function updateSelectBar() {
+      document.getElementById("sel-count").textContent = `${selectedKeys.size} selected`;
+      document.getElementById("select-bar").classList.toggle("open", selectMode);
+      msgsEl.classList.toggle("select-mode", selectMode);
+      rowNodes.forEach((row, k) => { const chk = row.querySelector(".msg-check"); if (chk) chk.checked = selectedKeys.has(k); });
+    }
     const enterSelect = (k = "") => { selectMode = true; if (k) selectedKeys.add(k); updateSelectBar(); };
     const exitSelect = () => { selectMode = false; selectedKeys.clear(); updateSelectBar(); };
     document.getElementById("select-all-btn").onclick = () => { rowNodes.forEach((_, k) => selectedKeys.add(k)); updateSelectBar(); };
     document.getElementById("cancel-select-btn").onclick = exitSelect;
-    document.getElementById("delete-selected-btn").onclick = async () => { if (!selectedKeys.size || !confirm(`${selectedKeys.size} मैसेज डिलीट करें?`)) return; const u = {}; selectedKeys.forEach((k) => (u[`chats/${currentRoom}/messages/${k}`] = null)); await db.ref().update(u); exitSelect(); };
-    document.getElementById("delete-all-btn").onclick = async () => { if (!confirm("सभी मैसेज डिलीट करें?")) return; await db.ref(`chats/${currentRoom}/messages`).remove(); exitSelect(); };
+    document.getElementById("delete-selected-btn").onclick = async () => {
+      if (!selectedKeys.size || !confirm(`${selectedKeys.size} मैसेज डिलीट करें?`)) return;
+      try { const u = {}; selectedKeys.forEach((k) => (u[`chats/${currentRoom}/messages/${k}`] = null)); await db.ref().update(u); exitSelect(); }
+      catch (e) { alert("Delete failed: " + (e.message || e)); }
+    };
+    document.getElementById("delete-all-btn").onclick = async () => {
+      if (!confirm("सभी मैसेज डिलीट करें?")) return;
+      try { await db.ref(`chats/${currentRoom}/messages`).remove(); exitSelect(); }
+      catch (e) { alert("Delete failed: " + (e.message || e)); }
+    };
 
     const moreBtn = document.getElementById("more-menu-btn");
-    moreBtn.onclick = (e) => { e.stopPropagation(); ctxMenu.classList.remove("open"); headerMenu.classList.toggle("open"); };
-    document.addEventListener("click", (e) => { if (!headerMenu.contains(e.target) && e.target !== moreBtn) headerMenu.classList.remove("open"); if (!ctxMenu.contains(e.target)) ctxMenu.classList.remove("open"); });
+    moreBtn.onclick = (e) => { e.stopPropagation(); headerMenu.classList.toggle("open"); };
+    document.addEventListener("click", (e) => { if (!headerMenu.contains(e.target) && e.target !== moreBtn) headerMenu.classList.remove("open"); });
 
-    async function blockPhone(hours, permanent) {
+    function openTempBlockModal() {
       const ph = normPhone(lastRoomsData[currentRoom]?.meta?.visitorPhone);
-      if (ph.length < 10) return alert("इस रूम में 10 अंक का नंबर नहीं है।");
-      await db.ref(`blocked/phones/${ph}`).set({ permanent, until: permanent ? 0 : Date.now() + hours * 3600000, updatedAt: Date.now() });
-      await db.ref("auditLogs").push({ action: permanent ? "perm_block" : `temp_block_${hours}h`, phone: ph, by: ADMIN_EMAIL, at: Date.now() });
-      alert(permanent ? `${ph} परमानेंट ब्लॉक` : `${ph} ${hours} घंटे के लिए ब्लॉक`);
+      const curStrikes = Number(lastRoomsData[currentRoom]?.meta?.strikeCount || 0);
+      modalBox.innerHTML = `<h3>⏳ अस्थायी ब्लॉक (Auto Escalation)</h3>
+        <p style="font-size:12.5px;color:#475569;">नंबर: <b>${ph || "N/A"}</b> • ग़लत कोशिशें: <b>${curStrikes}</b> (1st=12h, 2nd=24h, 3rd+=48h)</p>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="tb-close" type="button">बंद</button>
+          <button class="btn-ok" id="tb-auto" type="button">Auto (12h/24h/48h)</button>
+          <button class="btn-ok" id="tb-24" type="button">24h</button>
+          <button class="btn-ok" id="tb-48" type="button">48h</button>
+        </div>`;
+      modalBackdrop.style.display = "flex";
+      document.getElementById("tb-close").onclick = () => (modalBackdrop.style.display = "none");
+      const applyHours = async (hours) => {
+        if (ph.length < 10) return alert("10 अंक का नंबर नहीं है।");
+        const nextStrikes = curStrikes + 1;
+        const hrs = hours || (nextStrikes === 1 ? 12 : nextStrikes === 2 ? 24 : 48);
+        try {
+          await db.ref(`blocked/phones/${ph}`).set({ permanent: false, strikes: nextStrikes, until: Date.now() + hrs * 3600000, updatedAt: Date.now() });
+          await db.ref(`chats/${currentRoom}/meta`).update({ strikeCount: nextStrikes });
+          await db.ref("auditLogs").push({ action: `temp_block_${hrs}h`, phone: ph, strikes: nextStrikes, at: Date.now() });
+          modalBackdrop.style.display = "none";
+          alert(`${ph} को ${hrs} घंटे के लिए ब्लॉक किया गया।`);
+        } catch (e) { alert("Block failed: " + (e.message || e)); }
+      };
+      document.getElementById("tb-auto").onclick = () => applyHours(0);
+      document.getElementById("tb-24").onclick = () => applyHours(24);
+      document.getElementById("tb-48").onclick = () => applyHours(48);
     }
 
     headerMenu.querySelectorAll("[data-m]").forEach((btn) => {
       btn.onclick = async () => {
         headerMenu.classList.remove("open"); const m = btn.dataset.m;
-        if (m === "live") { const next = liveStatus === "live" ? "offline" : "live"; await db.ref("chatsConfig/presence").set({ status: next, updatedAt: Date.now() }); }
-        else if (m === "keep") { const cur = !!lastRoomsData[currentRoom]?.meta?.keepForever; await db.ref(`chats/${currentRoom}/meta`).update({ keepForever: !cur }); }
-        else if (m === "hide") { await db.ref(`chats/${currentRoom}/meta`).update({ hiddenForAdmin: true }); selectRoom("support_general", false); }
-        else if (m === "block24") return blockPhone(24, false);
-        else if (m === "block48") return blockPhone(48, false);
-        else if (m === "blockperm") return blockPhone(0, true);
-        else if (m === "select") return enterSelect();
-        else if (m === "group") { setMobileChat(false); document.getElementById("new-room-input").focus(); }
-        else if (m === "pay") return togglePayPanel(true);
-        else if (m === "phone") { const n = prompt("WhatsApp / SMS नंबर:"); if (n) window.open(`https://wa.me/${n.replace(/\D/g,"")}`, "_blank"); }
-        else if (m === "lang") { settings.lang = settings.lang === "hi" ? "en" : "hi"; saveSettings(); document.getElementById("lang-badge").textContent = settings.lang.toUpperCase(); }
-        else if (m === "lock") { if (!localStorage.getItem(PIN_KEY)) return openSetPin(); pinUnlocked = false; appEl.style.display = "none"; pinScreen.style.display = "flex"; }
-        else if (m === "settings") return openSettings();
-        else if (m === "logout") { pinUnlocked = false; auth.signOut(); }
+        try {
+          if (m === "live") { const next = liveStatus === "live" ? "offline" : "live"; await db.ref("chatsConfig/presence").set({ status: next, updatedAt: Date.now() }); }
+          else if (m === "keep") { const cur = !!lastRoomsData[currentRoom]?.meta?.keepForever; await db.ref(`chats/${currentRoom}/meta`).update({ keepForever: !cur }); }
+          else if (m === "hide") { await db.ref(`chats/${currentRoom}/meta`).update({ hiddenForAdmin: true }); selectRoom("support_general", false); }
+          else if (m === "tempblock") return openTempBlockModal();
+          else if (m === "blockperm") {
+            const ph = normPhone(lastRoomsData[currentRoom]?.meta?.visitorPhone);
+            if (ph.length < 10) return alert("10 अंक का नंबर नहीं है।");
+            await db.ref(`blocked/phones/${ph}`).set({ permanent: true, updatedAt: Date.now() });
+            await db.ref("auditLogs").push({ action: "perm_block", phone: ph, at: Date.now() });
+            alert(`${ph} परमानेंट ब्लॉक`);
+          }
+          else if (m === "select") return enterSelect();
+          else if (m === "group") { setMobileChat(false); document.getElementById("new-room-input").focus(); }
+          else if (m === "pay") return togglePayPanel(true);
+          else if (m === "phone") { const n = prompt("WhatsApp / SMS नंबर:"); if (n) window.open(`https://wa.me/${n.replace(/\D/g,"")}`, "_blank"); }
+          else if (m === "lang") {
+            const order = ["hi", "en", "mr"];
+            settings.lang = order[(order.indexOf(settings.lang || "hi") + 1) % 3];
+            saveSettings(); applyLanguageUI();
+          }
+          else if (m === "lock") { if (!localStorage.getItem(PIN_KEY)) return openSetPin(); pinUnlocked = false; appEl.style.display = "none"; pinScreen.style.display = "flex"; }
+          else if (m === "settings") return openSettings();
+          else if (m === "logout") { pinUnlocked = false; auth.signOut(); }
+        } catch (e) { alert("Action failed: " + (e.message || e)); }
       };
     });
 
-    function togglePayPanel(open) { const next = open ?? !payPanel.classList.contains("open"); payPanel.classList.toggle("open", next); if (next) { document.getElementById("pay-upi").value = settings.upi || ""; document.getElementById("pay-acc").value = settings.acc || ""; document.getElementById("pay-ifsc").value = settings.ifsc || ""; if (lastQrUrl) { document.getElementById("pay-qr-img").src = lastQrUrl; document.getElementById("qr-preview-box").classList.add("has-qr"); } } }
+    function togglePayPanel(open) {
+      const next = open ?? !payPanel.classList.contains("open");
+      payPanel.classList.toggle("open", next);
+      if (next) {
+        document.getElementById("pay-upi").value = settings.upi || "";
+        document.getElementById("pay-acc").value = settings.acc || "";
+        document.getElementById("pay-ifsc").value = settings.ifsc || "";
+        if (lastQrUrl) { document.getElementById("pay-qr-img").src = lastQrUrl; document.getElementById("qr-preview-box").classList.add("has-qr"); }
+      }
+    }
     document.getElementById("pay-panel-btn").onclick = () => togglePayPanel();
     document.getElementById("close-pay-panel").onclick = () => togglePayPanel(false);
     document.getElementById("gen-qr-btn").onclick = () => {
@@ -565,7 +630,7 @@
           drawerTitle.textContent = "Block & Unblock";
           drawerSub.innerHTML = `<div class="box-card"><label class="tone-label">10 अंक का नंबर Unblock करें</label><input id="ub-ph" class="tone-select" placeholder="98xxxxxxxx" /><button class="btn" id="ub-btn" type="button">Unblock</button></div><div id="blk-list"></div>`;
           document.getElementById("ub-btn").onclick = async () => { const ph = normPhone(document.getElementById("ub-ph").value); if (ph.length < 10) return; await db.ref(`blocked/phones/${ph}`).remove(); alert("Unblock हो गया।"); };
-          db.ref("blocked/phones").once("value", (s) => { const d = s.val() || {}; document.getElementById("blk-list").innerHTML = Object.entries(d).map(([k, v]) => `<div class="rule-row"><span>${k} (${v.permanent ? "Perm" : "Temp"})</span><button class="rule-del" data-u="${k}">Unblock</button></div>`).join("") || "<small>कोई ब्लॉक नंबर नहीं</small>"; document.querySelectorAll("[data-u]").forEach((b) => (b.onclick = async () => { await db.ref(`blocked/phones/${b.dataset.u}`).remove(); b.parentElement.remove(); })); });
+          db.ref("blocked/phones").once("value", (s) => { const d = s.val() || {}; document.getElementById("blk-list").innerHTML = Object.entries(d).map(([k, v]) => `<div class="rule-row"><span>${k} (${v.permanent ? "Perm" : "Temp"})</span><button class="rule-del" data-u="${k}" type="button">Unblock</button></div>`).join("") || "<small>कोई ब्लॉक नंबर नहीं</small>"; document.querySelectorAll("[data-u]").forEach((b) => (b.onclick = async () => { await db.ref(`blocked/phones/${b.dataset.u}`).remove(); b.parentElement.remove(); })); });
         } else if (sub === "notify") {
           drawerTitle.textContent = "Notifications & Ringtone";
           const opts = BUILTIN_TONES.map((t) => `<option value="${t.id}" ${settings.toneId===t.id?"selected":""}>${t.label}</option>`).join("");
@@ -579,10 +644,10 @@
           drawerTitle.textContent = "Sites & APK Links";
           drawerSub.innerHTML = Object.entries(settings.sourceProfiles).map(([k, p]) => `<div class="rule-row" style="flex-direction:column;align-items:flex-start;"><b>${p.label||k}</b><input class="copy-box" readonly value="${VISITOR_CHAT_URL}?src=${encodeURIComponent(k)}&type=${encodeURIComponent(p.type||"website")}" onclick="this.select()"/></div>`).join("");
         } else if (sub === "privacy") {
-          drawerTitle.textContent = "Privacy, PIN & Social";
-          drawerSub.innerHTML = `<label class="tone-label">Auto-Lock Timer</label><select id="p-lock" class="tone-select"><option value="0" ${settings.autoLockMins==0?"selected":""}>Off</option><option value="5" ${settings.autoLockMins==5?"selected":""}>5 min</option><option value="15" ${settings.autoLockMins==15?"selected":""}>15 min</option><option value="30" ${settings.autoLockMins==30?"selected":""}>30 min</option></select><button class="btn btn-secondary" id="p-pin" type="button">Set / Change App PIN</button><label class="tone-label">WhatsApp Link</label><input id="s-wa" class="tone-select" value="${settings.social.whatsapp||""}"/><label class="tone-label">Telegram Link</label><input id="s-tg" class="tone-select" value="${settings.social.telegram||""}"/><button class="btn" id="p-save" type="button">Save</button>`;
+          drawerTitle.textContent = "Language, PIN & Social";
+          drawerSub.innerHTML = `<label class="tone-label">भाषा / Language</label><select id="p-lang" class="tone-select"><option value="hi" ${settings.lang==="hi"?"selected":""}>हिंदी</option><option value="en" ${settings.lang==="en"?"selected":""}>English</option><option value="mr" ${settings.lang==="mr"?"selected":""}>मराठी</option></select><label class="tone-label">Auto-Lock Timer</label><select id="p-lock" class="tone-select"><option value="0" ${settings.autoLockMins==0?"selected":""}>Off</option><option value="5" ${settings.autoLockMins==5?"selected":""}>5 min</option><option value="15" ${settings.autoLockMins==15?"selected":""}>15 min</option><option value="30" ${settings.autoLockMins==30?"selected":""}>30 min</option><option value="60" ${settings.autoLockMins==60?"selected":""}>60 min</option></select><button class="btn btn-secondary" id="p-pin" type="button">Set / Change App PIN</button><label class="tone-label">WhatsApp Link</label><input id="s-wa" class="tone-select" value="${settings.social.whatsapp||""}"/><label class="tone-label">Telegram Link</label><input id="s-tg" class="tone-select" value="${settings.social.telegram||""}"/><button class="btn" id="p-save" type="button">Save</button>`;
           document.getElementById("p-pin").onclick = () => { settingsBackdrop.classList.remove("open"); openSetPin(); };
-          document.getElementById("p-save").onclick = async () => { settings.autoLockMins = Number(document.getElementById("p-lock").value); settings.social.whatsapp = document.getElementById("s-wa").value.trim(); settings.social.telegram = document.getElementById("s-tg").value.trim(); saveSettings(); await db.ref("chatsConfig/social").set(settings.social); alert("सेव हो गया।"); };
+          document.getElementById("p-save").onclick = async () => { settings.lang = document.getElementById("p-lang").value; settings.autoLockMins = Number(document.getElementById("p-lock").value); settings.social.whatsapp = document.getElementById("s-wa").value.trim(); settings.social.telegram = document.getElementById("s-tg").value.trim(); saveSettings(); applyLanguageUI(); await db.ref("chatsConfig/social").set(settings.social); alert("सेव हो गया।"); };
         } else {
           drawerTitle.textContent = "Payment QR Defaults";
           drawerSub.innerHTML = `<input id="q-upi" class="tone-select" value="${settings.upi||""}" placeholder="UPI ID"/><button class="btn" id="q-save" type="button">Save</button>`;
@@ -598,7 +663,7 @@
     document.getElementById("pin-reset").onclick = async () => { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(PIN_KEY); openSetPin(); };
     document.getElementById("google-login").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
 
-    function showApp() { loginScreen.style.display = "none"; pinScreen.style.display = "none"; appEl.style.display = "flex"; resetAutoLock(); startListeners(); }
+    function showApp() { applyLanguageUI(); loginScreen.style.display = "none"; pinScreen.style.display = "none"; appEl.style.display = "flex"; resetAutoLock(); startListeners(); }
     auth.onAuthStateChanged(async (u) => { if (!u) { loginScreen.style.display = "flex"; appEl.style.display = "none"; return; } if ((u.email || "").toLowerCase() !== ADMIN_EMAIL) { await auth.signOut(); return; } if (localStorage.getItem(PIN_KEY) && !pinUnlocked) { pinScreen.style.display = "flex"; return; } showApp(); });
 
     const docInput = document.getElementById("doc-input"), mediaInput = document.getElementById("media-input"), cameraInput = document.getElementById("camera-input"), audioInput = document.getElementById("audio-input");
@@ -621,9 +686,11 @@
       const text = replyInput.value.trim(), p = pendingPayload || extra;
       if (!text && !(p && (p.dataUrl || p.qrUrl || p.sticker || p.lat))) return;
       const now = Date.now();
-      await db.ref(`chats/${currentRoom}/messages`).push({ type: p?.type||"text", text: text||p?.text||"", imageUrl: p?.type==="image"?p.dataUrl:"", qrUrl: p?.type==="qr"?p.qrUrl:"", audioData: p?.type==="audio"?p.dataUrl:"", sticker: p?.sticker||"", lat: p?.lat||"", lng: p?.lng||"", senderRole:"admin", createdAt: now });
-      await db.ref(`chats/${currentRoom}/meta`).update({ lastMessage: p?.summary || `yeskpn.in: ${text}`, updatedAt: now, lastAdminReplyAt: now });
-      markRoomSeen(currentRoom, now); replyInput.value = ""; clearPending();
+      try {
+        await db.ref(`chats/${currentRoom}/messages`).push({ type: p?.type||"text", text: text||p?.text||"", imageUrl: p?.type==="image"?p.dataUrl:"", qrUrl: p?.type==="qr"?p.qrUrl:"", audioData: p?.type==="audio"?p.dataUrl:"", sticker: p?.sticker||"", lat: p?.lat||"", lng: p?.lng||"", senderRole:"admin", createdAt: now });
+        await db.ref(`chats/${currentRoom}/meta`).update({ lastMessage: p?.summary || `yeskpn.in: ${text}`, updatedAt: now, lastAdminReplyAt: now });
+        markRoomSeen(currentRoom, now); replyInput.value = ""; clearPending();
+      } catch (e) { alert("Send failed: " + (e.message || e)); }
     }
     document.getElementById("reply-form").onsubmit = async (e) => { e.preventDefault(); await sendMessage(); };
 
@@ -632,9 +699,7 @@
       const isOn = liveStatus === "live";
       document.getElementById("hdr-live-dot").classList.toggle("on", isOn);
       document.getElementById("menu-live-label").textContent = isOn ? "🔴 Set Offline" : "🟢 Set Online (Live)";
-      const meta = lastRoomsData[currentRoom]?.meta || {};
-      document.getElementById("menu-keep-label").textContent = meta.keepForever ? "📌 Unkeep Room" : "📌 Keep Room";
-      document.getElementById("admin-info").textContent = `yeskpn.in • ${isOn ? "Live" : "Offline"} • Online: ${activeCnt} • क्लिक करके नंबर देखें`;
+      document.getElementById("admin-info").textContent = `yeskpn.in • ${isOn ? "Live" : "Offline"} • Online: ${activeCnt}`;
     }
 
     function renderRooms() {
@@ -659,7 +724,6 @@
       updateHeaderPresence();
     }
 
-    let listenersStarted = false;
     function startListeners() {
       if (listenersStarted) return; listenersStarted = true;
       db.ref("chatsConfig/presence").on("value", (s) => { liveStatus = s.val()?.status || "offline"; updateHeaderPresence(); });
@@ -696,7 +760,8 @@
         const row = document.createElement("div"); row.className = `msg-row ${msg.senderRole==="admin"?"admin":"visitor"}`;
         const chk = document.createElement("input"); chk.type="checkbox"; chk.className="msg-check"; chk.onchange = () => { chk.checked ? selectedKeys.add(key) : selectedKeys.delete(key); updateSelectBar(); };
         const div = document.createElement("div"); div.className = `msg ${msg.senderRole==="admin"?"admin":"visitor"}`;
-        const del = document.createElement("button"); del.className="msg-del-one"; del.textContent="🗑"; del.onclick = () => confirm("मैसेज डिलीट करें?") && db.ref(`chats/${id}/messages/${key}`).remove();
+        const del = document.createElement("button"); del.type="button"; del.className="msg-del-one"; del.textContent="🗑";
+        del.onclick = async (e) => { e.stopPropagation(); if (!confirm("मैसेज डिलीट करें?")) return; try { await db.ref(`chats/${id}/messages/${key}`).remove(); } catch (err) { alert("Delete failed: " + (err.message || err)); } };
         div.appendChild(del);
         if (msg.sticker) div.innerHTML += `<div class="sticker-view">${msg.sticker}</div>`;
         else if (msg.text) { const t = document.createElement("div"); t.textContent = maskPhoneText(msg.text); div.appendChild(t); }
@@ -707,6 +772,7 @@
         div.innerHTML += `<small>${msg.senderRole==="admin"?"yeskpn.in":"Visitor"} • ${msg.createdAt?new Date(msg.createdAt).toLocaleTimeString():""}</small>`;
         row.append(chk, div); rowNodes.set(key, row); msgsEl.appendChild(row); msgsEl.scrollTop = msgsEl.scrollHeight;
       });
+      currentMsgsRef.on("child_removed", (snap) => { const key = snap.key; selectedKeys.delete(key); rowNodes.get(key)?.remove(); rowNodes.delete(key); updateSelectBar(); });
     }
 
     document.getElementById("room-search").oninput = renderRooms;
