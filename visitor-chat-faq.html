@@ -12,6 +12,7 @@
     .wrap { max-width: 560px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; background: #FFF; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
     header { background: linear-gradient(90deg, #156B3B, #1D8348); color: #FFF; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
     .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .back-btn { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.18); color: #FFF; border-radius: 50%; width: 34px; height: 34px; font-size: 18px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
     header img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #FFF; flex-shrink: 0; }
     header small { display: block; color: #DFF7C2; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hdr-btn { border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15); color: #FFF; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
@@ -62,6 +63,7 @@
   <div class="wrap">
     <header>
       <div class="hdr-left">
+        <button id="back-btn" class="back-btn" type="button" title="वापस जाएँ">←</button>
         <img src="./yarochat-192.png" alt="YaroChat" />
         <div>
           <strong id="hdr-title">YaroChat Support</strong>
@@ -129,6 +131,15 @@
       sourceOrigin: (urlP.get("origin") || location.hostname || "web").trim()
     };
     document.getElementById("src-label").textContent = `${SOURCE_META.sourceName} • ${SOURCE_META.sourceType}`;
+
+    const returnUrl = urlP.get("return") || "https://yeskpn.in";
+    document.getElementById("back-btn").onclick = () => {
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else {
+        window.location.href = returnUrl;
+      }
+    };
 
     const FALLBACK_FAQS = [
       { id: "1", cat: "plan", source: "ALL", q: "प्लान और सब्सक्रिप्शन क्या हैं?", a: "हमारे प्लान और ऑफ़र की जानकारी के लिए रिक्वेस्ट भेज दी गई है। टीम जल्द ही विवरण साझा करेगी।" },
