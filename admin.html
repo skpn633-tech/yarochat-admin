@@ -31,8 +31,10 @@
     .dot.live { background:#22C55E; }
     .hdr-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .hdr-pill { border:none; background:#E6B800; color:#16201A; font-weight:800; font-size:12px; padding:7px 11px; border-radius:999px; cursor:pointer; white-space:nowrap; }
-    .hdr-icon { border:none; background:rgba(255,255,255,0.16); color:#FFF; width:36px; height:36px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+    .hdr-icon { position:relative; border:none; background:rgba(255,255,255,0.16); color:#FFF; width:36px; height:36px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
     .hdr-icon svg { width:19px; height:19px; fill:currentColor; }
+    .hdr-badge { position:absolute; top:-4px; right:-4px; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:#EF4444; color:#FFF; font-size:10px; font-weight:800; display:none; align-items:center; justify-content:center; border:1.5px solid #156B3B; }
+    .hdr-badge.show { display:inline-flex; }
 
     #select-bar { display:none; background:#1F2C34; color:#FFF; padding:8px 12px; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; font-size:13px; }
     #select-bar.open { display:flex; }
@@ -116,6 +118,7 @@
     .chip { font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; background:#E8F5E9; color:var(--accent); white-space:nowrap; }
     .chip.alt { background:#F1F5F9; color:#334155; }
     .chip.ban { background:#FEE2E2; color:#B42318; }
+    .chip.alert { background:#FEE2E2; color:#C62828; }
 
     #rules-drawer { position:fixed; top:0; right:0; bottom:0; width:min(420px,96vw); background:#F5F7F6; z-index:180; display:none; flex-direction:column; box-shadow:-12px 0 36px rgba(0,0,0,0.28); }
     #rules-drawer.open { display:flex; }
@@ -126,6 +129,14 @@
     .rule-card small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
     .rule-panel { display:none; border:1px solid var(--border); border-radius:12px; padding:12px; background:#FAFDFB; }
     .rule-panel.open { display:block; }
+
+    #fb-drawer { position:fixed; top:0; right:0; bottom:0; width:min(430px,96vw); background:#F5F7F6; z-index:220; display:none; flex-direction:column; box-shadow:-12px 0 36px rgba(0,0,0,0.32); }
+    #fb-drawer.open { display:flex; }
+    .fb-item { background:#FFF; border:1px solid var(--border); border-radius:12px; padding:11px 12px; }
+    .fb-item-top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+    .fb-item-msg { margin:7px 0 0; font-size:13.5px; white-space:pre-wrap; line-height:1.45; }
+    #fb-toast { position:fixed; left:14px; right:14px; bottom:18px; max-width:440px; margin:0 auto; background:#143B25; color:#FFF; border:1.5px solid #4ADE80; border-radius:14px; padding:11px 14px; display:none; align-items:center; justify-content:space-between; gap:10px; z-index:260; box-shadow:0 14px 32px rgba(0,0,0,0.38); }
+    #fb-toast.show { display:flex; }
 
     .modal { position:fixed; inset:0; background:rgba(0,0,0,0.58); display:none; align-items:center; justify-content:center; padding:16px; z-index:200; }
     .modal.open { display:flex; }
@@ -184,7 +195,7 @@
         <button id="hdr-qr-btn" class="hdr-pill" type="button">QR / Pay</button>
         <button id="hdr-video-btn" class="hdr-icon" type="button" title="Video Call"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>
         <button id="info-btn" class="hdr-icon" type="button" title="Info / History">i</button>
-        <button id="menu-toggle-btn" class="hdr-icon" type="button" title="Menu">&#8942;</button>
+        <button id="menu-toggle-btn" class="hdr-icon" type="button" title="Menu">&#8942;<span id="hdr-fb-badge" class="hdr-badge">0</span></button>
       </div>
     </header>
 
@@ -266,6 +277,7 @@
       <button class="lang-btn" data-lang="en" type="button">English</button>
       <button class="lang-btn" data-lang="mr" type="button">मराठी</button>
     </div>
+    <button class="menu-row" id="act-feedback" type="button"><span>📝 Beta Feedback</span><span class="chip alert" id="menu-fb-chip">0</span></button>
     <button class="menu-row" id="act-live" type="button"><span id="m-live">ऑनलाइन करें (Live)</span><span class="chip" id="live-chip">Status</span></button>
     <button class="menu-row" id="act-keep" type="button"><span id="m-keep">📌 सुरक्षित रखें (Keep)</span><span class="chip alt" id="ret-chip">7/15/30d</span></button>
     <button class="menu-row" id="act-safe" type="button"><span id="m-safe">🙈 छिपाएँ (सिर्फ़ मेरे लिए)</span><span class="chip alt">Safe</span></button>
@@ -277,6 +289,26 @@
     <button class="menu-row" id="act-lock" type="button"><span id="m-lock">🔒 ऐप लॉक (PIN)</span><span class="chip alt">Alt+L</span></button>
     <button class="menu-row" id="act-rules" type="button"><span id="m-rules">⚙️ सेटिंग्स और नियम</span><span class="chip alt">Alt+S</span></button>
     <button class="menu-row" id="act-logout" type="button"><span id="m-logout" style="color:#C62828;font-weight:700;">🚪 लॉगआउट</span><span></span></button>
+  </div>
+
+  <aside id="fb-drawer" onclick="event.stopPropagation()">
+    <div class="drawer-hdr">
+      <span>📝 Beta Feedback</span>
+      <div style="display:flex;gap:6px;">
+        <button id="fb-notif-btn" class="btn-soft" style="padding:4px 10px;" type="button">🔔</button>
+        <button id="fb-clear-btn" class="btn-danger" style="padding:4px 10px;" type="button">सब हटाएँ</button>
+        <button id="fb-close-btn" class="btn-soft" style="padding:4px 11px;" type="button">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div id="fb-status" style="font-size:12.5px;color:var(--muted);"></div>
+      <div id="fb-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </div>
+  </aside>
+
+  <div id="fb-toast">
+    <span id="fb-toast-txt" style="font-size:13px;">नया Beta Feedback आया है</span>
+    <button id="fb-toast-open" class="btn" style="padding:6px 11px;font-size:12px;" type="button">देखें</button>
   </div>
 
   <aside id="rules-drawer" onclick="event.stopPropagation()">
@@ -371,9 +403,9 @@
     }
     document.querySelectorAll(".lang-btn").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); prefs.lang = b.dataset.lang; savePrefs(); applyLang(); }; });
 
-    const backdrop = document.getElementById("backdrop"), vMenu = document.getElementById("v-menu"), rulesDrawer = document.getElementById("rules-drawer");
+    const backdrop = document.getElementById("backdrop"), vMenu = document.getElementById("v-menu"), rulesDrawer = document.getElementById("rules-drawer"), fbDrawer = document.getElementById("fb-drawer");
     const infoModal = document.getElementById("info-modal"), qrModal = document.getElementById("qr-modal"), preModal = document.getElementById("precall-modal"), attachSheet = document.getElementById("attach-sheet");
-    const closePop = () => { [vMenu, rulesDrawer, infoModal, qrModal, preModal, backdrop, attachSheet].forEach((x) => x.classList.remove("open")); document.getElementById("call-more").classList.remove("open"); };
+    const closePop = () => { [vMenu, rulesDrawer, fbDrawer, infoModal, qrModal, preModal, backdrop, attachSheet].forEach((x) => x.classList.remove("open")); document.getElementById("call-more").classList.remove("open"); };
     backdrop.onclick = closePop;
     document.getElementById("menu-toggle-btn").onclick = (e) => { e.stopPropagation(); const open = !vMenu.classList.contains("open"); closePop(); if (open) { vMenu.classList.add("open"); backdrop.classList.add("open"); } };
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); attachSheet.classList.toggle("open"); };
@@ -482,6 +514,7 @@
       db.ref("chatsConfig/presence").on("value", (s) => { isLive = s.val()?.status === "live"; document.getElementById("live-dot").classList.toggle("live", isLive); applyLang(); });
       db.ref(CALL_ROOT).on("value", (s) => { const entry = Object.entries(s.val() || {}).find(([, v]) => v && v.status === "ringing" && v.from !== "admin"); if (entry && !activeCallRoom) { incomingRoom = entry[0]; document.getElementById("ring-name").textContent = displayName(incomingRoom, roomsCache[incomingRoom]?.meta || {}); document.getElementById("ring-modal").classList.add("open"); setRingTone(true); } else if (!entry) { document.getElementById("ring-modal").classList.remove("open"); setRingTone(false); } });
       db.ref(DB_ROOT).on("value", (s) => { roomsCache = s.val() || {}; renderRooms(); if (!currentRoom) selectRoom(Object.keys(roomsCache)[0] || "support_general", false); });
+      startFeedbackListener();
     }
 
     window.deleteRoomEntry = async (roomId, ev) => {
@@ -493,7 +526,7 @@
 
     function renderRooms() {
       const q = (document.getElementById("room-search").value || "").trim().toLowerCase(), sf = document.getElementById("source-filter").value, box = document.getElementById("rooms"); box.innerHTML = "";
-      const ids = Object.keys(roomsCache); if (!ids.includes("support_general")) ids.unshift("support_general");
+      const ids = Object.keys(roomsCache).filter((k) => k !== "beta_feedback"); if (!ids.includes("support_general")) ids.unshift("support_general");
       ids.filter((id) => { if (prefs.hiddenRooms.includes(id)) return false; const meta = roomsCache[id]?.meta || {}; if (meta.banned) return false; if (sf !== "ALL" && (meta.sourceType || "website") !== sf) return false; return !q || `${id} ${meta.visitorName || ""} ${meta.lastMessage || ""}`.toLowerCase().includes(q); }).forEach((id) => {
         const meta = roomsCache[id]?.meta || {}, count = Object.keys(roomsCache[id]?.messages || {}).length;
         const div = document.createElement("div"); div.className = `room-item ${id === currentRoom ? "active" : ""}`;
@@ -532,7 +565,7 @@
     }
 
     const pBar = document.getElementById("preview-bar"), pImg = document.getElementById("prev-img"), pAud = document.getElementById("prev-aud"), pName = document.getElementById("prev-name"), replyInp = document.getElementById("reply-inp"), actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
-    pendingImg = ""; pendingFile = null; pendingAudio = ""; rec = null; chunks = []; recInt = null; recSec = 0;
+    let pendingImg = "", pendingFile = null, pendingAudio = "", rec = null, chunks = [], recInt = null, recSec = 0;
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     const syncActionBtn = () => { const hasContent = Boolean(replyInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(rec && rec.state === "recording")); };
     replyInp.oninput = syncActionBtn;
@@ -560,6 +593,139 @@
       try { await db.ref(`${DB_ROOT}/${roomId}/messages`).push({ type:pendingAudio?"audio":(imageUrl?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl, audioData:pendingAudio||"", fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", senderRole:"admin", visitorName:"yeskpn.in", createdAt:now }); await db.ref(`${DB_ROOT}/${roomId}/meta`).update({ roomId, lastMessage:`yeskpn.in: ${text || (pendingAudio?"Voice":"Media")}`, updatedAt:now }); if (!extra.text) replyInp.value = ""; resetPrev(); emojiBar.classList.remove("open"); } catch (err) { alert("Send failed: " + err.message); }
     }
     document.getElementById("reply-form").onsubmit = (e) => { e.preventDefault(); sendAdminMsg(); };
+
+    /* Beta Feedback inside ⋮ menu + live alert + delete */
+    (() => {
+      const FB_REF = db.ref(`${DB_ROOT}/beta_feedback`);
+      const SEEN_KEY = "yc_seen_beta_feedback_v1";
+      const hdrBadge = document.getElementById("hdr-fb-badge");
+      const menuChip = document.getElementById("menu-fb-chip");
+      const fbList = document.getElementById("fb-list");
+      const fbStatus = document.getElementById("fb-status");
+      const fbToast = document.getElementById("fb-toast");
+      const fbToastTxt = document.getElementById("fb-toast-txt");
+      let fbStarted = false, knownIds = new Set(), latestEntries = [];
+
+      const getSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || "[]")); } catch { return new Set(); } };
+      const setSeen = (s) => localStorage.setItem(SEEN_KEY, JSON.stringify([...s]));
+      const esc = (v = "") => String(v).replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+      function playAlertBeep() {
+        if (!prefs.sound) return;
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = 880; g.gain.value = 0.07;
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); setTimeout(() => { o.stop(); ctx.close(); }, 220);
+        } catch {}
+      }
+
+      function updateBadges() {
+        const seen = getSeen();
+        const unread = latestEntries.filter(([id]) => !seen.has(id)).length;
+        hdrBadge.textContent = String(unread);
+        hdrBadge.classList.toggle("show", unread > 0);
+        menuChip.textContent = unread > 0 ? `${unread} नया` : "0";
+      }
+
+      function renderFeedback() {
+        fbList.innerHTML = "";
+        if (!latestEntries.length) {
+          fbStatus.textContent = "अभी कोई Beta Feedback नहीं है।";
+          return;
+        }
+        fbStatus.textContent = `कुल फ़ीडबैक: ${latestEntries.length}`;
+        for (const [id, item] of latestEntries) {
+          const card = document.createElement("div");
+          card.className = "fb-item";
+          const dt = item?.createdAt ? new Date(item.createdAt).toLocaleString("hi-IN") : "";
+          card.innerHTML = `
+            <div class="fb-item-top">
+              <div><strong>${esc(item?.name || "Anonymous")}</strong><div style="font-size:11.5px;color:#54656F;">${esc(dt)}</div></div>
+              <button type="button" class="btn-danger fb-del" data-id="${esc(id)}" style="padding:4px 9px;font-size:12px;">Delete</button>
+            </div>
+            <p class="fb-item-msg">${esc(item?.message || "")}</p>
+          `;
+          fbList.appendChild(card);
+        }
+      }
+
+      function openFeedbackDrawer() {
+        closePop();
+        fbToast.classList.remove("show");
+        fbDrawer.classList.add("open");
+        backdrop.classList.add("open");
+        const seen = getSeen();
+        latestEntries.forEach(([id]) => seen.add(id));
+        setSeen(seen);
+        updateBadges();
+        renderFeedback();
+      }
+
+      document.getElementById("act-feedback").onclick = openFeedbackDrawer;
+      document.getElementById("fb-toast-open").onclick = openFeedbackDrawer;
+      document.getElementById("fb-close-btn").onclick = closePop;
+
+      document.getElementById("fb-notif-btn").onclick = async () => {
+        if (!("Notification" in window)) return alert("इस ब्राउज़र में सिस्टम नोटिफिकेशन नहीं है।");
+        const p = await Notification.requestPermission();
+        alert(p === "granted" ? "नोटिफिकेशन चालू हो गया है।" : "अनुमति नहीं मिली।");
+      };
+
+      fbList.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".fb-del");
+        if (!btn) return;
+        const id = btn.getAttribute("data-id");
+        if (!id || !confirm("यह फ़ीडबैक डिलीट करना है?")) return;
+        try {
+          await FB_REF.child(id).remove();
+          fbStatus.textContent = "फ़ीडबैक डिलीट हो गया।";
+        } catch (err) {
+          alert("Delete failed: " + err.message);
+        }
+      });
+
+      document.getElementById("fb-clear-btn").onclick = async () => {
+        if (!latestEntries.length || !confirm("सारा Beta Feedback हटाना है?")) return;
+        try {
+          await FB_REF.remove();
+          localStorage.removeItem(SEEN_KEY);
+          fbStatus.textContent = "सारा फ़ीडबैक साफ़ हो गया।";
+        } catch (err) {
+          alert("Clear failed: " + err.message);
+        }
+      };
+
+      window.startFeedbackListener = () => {
+        if (fbStarted) return;
+        fbStarted = true;
+        FB_REF.on("value", (snap) => {
+          const val = snap.val() || {};
+          latestEntries = Object.entries(val).sort((a, b) => (Date.parse(b[1]?.createdAt || 0) || 0) - (Date.parse(a[1]?.createdAt || 0) || 0));
+          const ids = new Set(latestEntries.map(([id]) => id));
+          if (knownIds.size || fbStarted) {
+            const added = latestEntries.find(([id]) => !knownIds.has(id));
+            if (added && knownIds.size > 0) {
+              const [, item] = added;
+              const who = item?.name || "किसी यूज़र";
+              const msg = (item?.message || "").slice(0, 65);
+              fbToastTxt.textContent = `नया फ़ीडबैक (${who}): ${msg}`;
+              fbToast.classList.add("show");
+              playAlertBeep();
+              if ("Notification" in window && Notification.permission === "granted") {
+                new Notification("YaroChat • नया Beta Feedback", { body: `${who}: ${msg}`, icon: "./yarochat-192.png" });
+              }
+            }
+          }
+          knownIds = ids;
+          updateBadges();
+          if (fbDrawer.classList.contains("open")) renderFeedback();
+        }, (err) => {
+          fbStatus.textContent = "Firebase error: " + err.message;
+        });
+      };
+    })();
   </script>
 </body>
 </html>
