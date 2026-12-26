@@ -47,7 +47,6 @@
     .opt-btn { border:1px solid #93C5FD; background:rgba(59,130,246,0.12); color:inherit; border-radius:999px; padding:5px 10px; font-size:12px; font-weight:600; cursor:pointer; }
     #faq-box { display:none; margin-top:8px; }
     #faq-box.open { display:block; }
-    .faq-row { width:100%; text-align:left; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:8px; padding:7px 9px; font-size:12px; margin-top:5px; cursor:pointer; }
 
     .msg { max-width:82%; padding:8px 11px; border-radius:12px; font-size:14px; word-break:break-word; box-shadow:0 1px 2px rgba(0,0,0,0.08); user-select:none; }
     .msg.visitor { align-self:flex-end; background:var(--mine); border-top-right-radius:3px; }
@@ -203,6 +202,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
+    window.addEventListener("error", (e) => { console.error("Visitor Error:", e.message); });
     const UPI_ID = "kpndubey43@axl", UPI_NAME = "Kamlesh Dubey", DB_ROOT = "chats_yarochat_web", CALL_ROOT = "calls_yarochat_web";
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
@@ -248,7 +248,7 @@
     const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
     applyTheme(store.theme); applyLang();
 
-    let faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
+    const faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
     function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({ text:f.q, autoReply:f.a }); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent="Other"; ob.onclick=()=>document.getElementById("faq-box").classList.toggle("open"); box.appendChild(ob); }
     renderFaqs();
     document.getElementById("close-welcome").onclick = () => { document.getElementById("welcome-card").style.display = "none"; };
@@ -345,34 +345,34 @@
 
     (() => {
       const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
-      let pc = null, stream = null, mode = "user", torch = false, sec = 0, timer = null, active = false, callRef = null, ctx = null, iv = null;
+      let vcPc = null, vcStream = null, vcMode = "user", vcTorch = false, vcSec = 0, vcTimer = null, vcActive = false, vcRef = null, vcCtx = null, vcIv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
-      function setRing(on) { clearInterval(iv); if (!on) return; const tone = () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(ctx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 260); } catch {} }; tone(); iv = setInterval(tone, 1400); }
-      async function openCam() { stream?.getTracks().forEach((t) => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:mode }, audio:true }); document.getElementById("vc-local").srcObject = stream; return stream; }
+      function setRing(on) { clearInterval(vcIv); if (!on) return; const tone = () => { try { vcCtx = vcCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = vcCtx.createOscillator(), g = vcCtx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(vcCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 260); } catch {} }; tone(); vcIv = setInterval(tone, 1400); }
+      async function openCam() { vcStream?.getTracks().forEach((t) => t.stop()); vcStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:vcMode }, audio:true }); document.getElementById("vc-local").srcObject = vcStream; return vcStream; }
       async function runCall(incomingOffer = null) {
-        setRing(false); active = true; callRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(timer); sec = 0; document.getElementById("vc-timer").textContent = "00:00"; timer = setInterval(() => { sec++; document.getElementById("vc-timer").textContent = fmt(sec); }, 1000);
-        pc = new RTCPeerConnection(RTC); pc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
-        try { const s = await openCam(); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err"); }
-        pc.onicecandidate = (e) => { if (e.candidate) callRef.child("visitorCandidates").push(e.candidate.toJSON()); };
-        if (incomingOffer) { await pc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await callRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
-        else { const off = await pc.createOffer(); await pc.setLocalDescription(off); await callRef.set({ status:"ringing", from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
-        callRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
+        setRing(false); vcActive = true; vcRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(vcTimer); vcSec = 0; document.getElementById("vc-timer").textContent = "00:00"; vcTimer = setInterval(() => { vcSec++; document.getElementById("vc-timer").textContent = fmt(vcSec); }, 1000);
+        vcPc = new RTCPeerConnection(RTC); vcPc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
+        try { const s = await openCam(); s.getTracks().forEach((tr) => vcPc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err"); }
+        vcPc.onicecandidate = (e) => { if (e.candidate) vcRef.child("visitorCandidates").push(e.candidate.toJSON()); };
+        if (incomingOffer) { await vcPc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await vcPc.createAnswer(); await vcPc.setLocalDescription(ans); await vcRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
+        else { const off = await vcPc.createOffer(); await vcPc.setLocalDescription(off); await vcRef.set({ status:"ringing", from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
+        vcRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && vcPc) await vcPc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       }
-      async function stopCall(notify = true) { setRing(false); clearInterval(timer); active = false; if (notify && callRef) callRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); pc?.close(); pc = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; document.getElementById("vc-full").style.display = "none"; }
+      async function stopCall(notify = true) { setRing(false); clearInterval(vcTimer); vcActive = false; if (notify && vcRef) vcRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); vcPc?.close(); vcPc = null; vcStream?.getTracks().forEach((t) => t.stop()); vcStream = null; document.getElementById("vc-full").style.display = "none"; }
       document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
       document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
       document.getElementById("vc-decline").onclick = () => { setRing(false); db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
       document.getElementById("vc-end").onclick = () => stopCall(true); document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; }; document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
-      document.getElementById("vc-flip").onclick = async () => { mode = mode === "user" ? "environment" : "user"; if (!pc) return; const s = await openCam(); const vt = s.getVideoTracks()[0]; const snd = pc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
-      document.getElementById("vc-torch").onclick = async () => { const t = stream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; torch = !torch; try { await t.applyConstraints({ advanced:[{ torch }] }); } catch {} };
-      document.getElementById("vc-mic").onclick = (e) => { const t = stream?.getAudioTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
-      document.getElementById("vc-cam").onclick = (e) => { const t = stream?.getVideoTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
+      document.getElementById("vc-flip").onclick = async () => { vcMode = vcMode === "user" ? "environment" : "user"; if (!vcPc) return; const s = await openCam(); const vt = s.getVideoTracks()[0]; const snd = vcPc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
+      document.getElementById("vc-torch").onclick = async () => { const t = vcStream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; vcTorch = !vcTorch; try { await t.applyConstraints({ advanced:[{ torch:vcTorch }] }); } catch {} };
+      document.getElementById("vc-mic").onclick = (e) => { const t = vcStream?.getAudioTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
+      document.getElementById("vc-cam").onclick = (e) => { const t = vcStream?.getVideoTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
       document.getElementById("vc-spk").onclick = (e) => { const rv = document.getElementById("vc-remote"); rv.muted = !rv.muted; e.currentTarget.style.opacity = rv.muted ? ".5" : "1"; };
       document.getElementById("vc-more").onclick = () => setBanner(`Room: ${getRoomId()}`, "ok");
 
       db.ref("chatsConfig/presence").on("value", (s) => { adminOnline = s.val()?.status === "live"; document.getElementById("status-dot").classList.toggle("live", adminOnline); applyLang(); });
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
-      db.ref(CALL_ROOT).on("value", async (s) => { const v = (s.val() || {})[getRoomId()]; if (!v) return; if (v.status === "ringing" && v.from === "admin" && !active) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
+      db.ref(CALL_ROOT).on("value", async (s) => { const v = (s.val() || {})[getRoomId()]; if (!v) return; if (v.status === "ringing" && v.from === "admin" && !vcActive) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && vcPc && !vcPc.currentRemoteDescription) await vcPc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
     })();
   </script>
 </body>

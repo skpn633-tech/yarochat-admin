@@ -90,7 +90,6 @@
     #preview-bar { display:none; align-items:center; gap:8px; padding:6px 12px; background:#E9F6E3; border-top:1px solid var(--border); font-size:12px; flex-shrink:0; }
     #preview-bar.open { display:flex; }
 
-    /* WhatsApp-style straight SVG icons & separate record/send */
     .input-bar { display:flex; align-items:center; gap:8px; padding:8px 10px calc(10px + env(safe-area-inset-bottom)); flex-shrink:0; min-width:0; }
     .pill-box { flex:1; display:flex; align-items:center; gap:4px; background:#FFF; border-radius:28px; padding:5px 10px; box-shadow:0 2px 7px rgba(0,0,0,0.12); min-width:0; }
     .pill-box input { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; min-width:0; }
@@ -300,7 +299,6 @@
 
   <div id="info-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 8px;">Chat History / Info</h3><div id="info-body" style="font-size:13.5px;line-height:1.6;"></div><button id="close-info" class="btn" type="button" style="width:100%;margin-top:12px;">Close</button></div></div>
   <div id="qr-modal" class="modal"><div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()"><h3 style="margin:0 0 8px;">Payment QR</h3><img id="qr-img" alt="QR" style="width:210px;height:210px;border:1px solid var(--border);border-radius:12px;padding:6px;" /><div id="qr-upi-lbl" style="font-weight:700;font-size:13px;margin-top:8px;"></div><div style="display:flex;gap:8px;margin-top:12px;"><button id="send-qr-btn" class="btn" type="button" style="flex:1;">Send QR</button><button id="close-qr-btn" class="btn-soft" type="button" style="flex:1;">Close</button></div></div></div>
-
   <div id="precall-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 8px;">Pre-Call Setup</h3><div id="precall-room" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div><label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:8px;"><input id="precall-cam" type="checkbox" checked /> Camera ON</label><label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:12px;"><input id="precall-mic" type="checkbox" checked /> Mic ON</label><div style="display:flex;gap:8px;"><button id="precall-start-btn" class="btn" type="button" style="flex:1;">Call Now</button><button id="precall-cancel-btn" class="btn-soft" type="button" style="flex:1;">Cancel</button></div></div></div>
 
   <div id="ring-modal"><div class="ring-card"><div style="font-size:13px;color:#94A3B8;">Incoming Video Call</div><h2 id="ring-name" style="margin:8px 0 4px;">Visitor</h2><div style="font-size:12px;color:#38BDF8;">Accept / स्वीकार करें</div><div class="ring-btns"><button id="accept-call-btn" class="ring-btn" style="background:#22C55E;" type="button">Accept</button><button id="decline-call-btn" class="ring-btn" style="background:#EF4444;" type="button">Decline</button></div></div></div>
@@ -310,6 +308,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
+    window.addEventListener("error", (e) => { console.error("Admin Error:", e.message); });
     const ADMIN_EMAIL = "digitalk43@gmail.com", DB_ROOT = "chats_yarochat_web", CALL_ROOT = "calls_yarochat_web";
     const PIN_KEY = "yc_admin_pin_hash_v1", PREF_KEY = "yc_admin_prefs_v1";
     const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
@@ -441,7 +440,6 @@
     EMOJIS.forEach((em) => { const b = document.createElement("button"); b.type="button"; b.textContent=em; b.onclick=()=>{ const i=document.getElementById("reply-inp"); i.value+=em; i.focus(); syncActionBtn(); }; emojiBar.appendChild(b); });
     document.getElementById("emoji-btn").onclick = () => emojiBar.classList.toggle("open");
 
-    // Ringtone + Pre-Call + Full-Screen WebRTC Call
     let ringCtx = null, ringInt = null;
     function setRingTone(on) {
       clearInterval(ringInt); if (!on || !prefs.sound) return;
@@ -536,12 +534,7 @@
     const pBar = document.getElementById("preview-bar"), pImg = document.getElementById("prev-img"), pAud = document.getElementById("prev-aud"), pName = document.getElementById("prev-name"), replyInp = document.getElementById("reply-inp"), actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
     let pendingImg = "", pendingFile = null, pendingAudio = "", rec = null, chunks = [], recInt = null, recSec = 0;
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
-    const syncActionBtn = () => {
-      const hasContent = Boolean(replyInp.value.trim() || pendingImg || pendingFile || pendingAudio);
-      micSvg.style.display = hasContent ? "none" : "block";
-      sendSvg.style.display = hasContent ? "block" : "none";
-      actionBtn.classList.toggle("rec", Boolean(rec && rec.state === "recording"));
-    };
+    const syncActionBtn = () => { const hasContent = Boolean(replyInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(rec && rec.state === "recording")); };
     replyInp.oninput = syncActionBtn;
     const resetPrev = () => { pendingImg = ""; pendingFile = null; pendingAudio = ""; pImg.style.display = pAud.style.display = "none"; pBar.classList.remove("open"); syncActionBtn(); };
     document.getElementById("clear-prev").onclick = resetPrev;
