@@ -73,11 +73,12 @@
     #preview-bar { display:none; align-items:center; gap:8px; padding:6px 12px; background:var(--card); border-top:1px solid var(--border); font-size:12px; }
     #rec-bar { display:none; align-items:center; gap:8px; padding:7px 12px; background:#FEE2E2; color:#991B1B; font-size:13px; font-weight:600; }
     .input-bar { display:flex; align-items:center; gap:6px; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); flex-shrink:0; }
-    .pill-box { flex:1; display:flex; align-items:center; gap:6px; background:var(--card); border-radius:26px; padding:4px 10px; min-width:0; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+    .pill-box { flex:1; display:flex; align-items:center; gap:4px; background:var(--card); border-radius:26px; padding:4px 10px; min-width:0; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
     .pill-box input[type="text"] { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; color:var(--text); min-width:0; }
-    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:18px; flex-shrink:0; }
-    .pill-icon.listening { color:var(--danger); background:rgba(220,38,38,0.12); }
-    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:19px; flex-shrink:0; }
+    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+    .pill-icon svg, .action-circle svg { width:20px; height:20px; fill:currentColor; display:block; }
+    .pill-icon.listening, .action-circle.rec { color:#FFF; background:var(--danger); }
+    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
 
     .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:110; align-items:center; justify-content:center; padding:16px; }
     .modal.open { display:flex; }
@@ -180,49 +181,19 @@
       <input id="cam-input" type="file" accept="image/*" capture="environment" style="display:none;" />
       <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none;" />
       <div class="pill-box">
-        <button id="emoji-btn" class="pill-icon" type="button" title="Emoji">😊</button>
-        <button id="pin-btn" class="pill-icon" type="button" title="Attach">📎</button>
-        <input id="msg-input" type="text" placeholder="Type a message..." autocomplete="off" />
-        <button id="mic-btn" class="pill-icon" type="button" title="Voice">🎤</button>
-        <button id="cam-btn" class="pill-icon" type="button" title="Camera">📷</button>
+        <button id="pin-btn" class="pill-icon" type="button" title="Attach"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg></button>
+        <input id="msg-input" type="text" enterkeyhint="send" placeholder="Type a message..." autocomplete="off" />
+        <button id="cam-btn" class="pill-icon" type="button" title="Camera"><svg viewBox="0 0 24 24"><path d="M9 4l-1.8 2H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.2L15 4H9zm3 5.5A4 4 0 1 1 8 13.5a4 4 0 0 1 4-4z"/></svg></button>
       </div>
-      <button id="send-btn" class="action-circle" type="submit" title="Send">➤</button>
+      <button id="action-btn" class="action-circle" type="button" title="Record / Send">
+        <svg id="mic-svg" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+        <svg id="send-svg" viewBox="0 0 24 24" style="display:none;"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
     </form>
   </div>
 
-  <!-- Accept Gate + Full-Screen Video Call -->
-  <div id="vc-ring" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:260;align-items:center;justify-content:center;padding:20px;">
-    <div style="background:#141E24;color:#fff;border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center;">
-      <div id="vc-ring-lbl" style="font-size:12px;color:#94A3B8;">Incoming Video Call</div>
-      <h3 id="vc-ring-name" style="margin:8px 0 18px;">Support Desk</h3>
-      <div style="display:flex;justify-content:space-around;">
-        <button id="vc-accept" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;">Accept</button>
-        <button id="vc-decline" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#EF4444;color:#fff;font-weight:700;cursor:pointer;">Decline</button>
-      </div>
-    </div>
-  </div>
-  <div id="vc-full" style="display:none;position:fixed;inset:0;background:#0B141A;z-index:270;flex-direction:column;overflow:hidden;">
-    <video id="vc-remote" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video>
-    <div style="position:absolute;top:0;left:0;right:0;padding:16px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.68),transparent);color:#fff;">
-      <button id="vc-min" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:18px;">↙</button>
-      <div style="text-align:center;"><strong id="vc-title" style="display:block;font-size:18px;">Support Desk</strong><span id="vc-timer" style="font-size:13px;">00:00</span></div>
-      <button id="vc-grp" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:20px;">+</button>
-    </div>
-    <div style="position:absolute;right:14px;bottom:116px;width:126px;height:178px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#1E293B;">
-      <video id="vc-local" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;"></video>
-      <button id="vc-flip" type="button" style="position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⟳</button>
-      <button id="vc-torch" type="button" style="position:absolute;right:6px;top:44px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⚡</button>
-    </div>
-    <div style="position:absolute;left:14px;right:14px;bottom:20px;display:flex;justify-content:center;">
-      <div style="display:flex;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(24,34,40,.88);">
-        <button id="vc-more" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;">•••</button>
-        <button id="vc-cam" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎥</button>
-        <button id="vc-spk" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🔊</button>
-        <button id="vc-mic" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎤</button>
-        <button id="vc-end" type="button" style="width:56px;height:56px;border-radius:50%;border:none;background:#EF4444;color:#fff;">📞</button>
-      </div>
-    </div>
-  </div>
+  <div id="vc-ring" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:260;align-items:center;justify-content:center;padding:20px;"><div style="background:#141E24;color:#fff;border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center;"><div id="vc-ring-lbl" style="font-size:12px;color:#94A3B8;">Incoming Video Call</div><h3 id="vc-ring-name" style="margin:8px 0 18px;">Support Desk</h3><div style="display:flex;justify-content:space-around;"><button id="vc-accept" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;">Accept</button><button id="vc-decline" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#EF4444;color:#fff;font-weight:700;cursor:pointer;">Decline</button></div></div></div>
+  <div id="vc-full" style="display:none;position:fixed;inset:0;background:#0B141A;z-index:270;flex-direction:column;overflow:hidden;"><video id="vc-remote" autoplay playsinline style="width:100%;height:100%;object-fit:cover;"></video><div style="position:absolute;top:0;left:0;right:0;padding:16px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.68),transparent);color:#fff;"><button id="vc-min" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:18px;">↙</button><div style="text-align:center;"><strong id="vc-title" style="display:block;font-size:18px;">Support Desk</strong><span id="vc-timer" style="font-size:13px;">00:00</span></div><button id="vc-grp" type="button" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(30,41,59,.75);color:#fff;font-size:20px;">+</button></div><div style="position:absolute;right:14px;bottom:116px;width:126px;height:178px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.45);background:#1E293B;"><video id="vc-local" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;"></video><button id="vc-flip" type="button" style="position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⟳</button><button id="vc-torch" type="button" style="position:absolute;right:6px;top:44px;width:32px;height:32px;border-radius:50%;border:none;background:rgba(15,23,42,.72);color:#fff;">⚡</button></div><div style="position:absolute;left:14px;right:14px;bottom:20px;display:flex;justify-content:center;"><div style="display:flex;gap:12px;padding:10px 16px;border-radius:999px;background:rgba(24,34,40,.88);"><button id="vc-more" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;">•••</button><button id="vc-cam" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎥</button><button id="vc-spk" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🔊</button><button id="vc-mic" type="button" style="width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:#0B141A;">🎤</button><button id="vc-end" type="button" style="width:56px;height:56px;border-radius:50%;border:none;background:#EF4444;color:#fff;">📞</button></div></div></div>
 
   <div id="settings-modal" class="modal"><div class="modal-card" style="text-align:left;" onclick="event.stopPropagation()"><h3 style="margin:0 0 10px;text-align:center;">Settings</h3><div style="display:flex;gap:6px;margin-bottom:10px;"><input id="group-room-inp" type="text" placeholder="group_yeskpn" style="flex:1;" /><button id="join-group-btn" class="btn-g" type="button">Join</button></div><button id="close-settings" type="button" style="width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button></div></div>
   <div id="autofill-modal" class="modal"><div class="modal-card" onclick="event.stopPropagation()"><h3 style="margin:0 0 8px;">Auto-Fill Messages</h3><div id="autofill-list"></div><button id="close-autofill" type="button" style="margin-top:12px;width:100%;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:9px;padding:8px;">Close</button></div></div>
@@ -267,38 +238,18 @@
       document.documentElement.lang = store.lang;
       document.getElementById("hdr-title").textContent = store.name || t.title;
       document.getElementById("status-text").textContent = `yeskpn.in • ${adminOnline ? t.online : t.offline}`;
-      document.getElementById("welcome-title").textContent = t.welcome;
-      document.getElementById("welcome-sub").textContent = t.sub;
-      msgInp.placeholder = t.ph;
-      document.getElementById("m-profile").textContent = t.profile;
-      document.getElementById("m-group").textContent = t.group;
-      document.getElementById("m-autofill").textContent = t.autofill;
-      document.getElementById("m-search").textContent = t.search;
-      document.getElementById("m-qr").textContent = t.qr;
-      document.getElementById("m-settings").textContent = t.settings;
+      document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
+      ["profile","group","autofill","search","qr","settings","backup","keep","clear","site"].forEach((k) => { const el = document.getElementById("m-"+k); if (el) el.textContent = t[k]; });
       document.getElementById("m-ret-lbl").textContent = t.ret;
-      document.getElementById("m-backup").textContent = t.backup;
-      document.getElementById("m-keep").textContent = t.keep;
-      document.getElementById("m-clear").textContent = t.clear;
-      document.getElementById("m-site").textContent = t.site;
-      document.getElementById("l-doc").textContent = t.doc;
-      document.getElementById("l-photo").textContent = t.photo;
-      document.getElementById("l-cam").textContent = t.cam;
-      document.getElementById("l-loc").textContent = t.loc;
-      document.getElementById("l-scan").textContent = t.scan;
-      document.getElementById("l-qr").textContent = t.qr;
-      document.getElementById("vc-ring-lbl").textContent = t.ring;
+      ["doc","photo","cam","loc","scan"].forEach((k) => { const el = document.getElementById("l-"+k); if (el) el.textContent = t[k]; });
+      document.getElementById("l-qr").textContent = t.qr; document.getElementById("vc-ring-lbl").textContent = t.ring;
       document.querySelectorAll("#v-menu [data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === store.lang));
     }
     const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
     applyTheme(store.theme); applyLang();
 
     let faqs = [{ q:"Plans & Subscriptions", a:"Plan request logged." }, { q:"Today's Offers", a:"Offer request logged." }, { q:"QR Code / Payment", a:"Open Menu -> UPI QR / Pay." }];
-    function renderFaqs() {
-      const box = document.getElementById("faq-opts"); box.innerHTML = "";
-      faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({ text:f.q, autoReply:f.a }); box.appendChild(b); });
-      const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent="Other"; ob.onclick=()=>document.getElementById("faq-box").classList.toggle("open"); box.appendChild(ob);
-    }
+    function renderFaqs() { const box = document.getElementById("faq-opts"); box.innerHTML = ""; faqs.slice(0,3).forEach((f) => { const b = document.createElement("button"); b.type="button"; b.className="opt-btn"; b.textContent=f.q; b.onclick=()=>sendMsg({ text:f.q, autoReply:f.a }); box.appendChild(b); }); const ob = document.createElement("button"); ob.type="button"; ob.className="opt-btn"; ob.textContent="Other"; ob.onclick=()=>document.getElementById("faq-box").classList.toggle("open"); box.appendChild(ob); }
     renderFaqs();
     document.getElementById("close-welcome").onclick = () => { document.getElementById("welcome-card").style.display = "none"; };
     document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); };
@@ -311,110 +262,73 @@
     vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
     document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); };
-    document.getElementById("save-profile").onclick = async () => {
-      const p = normPhone(document.getElementById("v-phone").value);
-      store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = ""; saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom();
-      await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId:getRoomId(), visitorName:store.name, visitorPhone:p, sourceName:"yeskpn.in", sourceType:"website", updatedAt:Date.now() }).catch(() => {});
-    };
+    document.getElementById("save-profile").onclick = async () => { const p = normPhone(document.getElementById("v-phone").value); store.name = document.getElementById("v-name").value.trim(); store.phone = p; store.customRoom = ""; saveStore(); applyLang(); setupBox.classList.remove("open"); attachRoom(); await db.ref(`${DB_ROOT}/${getRoomId()}/meta`).update({ roomId:getRoomId(), visitorName:store.name, visitorPhone:p, sourceName:"yeskpn.in", sourceType:"website", updatedAt:Date.now() }).catch(() => {}); };
     document.getElementById("m-search").onclick = () => { vMenu.classList.remove("open"); searchBar.classList.toggle("open"); };
     document.getElementById("search-input").oninput = (e) => { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#msg-stream .msg").forEach((el) => { el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none"; }); };
     document.getElementById("close-search").onclick = () => { searchBar.classList.remove("open"); document.querySelectorAll("#msg-stream .msg").forEach((el) => el.style.display = ""); };
     document.getElementById("m-settings").onclick = () => { vMenu.classList.remove("open"); document.getElementById("settings-modal").classList.add("open"); };
     document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
     document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
-    document.getElementById("m-clear").onclick = async () => {
-      vMenu.classList.remove("open");
-      try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); }
-      catch (e) { setBanner("Delete failed: " + e.message, "err"); }
-    };
-    document.getElementById("m-backup").onclick = () => {
-      vMenu.classList.remove("open");
-      const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText);
-      const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, messages:rows }, null, 2)], { type:"application/json" });
-      const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u);
-    };
+    document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); } catch (e) { setBanner("Delete failed: " + e.message, "err"); } };
+    document.getElementById("m-backup").onclick = () => { vMenu.classList.remove("open"); const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText); const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, messages:rows }, null, 2)], { type:"application/json" }); const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u); };
     document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
     document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
-    document.getElementById("m-autofill").onclick = () => {
-      const box = document.getElementById("autofill-list"); box.innerHTML = "";
-      ["Hi, I need support.", "Please share today's offers.", "Payment screenshot attached."].forEach((t) => { const b = document.createElement("button"); b.type="button"; b.className="autofill-item"; b.textContent=t; b.onclick=()=>{ msgInp.value=t; document.getElementById("autofill-modal").classList.remove("open"); }; box.appendChild(b); });
-      document.getElementById("autofill-modal").classList.add("open");
-    };
+    document.getElementById("m-autofill").onclick = () => { const box = document.getElementById("autofill-list"); box.innerHTML = ""; ["Hi, I need support.", "Please share today's offers.", "Payment screenshot attached."].forEach((t) => { const b = document.createElement("button"); b.type="button"; b.className="autofill-item"; b.textContent=t; b.onclick=()=>{ msgInp.value=t; document.getElementById("autofill-modal").classList.remove("open"); syncActionBtn(); }; box.appendChild(b); }); document.getElementById("autofill-modal").classList.add("open"); };
     document.getElementById("close-autofill").onclick = () => document.getElementById("autofill-modal").classList.remove("open");
 
     const getQrUrl = () => `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_NAME)}&cu=INR`)}`;
     const openPayQr = () => { document.getElementById("pay-qr-img").src = getQrUrl(); document.getElementById("pay-upi-text").textContent = UPI_ID; document.getElementById("qr-pay-modal").classList.add("open"); };
-    document.getElementById("m-qr").onclick = openPayQr; document.getElementById("att-qr").onclick = openPayQr;
-    document.getElementById("close-qr-pay").onclick = () => document.getElementById("qr-pay-modal").classList.remove("open");
+    document.getElementById("m-qr").onclick = openPayQr; document.getElementById("att-qr").onclick = openPayQr; document.getElementById("close-qr-pay").onclick = () => document.getElementById("qr-pay-modal").classList.remove("open");
     document.getElementById("send-qr-btn").onclick = () => { document.getElementById("qr-pay-modal").classList.remove("open"); sendMsg({ text:`QR (${UPI_ID})`, imageUrl:getQrUrl() }); };
 
     const scanModal = document.getElementById("qr-scan-modal"), video = document.getElementById("qr-video"), scanStatus = document.getElementById("scan-status");
     let scanStream = null, scanTimer = null;
     const stopScan = () => { clearInterval(scanTimer); scanStream?.getTracks().forEach((t) => t.stop()); scanStream = null; scanModal.classList.remove("open"); };
     document.getElementById("close-qr-scan").onclick = stopScan;
-    document.getElementById("att-scan").onclick = async () => {
-      sheet.classList.remove("open"); scanModal.classList.add("open");
-      try {
-        scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } });
-        video.srcObject = scanStream; await video.play();
-        if ("BarcodeDetector" in window) {
-          const det = new BarcodeDetector({ formats:["qr_code"] });
-          scanTimer = setInterval(async () => { try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; stopScan(); } } catch {} }, 450);
-        } else scanStatus.textContent = "Use Camera";
-      } catch { scanStatus.textContent = "Camera denied"; }
-    };
+    document.getElementById("att-scan").onclick = async () => { sheet.classList.remove("open"); scanModal.classList.add("open"); try { scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } }); video.srcObject = scanStream; await video.play(); if ("BarcodeDetector" in window) { const det = new BarcodeDetector({ formats:["qr_code"] }); scanTimer = setInterval(async () => { try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; stopScan(); syncActionBtn(); } } catch {} }, 450); } else scanStatus.textContent = "Use Camera"; } catch { scanStatus.textContent = "Camera denied"; } };
 
     const imgInput = document.getElementById("img-input"), camInput = document.getElementById("cam-input"), fileInput = document.getElementById("file-input");
     const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
-    let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, readRef = null;
-    const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; };
+    const actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
+    let pendingImg = null, pendingFile = null, pendingAudio = null, msgsRef = null, readRef = null, mediaRec = null, audioChunks = [], recSec = 0, recInt = null;
+    const syncActionBtn = () => { const hasContent = Boolean(msgInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(mediaRec && mediaRec.state === "recording")); };
+    msgInp.oninput = syncActionBtn;
+    const resetMedia = () => { pendingImg = pendingFile = pendingAudio = null; pThumb.style.display = pAudio.style.display = pBar.style.display = "none"; syncActionBtn(); };
     document.getElementById("clear-media").onclick = resetMedia;
     document.getElementById("att-doc").onclick = () => { sheet.classList.remove("open"); fileInput.click(); };
     document.getElementById("att-photo").onclick = () => { sheet.classList.remove("open"); imgInput.click(); };
     document.getElementById("att-cam").onclick = () => { sheet.classList.remove("open"); camInput.click(); };
     document.getElementById("cam-btn").onclick = () => camInput.click();
     document.getElementById("att-loc").onclick = () => { sheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendMsg({ lat:p.coords.latitude.toFixed(6), lng:p.coords.longitude.toFixed(6), text:"Location" })); };
-    const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; }; im.src = ev.target.result; }; r.readAsDataURL(f); };
+    const handleImage = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pThumb.src = pendingImg; pThumb.style.display = "block"; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
     imgInput.onchange = (e) => handleImage(e.target.files?.[0]); camInput.onchange = (e) => handleImage(e.target.files?.[0]);
-    fileInput.onchange = (e) => { const f = e.target.files?.[0]; if (!f || f.size > 900*1024) return; const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; }; r.readAsDataURL(f); };
+    fileInput.onchange = (e) => { const f = e.target.files?.[0]; if (!f || f.size > 900*1024) return; const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(f); };
 
-    let mediaRec = null, audioChunks = [], recSec = 0, recInt = null;
-    const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer"), micBtn = document.getElementById("mic-btn");
-    micBtn.onclick = async () => {
+    const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
+    async function toggleRecord() {
       if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
-      try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; micBtn.classList.remove("listening"); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; micBtn.classList.add("listening"); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
-    };
+      try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; syncActionBtn(); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; syncActionBtn(); }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
+    }
+    actionBtn.onclick = () => { if (msgInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendMsg(); else toggleRecord(); };
     document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop(); document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
 
-    function refreshTicks() {
-      document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => {
-        const ok = Number(el.dataset.ts || 0) <= adminReadAt;
-        el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok);
-      });
-    }
-
+    function refreshTicks() { document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => { const ok = Number(el.dataset.ts || 0) <= adminReadAt; el.textContent = ok ? "✓✓" : "✓"; el.classList.toggle("read", ok); }); }
     function attachRoom() {
       if (msgsRef) msgsRef.off(); if (readRef) readRef.off();
-      const stream = document.getElementById("msg-stream"); stream.innerHTML = ""; msgNodes.clear();
-      const id = getRoomId();
-      readRef = db.ref(`${DB_ROOT}/${id}/meta/adminReadAt`);
-      readRef.on("value", (s) => { adminReadAt = Number(s.val() || 0); refreshTicks(); });
+      const stream = document.getElementById("msg-stream"); stream.innerHTML = ""; msgNodes.clear(); const id = getRoomId();
+      readRef = db.ref(`${DB_ROOT}/${id}/meta/adminReadAt`); readRef.on("value", (s) => { adminReadAt = Number(s.val() || 0); refreshTicks(); });
       msgsRef = db.ref(`${DB_ROOT}/${id}/messages`).limitToLast(100);
       msgsRef.on("child_added", (s) => {
         const m = s.val(), key = s.key; if (!m || !key) return;
         const d = document.createElement("div"); d.className = `msg ${m.senderRole === "admin" ? "admin" : "visitor"}`;
-        if (m.text) d.innerHTML += `<div>${m.text}</div>`;
-        if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
+        if (m.text) d.innerHTML += `<div>${m.text}</div>`; if (m.imageUrl) d.innerHTML += `<img class="media-img" src="${m.imageUrl}" />`;
         if (m.audioData) d.innerHTML += `<audio controls src="${m.audioData}" style="max-width:220px;margin-top:5px;"></audio>`;
         if (m.fileData && m.fileName) d.innerHTML += `<a class="file-link" href="${m.fileData}" download="${m.fileName}">${m.fileName}</a>`;
         if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps</a>`;
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
         d.innerHTML += `<div class="meta-row"><span>${m.visitorName || store.name || "Visitor"}</span>${tick}</div>`;
-        let pressTimer = null;
-        const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
-        d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); });
-        d.addEventListener("touchend", () => clearTimeout(pressTimer));
-        d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
+        let pressTimer = null; const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
+        d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); }); d.addEventListener("touchend", () => clearTimeout(pressTimer)); d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
         msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
@@ -425,28 +339,18 @@
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      try {
-        await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now });
-        await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now });
-        const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"];
-        const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : "");
-        if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); }
-        if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");
-      } catch (e) { setBanner("Send failed: " + e.message, "err"); }
+      try { await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now }); await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now }); const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"]; const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : ""); if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); } if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok"); } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
-    // Video Call (Accept Gate + Full Screen)
     (() => {
       const RTC = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
-      let pc = null, stream = null, mode = "user", torch = false, sec = 0, timer = null, active = false, callRef = null;
+      let pc = null, stream = null, mode = "user", torch = false, sec = 0, timer = null, active = false, callRef = null, ctx = null, iv = null;
       const fmt = (n) => `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+      function setRing(on) { clearInterval(iv); if (!on) return; const tone = () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 587; g.gain.value = 0.06; o.connect(g); g.connect(ctx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 260); } catch {} }; tone(); iv = setInterval(tone, 1400); }
       async function openCam() { stream?.getTracks().forEach((t) => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:mode }, audio:true }); document.getElementById("vc-local").srcObject = stream; return stream; }
       async function runCall(incomingOffer = null) {
-        active = true; callRef = db.ref(`${CALL_ROOT}/${getRoomId()}`);
-        document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex";
-        document.getElementById("vc-title").textContent = store.name || "Support Desk";
-        clearInterval(timer); sec = 0; document.getElementById("vc-timer").textContent = "00:00"; timer = setInterval(() => { sec++; document.getElementById("vc-timer").textContent = fmt(sec); }, 1000);
+        setRing(false); active = true; callRef = db.ref(`${CALL_ROOT}/${getRoomId()}`); document.getElementById("vc-ring").style.display = "none"; document.getElementById("vc-full").style.display = "flex"; document.getElementById("vc-title").textContent = store.name || "Support Desk"; clearInterval(timer); sec = 0; document.getElementById("vc-timer").textContent = "00:00"; timer = setInterval(() => { sec++; document.getElementById("vc-timer").textContent = fmt(sec); }, 1000);
         pc = new RTCPeerConnection(RTC); pc.ontrack = (e) => { document.getElementById("vc-remote").srcObject = e.streams[0]; };
         try { const s = await openCam(); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { setBanner(e.message, "err"); }
         pc.onicecandidate = (e) => { if (e.candidate) callRef.child("visitorCandidates").push(e.candidate.toJSON()); };
@@ -454,14 +358,11 @@
         else { const off = await pc.createOffer(); await pc.setLocalDescription(off); await callRef.set({ status:"ringing", from:"visitor", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
         callRef.child("adminCandidates").on("child_added", async (s) => { const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
       }
-      async function stopCall(notify = true) { clearInterval(timer); active = false; if (notify && callRef) callRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); pc?.close(); pc = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; document.getElementById("vc-full").style.display = "none"; }
-      document.getElementById("hdr-video-btn").onclick = () => runCall(null);
-      document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
-      document.getElementById("vc-accept").onclick = async () => { const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
-      document.getElementById("vc-decline").onclick = () => { db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
-      document.getElementById("vc-end").onclick = () => stopCall(true);
-      document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; };
-      document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
+      async function stopCall(notify = true) { setRing(false); clearInterval(timer); active = false; if (notify && callRef) callRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); pc?.close(); pc = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; document.getElementById("vc-full").style.display = "none"; }
+      document.getElementById("hdr-video-btn").onclick = () => runCall(null); document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
+      document.getElementById("vc-accept").onclick = async () => { setRing(false); const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
+      document.getElementById("vc-decline").onclick = () => { setRing(false); db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
+      document.getElementById("vc-end").onclick = () => stopCall(true); document.getElementById("vc-min").onclick = () => { document.getElementById("vc-full").style.display = "none"; }; document.getElementById("vc-grp").onclick = () => { document.getElementById("vc-full").style.display = "none"; document.getElementById("settings-modal").classList.add("open"); };
       document.getElementById("vc-flip").onclick = async () => { mode = mode === "user" ? "environment" : "user"; if (!pc) return; const s = await openCam(); const vt = s.getVideoTracks()[0]; const snd = pc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
       document.getElementById("vc-torch").onclick = async () => { const t = stream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; torch = !torch; try { await t.applyConstraints({ advanced:[{ torch }] }); } catch {} };
       document.getElementById("vc-mic").onclick = (e) => { const t = stream?.getAudioTracks()?.[0]; if (!t) return; t.enabled = !t.enabled; e.currentTarget.style.opacity = t.enabled ? "1" : ".5"; };
@@ -471,13 +372,7 @@
 
       db.ref("chatsConfig/presence").on("value", (s) => { adminOnline = s.val()?.status === "live"; document.getElementById("status-dot").classList.toggle("live", adminOnline); applyLang(); });
       db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
-      db.ref(CALL_ROOT).on("value", async (s) => {
-        const calls = s.val() || {}, v = calls[getRoomId()];
-        if (!v) return;
-        if (v.status === "ringing" && v.from === "admin" && !active) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; }
-        else if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {});
-        else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; stopCall(false); }
-      });
+      db.ref(CALL_ROOT).on("value", async (s) => { const v = (s.val() || {})[getRoomId()]; if (!v) return; if (v.status === "ringing" && v.from === "admin" && !active) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; setRing(true); } else if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); else if (v.status === "ended" || v.status === "declined") { document.getElementById("vc-ring").style.display = "none"; setRing(false); stopCall(false); } });
     })();
   </script>
 </body>
