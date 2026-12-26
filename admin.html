@@ -28,37 +28,25 @@
     #app { display:none; width:100%; height:100dvh; flex-direction:column; overflow:hidden; }
     #app.open { display:flex; }
 
-    /* Matching Visitor Header */
-    header {
-      background:var(--hdr); color:#FFF; padding:10px 12px;
-      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; z-index:40;
-    }
+    header { background:var(--hdr); color:#FFF; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; z-index:40; }
     .hdr-left { display:flex; align-items:center; gap:9px; min-width:0; flex:1; }
     .hdr-left img { width:38px; height:38px; border-radius:50%; object-fit:cover; background:#FFF; border:1.5px solid rgba(255,255,255,0.6); flex-shrink:0; }
     .hdr-sub { font-size:11.5px; color:#DFF7C2; display:flex; align-items:center; gap:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .dot { width:7.5px; height:7.5px; border-radius:50%; background:#EF4444; display:inline-block; flex-shrink:0; }
     .dot.live { background:#22C55E; }
     .hdr-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .hdr-icon {
-      border:none; background:rgba(255,255,255,0.16); color:#FFF;
-      width:36px; height:36px; border-radius:50%; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
-    }
+    .hdr-icon { border:none; background:rgba(255,255,255,0.16); color:#FFF; width:36px; height:36px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .hdr-icon svg { width:19px; height:19px; fill:currentColor; }
 
-    #select-bar {
-      display:none; background:#1F2C34; color:#FFF; padding:8px 12px;
-      align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; font-size:13px;
-    }
+    #select-bar { display:none; background:#1F2C34; color:#FFF; padding:8px 12px; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; font-size:13px; }
     #select-bar.open { display:flex; }
     .sel-btns { display:flex; gap:6px; flex-wrap:wrap; }
     .sel-btn { border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.12); color:#FFF; border-radius:8px; padding:4px 9px; font-size:12px; font-weight:600; cursor:pointer; }
     .sel-btn.red { background:var(--danger); border-color:var(--danger); }
 
-    #call-bar { display:none; background:#FEF3C7; color:#92400E; padding:7px 12px; font-size:12px; font-weight:700; align-items:center; justify-content:space-between; border-bottom:1px solid #F59E0B; }
+    #call-bar { display:none; background:#FEF3C7; color:#92400E; padding:7px 12px; font-size:12px; font-weight:700; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid #F59E0B; }
     #call-bar.open { display:flex; }
 
-    /* Clean Workspace (Group/Search hidden inside menu) */
     .workspace { flex:1; display:grid; grid-template-columns:280px minmax(0,1fr); min-height:0; overflow:hidden; }
     aside { background:#FFF; border-right:1px solid var(--border); display:flex; flex-direction:column; min-height:0; }
     #rooms { flex:1; overflow-y:auto; }
@@ -94,44 +82,23 @@
     #preview-bar { display:none; align-items:center; gap:8px; padding:6px 12px; background:#E9F6E3; border-top:1px solid var(--border); font-size:12px; flex-shrink:0; }
     #preview-bar.open { display:flex; }
 
-    /* Matching Visitor Input Bar */
-    .input-bar {
-      display:flex; align-items:center; gap:6px; padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-      background:transparent; flex-shrink:0; min-width:0;
-    }
-    .pill-box {
-      flex:1; display:flex; align-items:center; gap:2px; background:#FFF;
-      border-radius:26px; padding:4px 6px 4px 12px; box-shadow:0 2px 6px rgba(0,0,0,0.12); min-width:0;
-    }
+    .input-bar { display:flex; align-items:center; gap:6px; padding:8px 8px calc(8px + env(safe-area-inset-bottom)); background:transparent; flex-shrink:0; min-width:0; }
+    .pill-box { flex:1; display:flex; align-items:center; gap:2px; background:#FFF; border-radius:26px; padding:4px 6px 4px 12px; box-shadow:0 2px 6px rgba(0,0,0,0.12); min-width:0; }
     .pill-box input[type="text"] { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; color:var(--text); min-width:0; }
-    .pill-icon {
-      border:none; background:transparent; color:var(--muted); width:34px; height:34px;
-      border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
-    }
+    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .pill-icon.rec { color:var(--danger); background:rgba(220,38,38,0.14); }
     .pill-icon svg, .action-circle svg { width:20px; height:20px; fill:currentColor; }
-    .action-circle {
-      border:none; background:var(--accent); color:#FFF; width:46px; height:46px;
-      border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; box-shadow:0 3px 8px rgba(0,0,0,0.22);
-    }
+    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; box-shadow:0 3px 8px rgba(0,0,0,0.22); }
 
-    /* Attach Sheet */
-    #attach-sheet {
-      display:none; position:absolute; left:10px; right:10px; bottom:66px; background:#FFF;
-      border:1px solid var(--border); border-radius:18px; padding:14px 10px; box-shadow:0 12px 32px rgba(0,0,0,0.25); z-index:70;
-    }
+    #attach-sheet { display:none; position:absolute; left:10px; right:10px; bottom:66px; background:#FFF; border:1px solid var(--border); border-radius:18px; padding:14px 10px; box-shadow:0 12px 32px rgba(0,0,0,0.25); z-index:70; }
     #attach-sheet.open { display:block; }
     .attach-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; text-align:center; }
     .att-btn { border:none; background:transparent; color:var(--text); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11.5px; font-weight:600; }
     .att-ic { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:12px; font-weight:800; color:#FFF; }
 
-    /* Popover Menu (Matches clean visitor style + working HI/EN/MR) */
     .backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.26); display:none; z-index:140; }
     .backdrop.open { display:block; }
-    #v-menu {
-      position:fixed; top:56px; right:10px; width:min(310px,92vw); max-height:84dvh; overflow-y:auto;
-      background:#FFF; border-radius:16px; padding:10px; box-shadow:0 14px 36px rgba(0,0,0,0.26); display:none; z-index:160;
-    }
+    #v-menu { position:fixed; top:56px; right:10px; width:min(310px,92vw); max-height:84dvh; overflow-y:auto; background:#FFF; border-radius:16px; padding:10px; box-shadow:0 14px 36px rgba(0,0,0,0.26); display:none; z-index:160; }
     #v-menu.open { display:block; }
     .lang-row { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:6px 0 8px; }
     .lang-btn { border:1px solid var(--border); background:#FFF; color:var(--text); border-radius:9px; padding:7px 4px; font-weight:700; cursor:pointer; font-size:12.5px; }
@@ -141,9 +108,9 @@
     .menu-row:hover { background:#F2F8F4; }
     .chip { font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:#E8F5E9; color:var(--accent); }
 
-    .modal { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:200; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,0.58); display:none; align-items:center; justify-content:center; padding:16px; z-index:200; }
     .modal.open { display:flex; }
-    .modal-card { width:100%; max-width:370px; background:#FFF; border-radius:18px; padding:18px; text-align:left; }
+    .modal-card { width:100%; max-width:400px; background:#FFF; border-radius:18px; padding:18px; text-align:left; }
 
     @media (max-width:760px) {
       .workspace { grid-template-columns:1fr; grid-template-rows:140px minmax(0,1fr); }
@@ -202,7 +169,7 @@
     </header>
 
     <div id="select-bar">
-      <strong id="sel-count">0 selected</strong>
+      <strong id="sel-count">0 चयनित</strong>
       <div class="sel-btns">
         <button id="sel-all-btn" class="sel-btn" type="button">All</button>
         <button id="del-sel-btn" class="sel-btn red" type="button">Delete Selected</button>
@@ -213,18 +180,18 @@
 
     <div id="call-bar">
       <span id="call-bar-text">Video Call Ringing...</span>
-      <button id="dismiss-call-btn" class="btn-soft" type="button" style="padding:3px 9px;">Dismiss</button>
+      <div style="display:flex;gap:6px;">
+        <button id="join-call-btn" class="btn" type="button" style="padding:3px 9px;font-size:12px;">Open</button>
+        <button id="dismiss-call-btn" class="btn-soft" type="button" style="padding:3px 9px;font-size:12px;">Dismiss</button>
+      </div>
     </div>
 
     <div class="workspace">
-      <aside>
-        <div id="rooms"></div>
-      </aside>
-
+      <aside><div id="rooms"></div></aside>
       <main>
         <div id="messages"></div>
 
-        <div id="attach-sheet">
+        <div id="attach-sheet" onclick="event.stopPropagation()">
           <div class="attach-grid">
             <button class="att-btn" id="att-doc" type="button"><div class="att-ic" style="background:#4F46E5;">DOC</div><span>File</span></button>
             <button class="att-btn" id="att-img" type="button"><div class="att-ic" style="background:#DB2777;">IMG</div><span>Photo</span></button>
@@ -272,9 +239,8 @@
 
   <div id="backdrop" class="backdrop"></div>
 
-  <!-- Three-Dot Menu -->
   <div id="v-menu" onclick="event.stopPropagation()">
-    <div style="font-size:11.5px;font-weight:700;color:var(--muted);padding:0 4px;" id="m-lang-lbl">भाषा / Language / भाषा</div>
+    <div style="font-size:11.5px;font-weight:700;color:var(--muted);padding:0 4px;">भाषा / Language / भाषा</div>
     <div class="lang-row">
       <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
       <button class="lang-btn" data-lang="en" type="button">English</button>
@@ -292,10 +258,9 @@
     <button class="menu-row" id="act-logout" type="button"><span id="m-logout" style="color:var(--danger);font-weight:700;">लॉगआउट</span></button>
   </div>
 
-  <!-- Group / Search Modal (moved inside menu) -->
   <div id="group-modal" class="modal">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <h3 style="margin:0 0 10px;" id="gm-title">नया ग्रुप / रूम</h3>
+      <h3 style="margin:0 0 10px;">नया ग्रुप / रूम</h3>
       <input id="new-room-inp" type="text" placeholder="group_yeskpn" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:8px;" />
       <input id="room-search" type="text" placeholder="रूम या नाम खोजें..." style="width:100%;border:1px solid var(--border);border-radius:10px;padding:9px;margin-bottom:10px;" />
       <div style="display:flex;gap:8px;">
@@ -305,7 +270,6 @@
     </div>
   </div>
 
-  <!-- Settings & Auto-Lock Modal -->
   <div id="settings-modal" class="modal">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3 style="margin:0 0 10px;">Settings &amp; Auto-Lock</h3>
@@ -324,7 +288,6 @@
     </div>
   </div>
 
-  <!-- QR Modal -->
   <div id="qr-modal" class="modal">
     <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
       <h3 style="margin:0 0 8px;">Payment QR</h3>
@@ -337,6 +300,18 @@
     </div>
   </div>
 
+  <div id="rtc-modal" class="modal">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="rtc-title">Video Call</strong>
+        <button id="rtc-end-btn" class="btn-danger" type="button" style="padding:5px 10px;">End</button>
+      </div>
+      <video id="rtc-remote" autoplay playsinline style="width:100%;max-height:240px;background:#000;border-radius:10px;"></video>
+      <video id="rtc-local" autoplay playsinline muted style="width:120px;height:84px;object-fit:cover;background:#111;border-radius:8px;margin-top:8px;"></video>
+      <div id="rtc-status" style="font-size:12px;color:var(--muted);margin-top:6px;">Idle</div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -346,6 +321,7 @@
     const CALL_ROOT = "calls_yarochat_web";
     const PIN_KEY = "yc_admin_pin_hash_v1";
     const PREF_KEY = "yc_admin_prefs_v2";
+    const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
       authDomain: "yarochat-a5794.firebaseapp.com",
@@ -359,9 +335,9 @@
     const auth = firebase.auth(), db = firebase.database();
 
     const I18N = {
-      hi: { title:"Support Desk", ph:"मैसेज लिखें...", online:"ऑनलाइन", offline:"ऑफ़लाइन", live:"ऑनलाइन करें (Live)", group:"नया ग्रुप / रूम खोजें", select:"मैसेज चुनें / डिलीट करें", clear:"पूरी चैट साफ़ करें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स व Auto-Lock", lock:"ऐप लॉक (PIN)", logout:"लॉगआउट", selCount:"चयनित" },
-      en: { title:"Support Desk", ph:"Type a message...", online:"Online", offline:"Offline", live:"Go Live / Offline", group:"New Group / Search Room", select:"Select / Delete Messages", clear:"Clear All Chat", qr:"UPI QR / Pay", settings:"Settings & Auto-Lock", lock:"App Lock (PIN)", logout:"Logout", selCount:"selected" },
-      mr: { title:"सपोर्ट डेस्क", ph:"मेसेज लिहा...", online:"ऑनलाइन", offline:"ऑफ़लाइन", live:"ऑनलाइन करा (Live)", group:"नवीन ग्रुप / रूम शोधा", select:"मेसेज निवडा / हटवा", clear:"सर्व चॅट हटवा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज व Auto-Lock", lock:"अॅप लॉक (PIN)", logout:"लॉगआउट", selCount:"निवडले" }
+      hi: { ph:"मैसेज लिखें...", online:"ऑनलाइन", offline:"ऑफ़लाइन", live:"ऑनलाइन करें (Live)", group:"नया ग्रुप / रूम खोजें", select:"मैसेज चुनें / डिलीट करें", clear:"पूरी चैट साफ़ करें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स व Auto-Lock", lock:"ऐप लॉक (PIN)", logout:"लॉगआउट", selCount:"चयनित" },
+      en: { ph:"Type a message...", online:"Online", offline:"Offline", live:"Go Live / Offline", group:"New Group / Search Room", select:"Select / Delete Messages", clear:"Clear All Chat", qr:"UPI QR / Pay", settings:"Settings & Auto-Lock", lock:"App Lock (PIN)", logout:"Logout", selCount:"selected" },
+      mr: { ph:"मेसेज लिहा...", online:"ऑनलाइन", offline:"ऑफ़लाइन", live:"ऑनलाइन करा (Live)", group:"नवीन ग्रुप / रूम शोधा", select:"मेसेज निवडा / हटवा", clear:"सर्व चॅट हटवा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज व Auto-Lock", lock:"अॅप लॉक (PIN)", logout:"लॉगआउट", selCount:"निवडले" }
     };
 
     const prefs = { lang:"hi", autoLockMin:5, upi:"kpndubey43@axl", ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
@@ -371,6 +347,7 @@
     let lastActivity = Date.now(), pinUnlocked = false, selectMode = false;
     const selectedKeys = new Set(), rowNodes = new Map();
     let pendingImg = "", pendingFile = null, pendingAudio = "";
+    let pc = null, localCallStream = null, activeCallRoom = "", incomingCallRoom = "";
 
     function applyLang() {
       const t = I18N[prefs.lang] || I18N.hi;
@@ -388,36 +365,17 @@
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === prefs.lang));
       updateSelectBar();
     }
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.onclick = () => { prefs.lang = b.dataset.lang; savePrefs(); applyLang(); };
-    });
+    document.querySelectorAll(".lang-btn").forEach((b) => { b.onclick = () => { prefs.lang = b.dataset.lang; savePrefs(); applyLang(); }; });
 
-    const backdrop = document.getElementById("backdrop");
-    const vMenu = document.getElementById("v-menu");
-    const attachSheet = document.getElementById("attach-sheet");
-    const groupModal = document.getElementById("group-modal");
-    const settingsModal = document.getElementById("settings-modal");
-    const qrModal = document.getElementById("qr-modal");
+    const backdrop = document.getElementById("backdrop"), vMenu = document.getElementById("v-menu"), attachSheet = document.getElementById("attach-sheet");
+    const groupModal = document.getElementById("group-modal"), settingsModal = document.getElementById("settings-modal"), qrModal = document.getElementById("qr-modal"), rtcModal = document.getElementById("rtc-modal");
 
     function closeAll() {
-      vMenu.classList.remove("open");
-      attachSheet.classList.remove("open");
-      groupModal.classList.remove("open");
-      settingsModal.classList.remove("open");
-      qrModal.classList.remove("open");
-      backdrop.classList.remove("open");
+      [vMenu, attachSheet, groupModal, settingsModal, qrModal, backdrop].forEach((x) => x.classList.remove("open"));
     }
     backdrop.onclick = closeAll;
-    document.getElementById("menu-toggle-btn").onclick = (e) => {
-      e.stopPropagation();
-      const open = !vMenu.classList.contains("open");
-      closeAll();
-      if (open) { vMenu.classList.add("open"); backdrop.classList.add("open"); }
-    };
-    document.getElementById("pin-btn").onclick = (e) => {
-      e.stopPropagation();
-      attachSheet.classList.toggle("open");
-    };
+    document.getElementById("menu-toggle-btn").onclick = (e) => { e.stopPropagation(); const open = !vMenu.classList.contains("open"); closeAll(); if (open) { vMenu.classList.add("open"); backdrop.classList.add("open"); } };
+    document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); attachSheet.classList.toggle("open"); };
 
     const touch = () => { lastActivity = Date.now(); };
     ["pointerdown", "keydown", "input", "scroll"].forEach((ev) => document.addEventListener(ev, touch, { passive:true }));
@@ -476,9 +434,59 @@
       showAuth("app"); applyLang(); startListeners();
     });
 
-    // Header Call buttons (ready for future package)
-    document.getElementById("hdr-video-btn").onclick = () => alert("Video calling package will be activated here.");
+    // WebRTC Video Call (Admin <-> Visitor)
+    async function endAdminCall() {
+      if (activeCallRoom) db.ref(`${CALL_ROOT}/${activeCallRoom}`).update({ status:"ended", updatedAt:Date.now() }).catch(() => {});
+      pc?.close(); pc = null;
+      localCallStream?.getTracks().forEach((t) => t.stop()); localCallStream = null;
+      rtcModal.classList.remove("open");
+    }
+    document.getElementById("rtc-end-btn").onclick = endAdminCall;
+
+    async function openVideoCall(roomId, incomingOffer = null) {
+      activeCallRoom = roomId || currentRoom || "support_general";
+      rtcModal.classList.add("open");
+      document.getElementById("rtc-title").textContent = `Video Call • ${activeCallRoom}`;
+      document.getElementById("rtc-status").textContent = incomingOffer ? "Connecting incoming camera..." : "Calling visitor...";
+
+      pc = new RTCPeerConnection(RTC_CFG);
+      pc.ontrack = (e) => { document.getElementById("rtc-remote").srcObject = e.streams[0]; };
+      try {
+        localCallStream = await navigator.mediaDevices.getUserMedia({ video:true, audio:true });
+        document.getElementById("rtc-local").srcObject = localCallStream;
+        localCallStream.getTracks().forEach((tr) => pc.addTrack(tr, localCallStream));
+      } catch (err) {
+        document.getElementById("rtc-status").textContent = "Camera/Mic error: " + err.message;
+      }
+
+      const callRef = db.ref(`${CALL_ROOT}/${activeCallRoom}`);
+      pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
+
+      if (incomingOffer) {
+        await pc.setRemoteDescription(new RTCSessionDescription(incomingOffer));
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await callRef.update({ status:"accepted", answer:{ type:answer.type, sdp:answer.sdp }, updatedAt:Date.now() });
+      } else {
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await callRef.set({ status:"ringing", from:"admin", offer:{ type:offer.type, sdp:offer.sdp }, updatedAt:Date.now() });
+      }
+
+      callRef.child("visitorCandidates").on("child_added", async (s) => {
+        const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+      });
+    }
+
+    document.getElementById("hdr-video-btn").onclick = () => openVideoCall(currentRoom || "support_general", null);
     document.getElementById("hdr-phone-btn").onclick = () => alert("Voice calling package will be activated here.");
+    document.getElementById("join-call-btn").onclick = () => {
+      const v = (roomsCache && incomingCallRoom) ? null : null;
+      db.ref(`${CALL_ROOT}/${incomingCallRoom || currentRoom}`).once("value").then((s) => {
+        const d = s.val() || {};
+        openVideoCall(incomingCallRoom || currentRoom, d.offer || null);
+      });
+    };
 
     // Select & Delete
     function updateSelectBar() {
@@ -497,24 +505,23 @@
     document.getElementById("sel-cancel-btn").onclick = () => { selectMode = false; selectedKeys.clear(); updateSelectBar(); };
     document.getElementById("del-sel-btn").onclick = async () => {
       if (!selectedKeys.size || !confirm(`Delete ${selectedKeys.size} messages?`)) return;
-      const updates = {};
-      selectedKeys.forEach((k) => { updates[`${DB_ROOT}/${currentRoom}/messages/${k}`] = null; });
+      const room = currentRoom || "support_general", updates = {};
+      selectedKeys.forEach((k) => { updates[`${DB_ROOT}/${room}/messages/${k}`] = null; });
       await db.ref().update(updates);
       selectMode = false; selectedKeys.clear(); updateSelectBar();
     };
     const clearAllRoom = async () => {
-      if (!currentRoom || !confirm(`Clear all messages in ${currentRoom}?`)) return;
-      await db.ref(`${DB_ROOT}/${currentRoom}/messages`).remove();
-      await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ lastMessage:"Cleared", updatedAt:Date.now() });
+      const room = currentRoom || "support_general";
+      if (!confirm(`Clear all messages in ${room}?`)) return;
+      await db.ref(`${DB_ROOT}/${room}/messages`).remove();
+      await db.ref(`${DB_ROOT}/${room}/meta`).update({ lastMessage:"Cleared", updatedAt:Date.now() });
       selectMode = false; selectedKeys.clear(); updateSelectBar();
     };
     document.getElementById("del-all-btn").onclick = clearAllRoom;
     document.getElementById("act-clear").onclick = () => { closeAll(); clearAllRoom(); };
 
-    // Menu actions
-    document.getElementById("act-live").onclick = async () => {
-      await db.ref("chatsConfig/presence").set({ status: isLive ? "offline" : "live", updatedAt: Date.now() });
-    };
+    // Menu & Modals
+    document.getElementById("act-live").onclick = async () => { await db.ref("chatsConfig/presence").set({ status: isLive ? "offline" : "live", updatedAt: Date.now() }); };
     document.getElementById("act-group").onclick = () => { closeAll(); groupModal.classList.add("open"); backdrop.classList.add("open"); };
     document.getElementById("close-group-btn").onclick = closeAll;
     document.getElementById("act-settings").onclick = () => {
@@ -544,15 +551,22 @@
       closeAll();
     };
 
-    // Firebase Listeners
+    // Firebase Sync
     function startListeners() {
       if (listenersStarted) return; listenersStarted = true;
       db.ref("chatsConfig/presence").on("value", (s) => { isLive = s.val()?.status === "live"; document.getElementById("live-dot").classList.toggle("live", isLive); applyLang(); });
       db.ref(CALL_ROOT).on("value", (s) => {
-        const ringing = Object.entries(s.val() || {}).find(([, v]) => v && v.status === "ringing");
+        const calls = s.val() || {};
+        const ringing = Object.entries(calls).find(([, v]) => v && v.status === "ringing" && v.from !== "admin");
         const bar = document.getElementById("call-bar");
-        if (ringing) { document.getElementById("call-bar-text").textContent = `Video Call Ringing: ${ringing[0]}`; bar.classList.add("open"); }
-        else bar.classList.remove("open");
+        if (ringing) {
+          incomingCallRoom = ringing[0];
+          document.getElementById("call-bar-text").textContent = `Video Call Ringing: ${ringing[0]}`;
+          bar.classList.add("open");
+        } else {
+          incomingCallRoom = "";
+          bar.classList.remove("open");
+        }
       });
       document.getElementById("dismiss-call-btn").onclick = () => document.getElementById("call-bar").classList.remove("open");
 
@@ -664,18 +678,24 @@
 
     async function sendAdminMsg(extra = {}) {
       const inp = document.getElementById("reply-inp");
+      const roomId = currentRoom || "support_general";
       const text = (extra.text ?? inp.value).trim();
       const imageUrl = extra.imageUrl || pendingImg || "";
-      if (!currentRoom || (!text && !imageUrl && !pendingFile && !pendingAudio && !extra.lat)) return;
+      if (!text && !imageUrl && !pendingFile && !pendingAudio && !extra.lat) return;
       const now = Date.now();
-      await db.ref(`${DB_ROOT}/${currentRoom}/messages`).push({
-        type: pendingAudio ? "audio" : (imageUrl ? "image" : (pendingFile ? "file" : (extra.lat ? "location" : "text"))),
-        text, imageUrl, audioData: pendingAudio || "",
-        fileName: pendingFile ? pendingFile.name : "", fileData: pendingFile ? pendingFile.data : "",
-        lat: extra.lat || "", lng: extra.lng || "", senderRole: "admin", createdAt: now
-      });
-      await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ roomId:currentRoom, lastMessage:`yeskpn.in: ${text || "Media"}`, updatedAt:now });
-      if (!extra.text) inp.value = ""; resetPrev();
+      try {
+        await db.ref(`${DB_ROOT}/${roomId}/messages`).push({
+          type: pendingAudio ? "audio" : (imageUrl ? "image" : (pendingFile ? "file" : (extra.lat ? "location" : "text"))),
+          text, imageUrl, audioData: pendingAudio || "",
+          fileName: pendingFile ? pendingFile.name : "", fileData: pendingFile ? pendingFile.data : "",
+          lat: extra.lat || "", lng: extra.lng || "", senderRole: "admin", createdAt: now
+        });
+        await db.ref(`${DB_ROOT}/${roomId}/meta`).update({ roomId, lastMessage:`yeskpn.in: ${text || (pendingAudio ? "Voice" : "Media")}`, updatedAt:now });
+        if (!extra.text) inp.value = "";
+        resetPrev();
+      } catch (err) {
+        alert("Send failed: " + err.message);
+      }
     }
     document.getElementById("reply-form").onsubmit = (e) => { e.preventDefault(); sendAdminMsg(); };
   </script>
