@@ -22,7 +22,7 @@
     .dot { width:7px; height:7px; border-radius:50%; background:#EF4444; display:inline-block; }
     .dot.live { background:#22C55E; }
 
-    #v-menu { display:none; position:fixed; top:56px; right:12px; width:280px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:14px; z-index:95; padding:6px 0; max-height:80vh; overflow-y:auto; }
+    #v-menu { display:none; position:fixed; top:56px; right:12px; width:280px; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:14px; z-index:95; padding:6px 0; max-height:80vh; overflow-y:auto; box-shadow:0 12px 34px rgba(0,0,0,0.32); }
     #v-menu.open { display:block; }
     #v-menu button { width:100%; border:none; background:transparent; color:inherit; padding:9px 14px; text-align:left; font-size:13px; cursor:pointer; }
     #v-menu button.active { background:rgba(21,107,59,0.16); font-weight:600; }
@@ -49,18 +49,19 @@
     #faq-box.open { display:block; }
     .faq-row { width:100%; text-align:left; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:8px; padding:7px 9px; font-size:12px; margin-top:5px; cursor:pointer; }
 
-    .msg { max-width:82%; padding:8px 11px; border-radius:12px; font-size:14px; word-break:break-word; box-shadow:0 1px 2px rgba(0,0,0,0.08); }
+    .msg { max-width:82%; padding:8px 11px; border-radius:12px; font-size:14px; word-break:break-word; box-shadow:0 1px 2px rgba(0,0,0,0.08); user-select:none; }
     .msg.visitor { align-self:flex-end; background:var(--mine); border-top-right-radius:3px; }
     .msg.admin, .msg.bot { align-self:flex-start; background:var(--card); border-top-left-radius:3px; }
+    .msg.selected { outline:2px solid var(--danger); }
     .msg img.media-img { width:220px; max-width:100%; border-radius:8px; margin-top:5px; display:block; }
     .file-link { display:inline-block; margin-top:5px; padding:6px 10px; border-radius:8px; background:rgba(21,107,59,0.12); color:inherit; text-decoration:none; font-size:12px; font-weight:600; }
     .meta-row { display:flex; justify-content:flex-end; gap:5px; opacity:0.75; font-size:10px; margin-top:3px; }
     .tick.read { color:#0284C7; font-weight:800; opacity:1; }
 
-    #attach-sheet { display:none; position:absolute; left:10px; right:10px; bottom:68px; background:var(--sheet); border:1px solid var(--border); border-radius:18px; padding:16px 12px 14px; z-index:60; }
+    #attach-sheet { display:none; position:absolute; left:10px; right:10px; bottom:68px; background:var(--sheet); border:1px solid var(--border); border-radius:18px; padding:16px 12px 14px; z-index:60; box-shadow:0 12px 32px rgba(0,0,0,0.28); }
     #attach-sheet.open { display:block; }
     .attach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px 8px; text-align:center; }
-    .att-item { border:none; background:transparent; color:var(--text); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; font-weight:500; }
+    .att-item { border:none; background:transparent; color:var(--text); cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; padding:4px; font-size:12px; font-weight:500; }
     .att-icon { width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:13px; font-weight:700; color:#FFF; }
     .ic-doc { background:linear-gradient(135deg,#6366F1,#4F46E5); }
     .ic-photo { background:linear-gradient(135deg,#EC4899,#DB2777); }
@@ -72,12 +73,11 @@
     #preview-bar { display:none; align-items:center; gap:8px; padding:6px 12px; background:var(--card); border-top:1px solid var(--border); font-size:12px; }
     #rec-bar { display:none; align-items:center; gap:8px; padding:7px 12px; background:#FEE2E2; color:#991B1B; font-size:13px; font-weight:600; }
     .input-bar { display:flex; align-items:center; gap:6px; padding:8px 8px calc(10px + env(safe-area-inset-bottom)); flex-shrink:0; }
-    .pill-box { flex:1; display:flex; align-items:center; gap:2px; background:var(--card); border-radius:26px; padding:4px 6px 4px 14px; min-width:0; }
-    .pill-box input[type="text"] { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; color:var(--text); }
-    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:grid; place-items:center; }
+    .pill-box { flex:1; display:flex; align-items:center; gap:6px; background:var(--card); border-radius:26px; padding:4px 10px; min-width:0; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+    .pill-box input[type="text"] { flex:1; border:none; outline:none; background:transparent; padding:8px 4px; font-size:15px; color:var(--text); min-width:0; }
+    .pill-icon { border:none; background:transparent; color:var(--muted); width:34px; height:34px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:18px; flex-shrink:0; }
     .pill-icon.listening { color:var(--danger); background:rgba(220,38,38,0.12); }
-    .pill-icon svg, .action-circle svg { width:20px; height:20px; fill:currentColor; }
-    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+    .action-circle { border:none; background:var(--accent); color:#FFF; width:46px; height:46px; border-radius:50%; cursor:pointer; display:grid; place-items:center; font-size:19px; flex-shrink:0; }
 
     .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.68); z-index:110; align-items:center; justify-content:center; padding:16px; }
     .modal.open { display:flex; }
@@ -98,9 +98,9 @@
         </div>
       </div>
       <div class="hdr-actions">
-        <button id="hdr-video-btn" class="hdr-icon-btn" type="button">🎥</button>
-        <button id="hdr-phone-btn" class="hdr-icon-btn" type="button">📞</button>
-        <button id="v-menu-btn" class="menu-btn" type="button">&#8942;</button>
+        <button id="hdr-video-btn" class="hdr-icon-btn" type="button" title="Video Call">🎥</button>
+        <button id="hdr-phone-btn" class="hdr-icon-btn" type="button" title="Voice Call">📞</button>
+        <button id="v-menu-btn" class="menu-btn" type="button" title="Menu">&#8942;</button>
       </div>
     </header>
 
@@ -180,19 +180,20 @@
       <input id="cam-input" type="file" accept="image/*" capture="environment" style="display:none;" />
       <input id="file-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.csv,.zip" style="display:none;" />
       <div class="pill-box">
+        <button id="emoji-btn" class="pill-icon" type="button" title="Emoji">😊</button>
+        <button id="pin-btn" class="pill-icon" type="button" title="Attach">📎</button>
         <input id="msg-input" type="text" placeholder="Type a message..." autocomplete="off" />
-        <button id="mic-btn" class="pill-icon" type="button"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button>
-        <button id="pin-btn" class="pill-icon" type="button"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg></button>
-        <button id="cam-btn" class="pill-icon" type="button"><svg viewBox="0 0 24 24"><path d="M9 4l-1.8 2H5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2.2L15 4H9zm3 5.5A4 4 0 1 1 8 13.5a4 4 0 0 1 4-4z"/></svg></button>
+        <button id="mic-btn" class="pill-icon" type="button" title="Voice">🎤</button>
+        <button id="cam-btn" class="pill-icon" type="button" title="Camera">📷</button>
       </div>
-      <button id="send-btn" class="action-circle" type="submit"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+      <button id="send-btn" class="action-circle" type="submit" title="Send">➤</button>
     </form>
   </div>
 
   <!-- Accept Gate + Full-Screen Video Call -->
   <div id="vc-ring" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:260;align-items:center;justify-content:center;padding:20px;">
     <div style="background:#141E24;color:#fff;border-radius:24px;padding:24px;width:100%;max-width:340px;text-align:center;">
-      <div style="font-size:12px;color:#94A3B8;">Incoming Video Call</div>
+      <div id="vc-ring-lbl" style="font-size:12px;color:#94A3B8;">Incoming Video Call</div>
       <h3 id="vc-ring-name" style="margin:8px 0 18px;">Support Desk</h3>
       <div style="display:flex;justify-content:space-around;">
         <button id="vc-accept" type="button" style="width:64px;height:64px;border-radius:50%;border:none;background:#22C55E;color:#fff;font-weight:700;cursor:pointer;">Accept</button>
@@ -257,15 +258,36 @@
     const msgNodes = new Map();
 
     const I18N = {
-      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Send text, voice notes, photos, files, location, or QR payment.", ph:"Type a message...", greet:"Welcome to YaroChat! How can we help?" },
-      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
-      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
+      "en-IN": { title:"YaroChat Support", online:"Online", offline:"Offline", welcome:"Welcome to YaroChat", sub:"Send text, voice notes, photos, files, location, or QR payment.", ph:"Type a message...", profile:"Profile / Contact Info", group:"Group Chat (Upcoming)", autofill:"Auto-Fill Messages", search:"Search Messages", qr:"UPI QR / Pay", settings:"Settings (Group / Live / Video Call)", ret:"Auto-Delete", backup:"Export Backup", keep:"Request Permanent Keep", clear:"Clear All Chat", site:"Open yeskpn.in", doc:"Document", photo:"Photos", cam:"Camera", loc:"Location", scan:"Scan QR", ring:"Incoming Video Call", greet:"Welcome to YaroChat! How can we help?" },
+      "hi-IN": { title:"यारोचैट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचैट में स्वागत है", sub:"मैसेज, वॉइस नोट, फ़ोटो, फ़ाइल, लोकेशन या QR भेजें।", ph:"मैसेज लिखें...", profile:"प्रोफ़ाइल / संपर्क", group:"ग्रुप चैट (आगामी)", autofill:"ऑटो-फ़िल मैसेज", search:"मैसेज खोजें", qr:"UPI QR / पेमेंट", settings:"सेटिंग्स (ग्रुप / लाइव / वीडियो कॉल)", ret:"ऑटो-डिलीट", backup:"बैकअप सेव करें", keep:"स्थायी सेव अनुरोध", clear:"पूरी चैट साफ़ करें", site:"yeskpn.in खोलें", doc:"डॉक्यूमेंट", photo:"फ़ोटो", cam:"कैमरा", loc:"लोकेशन", scan:"QR स्कैन", ring:"इनकमिंग वीडियो कॉल", greet:"यारोचैट में स्वागत है! हम क्या मदद कर सकते हैं?" },
+      "mr-IN": { title:"यारोचॅट सपोर्ट", online:"ऑनलाइन", offline:"ऑफ़लाइन", welcome:"यारोचॅटमध्ये स्वागत आहे", sub:"मेसेज, व्हॉइस नोट, फोटो, फाइल, लोकेशन किंवा QR पाठवा.", ph:"मेसेज लिहा...", profile:"प्रोफाइल / संपर्क", group:"ग्रुप चॅट (आगामी)", autofill:"ऑटो-फिल मेसेज", search:"मेसेज शोधा", qr:"UPI QR / पेमेंट", settings:"सेटिंग्ज (ग्रुप / लाइव्ह / व्हिडिओ कॉल)", ret:"ऑटो-डिलीट", backup:"बॅकअप जतन करा", keep:"कायमस्वरूपी विनंती", clear:"सर्व चॅट हटवा", site:"yeskpn.in उघडा", doc:"दस्तऐवज", photo:"फोटो", cam:"कॅमेरा", loc:"लोकेशन", scan:"QR स्कॅन", ring:"इनकमिंग व्हिडिओ कॉल", greet:"यारोचॅटमध्ये स्वागत आहे! आम्ही कशी मदत करू?" }
     };
     function applyLang() {
       const t = I18N[store.lang] || I18N["en-IN"];
+      document.documentElement.lang = store.lang;
       document.getElementById("hdr-title").textContent = store.name || t.title;
       document.getElementById("status-text").textContent = `yeskpn.in • ${adminOnline ? t.online : t.offline}`;
-      document.getElementById("welcome-title").textContent = t.welcome; document.getElementById("welcome-sub").textContent = t.sub; msgInp.placeholder = t.ph;
+      document.getElementById("welcome-title").textContent = t.welcome;
+      document.getElementById("welcome-sub").textContent = t.sub;
+      msgInp.placeholder = t.ph;
+      document.getElementById("m-profile").textContent = t.profile;
+      document.getElementById("m-group").textContent = t.group;
+      document.getElementById("m-autofill").textContent = t.autofill;
+      document.getElementById("m-search").textContent = t.search;
+      document.getElementById("m-qr").textContent = t.qr;
+      document.getElementById("m-settings").textContent = t.settings;
+      document.getElementById("m-ret-lbl").textContent = t.ret;
+      document.getElementById("m-backup").textContent = t.backup;
+      document.getElementById("m-keep").textContent = t.keep;
+      document.getElementById("m-clear").textContent = t.clear;
+      document.getElementById("m-site").textContent = t.site;
+      document.getElementById("l-doc").textContent = t.doc;
+      document.getElementById("l-photo").textContent = t.photo;
+      document.getElementById("l-cam").textContent = t.cam;
+      document.getElementById("l-loc").textContent = t.loc;
+      document.getElementById("l-scan").textContent = t.scan;
+      document.getElementById("l-qr").textContent = t.qr;
+      document.getElementById("vc-ring-lbl").textContent = t.ring;
       document.querySelectorAll("#v-menu [data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === store.lang));
     }
     const applyTheme = (t) => { store.theme = t || "light"; document.body.classList.remove("theme-dim","theme-dark"); if (t==="dim") document.body.classList.add("theme-dim"); if (t==="dark") document.body.classList.add("theme-dark"); saveStore(); };
@@ -279,13 +301,14 @@
     }
     renderFaqs();
     document.getElementById("close-welcome").onclick = () => { document.getElementById("welcome-card").style.display = "none"; };
+    document.getElementById("back-btn").onclick = () => { if (window.history.length > 1) window.history.back(); };
 
     const vMenu = document.getElementById("v-menu"), sheet = document.getElementById("attach-sheet"), setupBox = document.getElementById("setup-box"), searchBar = document.getElementById("search-bar");
     document.getElementById("v-menu-btn").onclick = (e) => { e.stopPropagation(); sheet.classList.remove("open"); vMenu.classList.toggle("open"); };
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); sheet.classList.toggle("open"); };
     document.addEventListener("click", () => { vMenu.classList.remove("open"); sheet.classList.remove("open"); });
-    vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = () => { store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
-    vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = () => applyTheme(b.dataset.theme); });
+    vMenu.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); store.lang = b.dataset.lang; saveStore(); applyLang(); }; });
+    vMenu.querySelectorAll("[data-theme]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); applyTheme(b.dataset.theme); }; });
 
     document.getElementById("m-profile").onclick = () => { vMenu.classList.remove("open"); document.getElementById("v-name").value = store.name; document.getElementById("v-phone").value = store.phone; setupBox.classList.toggle("open"); };
     document.getElementById("save-profile").onclick = async () => {
@@ -299,7 +322,18 @@
     document.getElementById("m-settings").onclick = () => { vMenu.classList.remove("open"); document.getElementById("settings-modal").classList.add("open"); };
     document.getElementById("close-settings").onclick = () => document.getElementById("settings-modal").classList.remove("open");
     document.getElementById("join-group-btn").onclick = () => { store.customRoom = document.getElementById("group-room-inp").value.trim().replace(/\s+/g,"_"); saveStore(); attachRoom(); document.getElementById("settings-modal").classList.remove("open"); };
-    document.getElementById("m-clear").onclick = async () => { vMenu.classList.remove("open"); await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; };
+    document.getElementById("m-clear").onclick = async () => {
+      vMenu.classList.remove("open");
+      try { await db.ref(`${DB_ROOT}/${getRoomId()}/messages`).remove(); document.getElementById("msg-stream").innerHTML = ""; setBanner("Cleared", "ok"); }
+      catch (e) { setBanner("Delete failed: " + e.message, "err"); }
+    };
+    document.getElementById("m-backup").onclick = () => {
+      vMenu.classList.remove("open");
+      const rows = [...document.querySelectorAll("#msg-stream .msg")].map((el) => el.innerText);
+      const blob = new Blob([JSON.stringify({ room:getRoomId(), name:store.name, phone:store.phone, messages:rows }, null, 2)], { type:"application/json" });
+      const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = `${getRoomId()}-backup.json`; a.click(); URL.revokeObjectURL(u);
+    };
+    document.getElementById("m-keep").onclick = () => { vMenu.classList.remove("open"); sendMsg({ text:"Request: Keep chat permanently." }); };
     document.getElementById("m-site").onclick = () => window.open("https://www.yeskpn.in", "_blank", "noopener");
     document.getElementById("m-autofill").onclick = () => {
       const box = document.getElementById("autofill-list"); box.innerHTML = "";
@@ -313,6 +347,22 @@
     document.getElementById("m-qr").onclick = openPayQr; document.getElementById("att-qr").onclick = openPayQr;
     document.getElementById("close-qr-pay").onclick = () => document.getElementById("qr-pay-modal").classList.remove("open");
     document.getElementById("send-qr-btn").onclick = () => { document.getElementById("qr-pay-modal").classList.remove("open"); sendMsg({ text:`QR (${UPI_ID})`, imageUrl:getQrUrl() }); };
+
+    const scanModal = document.getElementById("qr-scan-modal"), video = document.getElementById("qr-video"), scanStatus = document.getElementById("scan-status");
+    let scanStream = null, scanTimer = null;
+    const stopScan = () => { clearInterval(scanTimer); scanStream?.getTracks().forEach((t) => t.stop()); scanStream = null; scanModal.classList.remove("open"); };
+    document.getElementById("close-qr-scan").onclick = stopScan;
+    document.getElementById("att-scan").onclick = async () => {
+      sheet.classList.remove("open"); scanModal.classList.add("open");
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"environment" } });
+        video.srcObject = scanStream; await video.play();
+        if ("BarcodeDetector" in window) {
+          const det = new BarcodeDetector({ formats:["qr_code"] });
+          scanTimer = setInterval(async () => { try { const codes = await det.detect(video); if (codes[0]?.rawValue) { msgInp.value = codes[0].rawValue; stopScan(); } } catch {} }, 450);
+        } else scanStatus.textContent = "Use Camera";
+      } catch { scanStatus.textContent = "Camera denied"; }
+    };
 
     const imgInput = document.getElementById("img-input"), camInput = document.getElementById("cam-input"), fileInput = document.getElementById("file-input");
     const pBar = document.getElementById("preview-bar"), pThumb = document.getElementById("preview-thumb"), pAudio = document.getElementById("preview-audio"), pName = document.getElementById("preview-name");
@@ -332,16 +382,9 @@
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer"), micBtn = document.getElementById("mic-btn");
     micBtn.onclick = async () => {
       if (mediaRec && mediaRec.state === "recording") { mediaRec.stop(); return; }
-      try {
-        const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s);
-        mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data);
-        mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; micBtn.classList.remove("listening"); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); };
-        mediaRec.start(); recBar.style.display = "flex"; micBtn.classList.add("listening");
-        recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000);
-      } catch { setBanner("Mic denied", "err"); }
+      try { const s = await navigator.mediaDevices.getUserMedia({ audio:true }); audioChunks = []; recSec = 0; mediaRec = new MediaRecorder(s); mediaRec.ondataavailable = (e) => e.data.size && audioChunks.push(e.data); mediaRec.onstop = () => { s.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.style.display = "none"; micBtn.classList.remove("listening"); if (!audioChunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAudio.src = pendingAudio; pAudio.style.display = "block"; pName.textContent = "Voice"; pBar.style.display = "flex"; }; r.readAsDataURL(new Blob(audioChunks, { type:"audio/webm" })); }; mediaRec.start(); recBar.style.display = "flex"; micBtn.classList.add("listening"); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { setBanner("Mic denied", "err"); }
     };
-    document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop();
-    document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
+    document.getElementById("stop-rec-btn").onclick = () => mediaRec?.stop(); document.getElementById("cancel-rec-btn").onclick = () => { audioChunks = []; mediaRec?.stop(); resetMedia(); };
 
     function refreshTicks() {
       document.querySelectorAll("#msg-stream .msg.visitor .tick").forEach((el) => {
@@ -367,6 +410,11 @@
         if (m.lat) d.innerHTML += `<a class="file-link" target="_blank" href="https://maps.google.com/?q=${m.lat},${m.lng}">Maps</a>`;
         const tick = m.senderRole === "visitor" ? `<span class="tick ${(m.createdAt||0)<=adminReadAt?"read":""}" data-ts="${m.createdAt||0}">${(m.createdAt||0)<=adminReadAt?"✓✓":"✓"}</span>` : "";
         d.innerHTML += `<div class="meta-row"><span>${m.visitorName || store.name || "Visitor"}</span>${tick}</div>`;
+        let pressTimer = null;
+        const askDel = () => { d.classList.add("selected"); if (confirm("Delete?")) { db.ref(`${DB_ROOT}/${id}/messages/${key}`).remove().catch((e) => setBanner("Delete failed: " + e.message, "err")); } else d.classList.remove("selected"); };
+        d.addEventListener("touchstart", () => { pressTimer = setTimeout(askDel, 550); });
+        d.addEventListener("touchend", () => clearTimeout(pressTimer));
+        d.addEventListener("contextmenu", (e) => { e.preventDefault(); askDel(); });
         msgNodes.set(key, d); stream.appendChild(d); document.getElementById("messages").scrollTop = 1e9;
       });
       msgsRef.on("child_removed", (s) => { msgNodes.get(s.key)?.remove(); msgNodes.delete(s.key); });
@@ -377,9 +425,14 @@
       const text = (extra.text ?? msgInp.value).trim(), img = extra.imageUrl || pendingImg || "", audio = pendingAudio || "";
       if (!text && !img && !pendingFile && !audio && !extra.lat) return;
       const now = Date.now(), id = getRoomId();
-      await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now });
-      await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now });
-      if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");
+      try {
+        await db.ref(`${DB_ROOT}/${id}/messages`).push({ type:audio?"audio":(img?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl:img, audioData:audio, fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", senderRole:"visitor", createdAt:now });
+        await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, visitorName:store.name||"", visitorPhone:normPhone(store.phone), sourceName:"yeskpn.in", sourceType:"website", lastMessage:text||(audio?"Audio":"Media"), updatedAt:now });
+        const lower = text.toLowerCase(), t = I18N[store.lang] || I18N["en-IN"];
+        const reply = extra.autoReply || (autoReplyEnabled && (lower === "hi" || lower === "hello" || lower === "हाय") ? t.greet : "");
+        if (reply) { const b = document.createElement("div"); b.className = "msg bot"; b.innerHTML = `<div>${reply}</div>`; document.getElementById("msg-stream").appendChild(b); }
+        if (!extra.text) msgInp.value = ""; resetMedia(); setBanner("Sent", "ok");
+      } catch (e) { setBanner("Send failed: " + e.message, "err"); }
     }
     document.getElementById("chat-form").onsubmit = (e) => { e.preventDefault(); sendMsg(); };
 
@@ -403,6 +456,7 @@
       }
       async function stopCall(notify = true) { clearInterval(timer); active = false; if (notify && callRef) callRef.update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); pc?.close(); pc = null; stream?.getTracks().forEach((t) => t.stop()); stream = null; document.getElementById("vc-full").style.display = "none"; }
       document.getElementById("hdr-video-btn").onclick = () => runCall(null);
+      document.getElementById("hdr-phone-btn").onclick = () => setBanner("Voice call upcoming", "warn");
       document.getElementById("vc-accept").onclick = async () => { const s = await db.ref(`${CALL_ROOT}/${getRoomId()}`).once("value"); runCall(s.val()?.offer || null); };
       document.getElementById("vc-decline").onclick = () => { db.ref(`${CALL_ROOT}/${getRoomId()}`).update({ status:"declined", updatedAt:Date.now() }); document.getElementById("vc-ring").style.display = "none"; };
       document.getElementById("vc-end").onclick = () => stopCall(true);
@@ -416,8 +470,9 @@
       document.getElementById("vc-more").onclick = () => setBanner(`Room: ${getRoomId()}`, "ok");
 
       db.ref("chatsConfig/presence").on("value", (s) => { adminOnline = s.val()?.status === "live"; document.getElementById("status-dot").classList.toggle("live", adminOnline); applyLang(); });
+      db.ref("chatsConfig/autoReplyEnabled").on("value", (s) => { if (s.val() !== null) autoReplyEnabled = Boolean(s.val()); });
       db.ref(CALL_ROOT).on("value", async (s) => {
-        const calls = s.val() || {}, myRoom = getRoomId(), v = calls[myRoom];
+        const calls = s.val() || {}, v = calls[getRoomId()];
         if (!v) return;
         if (v.status === "ringing" && v.from === "admin" && !active) { document.getElementById("vc-ring-name").textContent = "Support Desk"; document.getElementById("vc-ring").style.display = "flex"; }
         else if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {});
