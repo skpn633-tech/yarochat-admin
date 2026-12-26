@@ -532,7 +532,7 @@
     }
 
     const pBar = document.getElementById("preview-bar"), pImg = document.getElementById("prev-img"), pAud = document.getElementById("prev-aud"), pName = document.getElementById("prev-name"), replyInp = document.getElementById("reply-inp"), actionBtn = document.getElementById("action-btn"), micSvg = document.getElementById("mic-svg"), sendSvg = document.getElementById("send-svg");
-    let pendingImg = "", pendingFile = null, pendingAudio = "", rec = null, chunks = [], recInt = null, recSec = 0;
+    pendingImg = ""; pendingFile = null; pendingAudio = ""; rec = null; chunks = []; recInt = null; recSec = 0;
     const recBar = document.getElementById("rec-bar"), recTimer = document.getElementById("rec-timer");
     const syncActionBtn = () => { const hasContent = Boolean(replyInp.value.trim() || pendingImg || pendingFile || pendingAudio); micSvg.style.display = hasContent ? "none" : "block"; sendSvg.style.display = hasContent ? "block" : "none"; actionBtn.classList.toggle("rec", Boolean(rec && rec.state === "recording")); };
     replyInp.oninput = syncActionBtn;
