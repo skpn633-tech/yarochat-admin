@@ -339,6 +339,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       </div>
     </div>
     <div class="drawer-body">
+
       <div id="fb-status" style="font-size:12.5px;color:var(--muted);"></div>
       <div id="fb-list" style="display:flex;flex-direction:column;gap:9px;"></div>
     </div>
@@ -352,6 +353,14 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
   <aside id="rules-drawer" onclick="event.stopPropagation()">
     <div class="drawer-hdr"><span id="drawer-title">Settings &amp; Rules</span><button id="close-rules-btn" class="btn-soft" style="padding:4px 12px;" type="button">✕</button></div>
     <div class="drawer-body">
+      <section style="padding:15px;background:#e1f5ed;color:#124137;border-radius:16px">
+        <strong>YaroChat Live · चैट रिपोर्ट</strong>
+        <p id="chatTotals" style="font-size:14px;line-height:1.7" aria-live="polite"></p>
+        <small>इस समय डेटाबेस में मौजूद ग्राहक चैट के आँकड़े।</small>
+        <hr style="border:0;border-top:1px solid #bddacf">
+        <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" style="color:#006454;font-weight:700">Google Analytics खोलें ↗</a>
+        <small style="display:block;margin-top:8px">Firebase · yarochat-a5794<br>Web stream · G-J7WBP8R6M6</small>
+      </section>
       <button class="rule-card" type="button" data-panel="p-ret"><div><strong>⏳ Retention &amp; Cleanup</strong><small>7/15/30 days from register, Keep, Manual Cleanup</small></div><span>&rsaquo;</span></button>
       <div id="p-ret" class="rule-panel"><div style="display:flex;gap:8px;"><select id="drawer-days" style="flex:1;padding:8px;border-radius:8px;"><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select><button id="clear-room-btn" class="btn-danger" type="button">Clear Room</button></div></div>
       <button class="rule-card" type="button" data-panel="p-blk"><div><strong>🚫 Block &amp; Unblock Numbers</strong><small>Auto 12h &rarr; 24h &rarr; 48h &amp; Audit log</small></div><span>&rsaquo;</span></button>
@@ -611,7 +620,13 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     function publish(){for(const id of shareWith)publishOne(id).catch(()=>{})}
     function online(meta){return Number(meta?.visitorUntil)>Date.now()&&!meta.banned}
     function presenceHeader(){
-      const count=Object.values(roomsCache).filter(r=>online(r.meta)).length;
+      const chats=Object.values(roomsCache).filter(r=>r.meta?.visitorPhone);
+      const count=chats.filter(r=>online(r.meta)).length;
+      let inbound=0,outbound=0;
+      for(const r of chats)for(const m of Object.values(r.messages||{})){
+        if(m.senderRole==="admin")outbound++;else if(m.senderRole==="visitor")inbound++;
+      }
+      document.getElementById("chatTotals").textContent=`ग्राहक चैट ${chats.length} · ऑनलाइन ${count} · ब्लॉक ${chats.filter(r=>r.meta.banned).length} · मिले संदेश ${inbound} · भेजे संदेश ${outbound}`;
       document.getElementById("hdr-sub-text").textContent=count+" ऑनलाइन";
       document.getElementById("live-dot").classList.toggle("live",count>0);
       clockLabel(roomsCache[currentRoom]?.meta)
