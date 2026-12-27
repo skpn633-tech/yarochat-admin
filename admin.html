@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>YaroChat Admin • yeskpn.in</title>
-  <link rel="icon" type="image/png" href="./yarochat-192.png?v=2" />
-  <link rel="apple-touch-icon" href="./yarochat-192.png?v=2" />
+  <link rel="icon" type="image/png" href="./admin-192.png?v=2" />
+  <link rel="apple-touch-icon" href="./admin-192.png?v=2" />
   <meta name="apple-mobile-web-app-title" content="YaroChat Admin" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
@@ -404,14 +404,14 @@ dialog.view235[open]{display:flex;flex-direction:column;position:fixed;inset:0;w
 </style>
 </head>
 <body>
-  <div id="login-screen" class="auth-screen"><div class="auth-card"><img src="./yarochat-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">YaroChat Admin</h2><p style="margin:0 0 14px;font-size:13px;color:var(--muted);">yeskpn.in Admin Sign-In</p><button id="google-login-btn" class="btn" type="button" style="width:100%;">Google से लॉगिन करें</button><p id="login-err" style="margin:10px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
-  <div id="pin-screen" class="auth-screen"><div class="auth-card"><img src="./yarochat-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">App PIN Lock</h2><p id="pin-hint" style="margin:0 0 8px;font-size:13px;color:var(--muted);">PIN डालें</p><input id="pin-inp" class="pin-inp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onfocus="this.select()" /><button id="pin-unlock-btn" class="btn" type="button" style="width:100%;">Unlock</button><div style="display:flex;gap:8px;margin-top:8px;"><button id="pin-reset-btn" class="btn-soft" type="button" style="flex:1;">Reset PIN</button><button id="pin-logout-btn" class="btn-soft" type="button" style="flex:1;">Logout</button></div><p id="pin-err" style="margin:8px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
+  <div id="login-screen" class="auth-screen"><div class="auth-card"><img src="./admin-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">YaroChat Admin</h2><p style="margin:0 0 14px;font-size:13px;color:var(--muted);">yeskpn.in Admin Sign-In</p><button id="google-login-btn" class="btn" type="button" style="width:100%;">Google से लॉगिन करें</button><p id="login-err" style="margin:10px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
+  <div id="pin-screen" class="auth-screen"><div class="auth-card"><img src="./admin-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">App PIN Lock</h2><p id="pin-hint" style="margin:0 0 8px;font-size:13px;color:var(--muted);">PIN डालें</p><input id="pin-inp" class="pin-inp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onfocus="this.select()" /><button id="pin-unlock-btn" class="btn" type="button" style="width:100%;">Unlock</button><div style="display:flex;gap:8px;margin-top:8px;"><button id="pin-reset-btn" class="btn-soft" type="button" style="flex:1;">Reset PIN</button><button id="pin-logout-btn" class="btn-soft" type="button" style="flex:1;">Logout</button></div><p id="pin-err" style="margin:8px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
 
   <div id="app">
     <header>
       <div class="hdr-left">
         <button id="back-rooms-btn" class="back-rooms" type="button" title="Back"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-        <img src="./yarochat-192.png?v=2" alt="YaroChat" />
+        <img src="./admin-192.png?v=2" alt="YaroChat" />
         <div style="min-width:0;">
           <strong id="hdr-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">YaroChat Admin</strong>
           <div class="hdr-sub"><span id="live-dot" class="dot"></span><span id="hdr-sub-text">yeskpn.in • Offline</span></div>
@@ -1154,7 +1154,7 @@ function showAvatar23(){
               fbToast.classList.add("show");
               playAlertBeep();
               if ("Notification" in window && Notification.permission === "granted") {
-                new Notification("YaroChat • नया Beta Feedback", { body: `${who}: ${msg}`, icon: "./yarochat-192.png" });
+                new Notification("YaroChat • नया Beta Feedback", { body: `${who}: ${msg}`, icon: "./admin-192.png" });
               }
             }
           }
@@ -1191,7 +1191,7 @@ function notify24(call){
  if(call)ringNotice24=true
  navigator.serviceWorker.ready.then(reg=>reg.showNotification('YaroChat admin',{
    body:call?'कॉल आ रही है · Incoming call':'यारो चैट',
-   icon:'./yarochat-192.png',...(call?{tag:alertKey24,requireInteraction:true,vibrate:[500,300,500,300,500]}:{})
+   icon:'./admin-192.png',...(call?{tag:alertKey24,requireInteraction:true,vibrate:[500,300,500,300,500]}:{})
  })).catch(()=>{if(call)ringNotice24=false})
  return true
 }
