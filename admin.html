@@ -558,6 +558,10 @@ body #att-scan.ycHide{display:none!important}
       closePop();const id=currentRoom;if(!id)return;
       const meta=roomsCache[id]?.meta||{},box=document.getElementById("info-body");
       box.textContent=displayName(id,meta)+" · "+(meta.visitorPhone?"+91 "+String(meta.visitorPhone).replace(/\D/g,"").slice(-10):"—");
+      const emailLine=document.createElement('div');
+      emailLine.textContent='ईमेल / Email · '+(meta.visitorEmail||'—');
+      emailLine.style.cssText='overflow-wrap:anywhere;margin:8px 0 12px';
+      box.append(emailLine);
       const controls={visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",voice:"ऑडियो कॉल शुरू करना",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
       for(const [key,title] of Object.entries(controls)){
         const label=document.createElement("label"),input=document.createElement("input");
@@ -680,7 +684,7 @@ body #att-scan.ycHide{display:none!important}
     function publish(){for(const id of shareWith)publishOne(id).catch(()=>{})}
     function online(meta){return Number(meta?.visitorUntil)>Date.now()&&!meta.banned}
     function presenceHeader(){
-      const chats=Object.values(roomsCache).filter(r=>r.meta?.visitorPhone);
+      const chats=Object.values(roomsCache).filter(r=>r.meta?.visitorPhone||r.meta?.registeredAt);
       const count=chats.filter(r=>online(r.meta)).length;
       let inbound=0,outbound=0;
       for(const r of chats)for(const m of Object.values(r.messages||{})){
@@ -1019,7 +1023,7 @@ const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
 if(desk)group.remove()
-const version='2.1.0',update=add('ycUpdate',()=>check(true))
+const version='2.1.1',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
