@@ -418,7 +418,7 @@ body #att-scan.ycHide{display:none!important}
         <small>इस समय डेटाबेस में मौजूद ग्राहक चैट के आँकड़े।</small>
         <hr style="border:0;border-top:1px solid #bddacf">
         <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" style="color:#006454;font-weight:700">Google Analytics खोलें ↗</a>
-        <small style="display:block;margin-top:8px">Analytics · YaroChat Live · G-KMKHXM3XYT<br>चैट डेटाबेस · yarochat-a5794</small>
+        <small style="display:block;margin-top:8px">Analytics · YaroChat Live · G-KMKHXM3XYT<br>चैट डेटाबेस · yarochat-live</small>
       </section>
       <button class="rule-card" type="button" data-panel="p-ret"><div><strong>⏳ Retention &amp; Cleanup</strong><small>7/15/30 days from register, Keep, Manual Cleanup</small></div><span>&rsaquo;</span></button>
       <div id="p-ret" class="rule-panel"><div style="display:flex;gap:8px;"><select id="drawer-days" style="flex:1;padding:8px;border-radius:8px;"><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select><button id="clear-room-btn" class="btn-danger" type="button">Clear Room</button></div></div>
@@ -451,14 +451,15 @@ body #att-scan.ycHide{display:none!important}
     const PIN_KEY = "yc_admin_pin_hash_v1:"+ADMIN_EMAIL, PREF_KEY = "yc_admin_prefs_v1:"+ADMIN_EMAIL;
     const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
     const firebaseConfig = {
-      apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
-      authDomain: "yarochat-a5794.firebaseapp.com",
-      databaseURL: "https://yarochat-a5794-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "yarochat-a5794",
-      storageBucket: "yarochat-a5794.firebasestorage.app",
-      messagingSenderId: "79872821389",
-      appId: "1:79872821389:web:3d6a4eb421bc5b7f3fbac4"
-    };
+    "apiKey": "AIzaSyBfBfXG6QTrOY28WJiGk_J_GUHzaUyISww",
+    "authDomain": "yarochat-live.firebaseapp.com",
+    "databaseURL": "https://yarochat-live-default-rtdb.firebaseio.com",
+    "projectId": "yarochat-live",
+    "storageBucket": "yarochat-live.firebasestorage.app",
+    "messagingSenderId": "724896511525",
+    "appId": "1:724896511525:web:f2cf0d11238d5802e171cc",
+    "measurementId": "G-KMKHXM3XYT"
+};
     function esc(value){return String(value||"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth(), db = firebase.database();
@@ -1023,7 +1024,7 @@ const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
 if(desk)group.remove()
-const version='2.1.1',update=add('ycUpdate',()=>check(true))
+const version='2.2.0',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
