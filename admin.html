@@ -187,6 +187,32 @@
 button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
 .auth-screen{overflow:auto;overscroll-behavior:contain}.auth-card{margin:auto;padding:30px 22px;color:#123b35}.pin-inp{font-size:21px;letter-spacing:6px}#hdr-qr-btn{display:none}
   #info-modal .modal-card{max-height:86dvh;overflow:auto}#hdr-title{cursor:pointer}.room-item{border-radius:14px;margin:4px}.room-del,.del-one{min-width:34px;min-height:34px;border-radius:10px}
+
+.yc-dialog{border:0;width:min(90vw,365px);background:var(--card);color:var(--text);border-radius:22px;padding:20px;box-shadow:0 18px 60px #00291d33;max-height:82dvh;overflow:auto}
+.yc-dialog::backdrop{background:#031f2399}.yc-dialog h3{margin:0 0 14px}
+.yc-dialog button{background:#e9f5ef;color:#005b4c;font-weight:650;display:block;border:none;width:100%;padding:13px;border-radius:13px;margin-top:7px}
+.yc-dialog button:last-child{background:#006954;color:white}
+#ycClock{border:1px solid #ffffff66;border-radius:16px;background:#ffffff14;color:#fff;font-size:12px;white-space:nowrap;padding:7px;flex:none}
+#v-menu{max-height:72dvh;overflow:auto;overscroll-behavior:contain}
+#pin-inp{text-align:left;direction:ltr}#act-live{display:none!important}
+@keyframes yaroGlow{0%,100%{box-shadow:0 6px 20px #00785d25;opacity:1}50%{box-shadow:0 0 0 8px #0eb98312,0 10px 28px #079e7250;opacity:.91}}
+#reg-welcome-view .reg-logo{animation:yaroGlow 3.8s ease-in-out infinite;width:112px;height:112px;border-radius:30px;margin:8px auto 26px;border:none}
+#reg-welcome-view .reg-chip,#reg-welcome-view #rw-note{display:none}
+#rw-title{font-size:clamp(20px,6vw,28px);letter-spacing:-.6px;color:#083e36;line-height:1.3;margin:0 0 10px}
+#rw-sub{font-size:14px;color:#51655f;margin:0 auto 20px;line-height:1.6;max-width:300px}
+#legalLinks{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+#legalLinks button{border:0;background:none;padding:5px 0;color:#00735c;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:14px}
+#legalLinks i{background:#81ab9c;width:4px;height:4px;border-radius:50%}
+#reg-welcome-view #choose,#reg-welcome-view .langs button{display:block;margin:0 auto 16px;width:100%;border:1px solid #c4dfd5;border-radius:14px;padding:13px;background:#f4faf7;color:#006f56;font-size:16px;font-weight:650}
+#reg-welcome-view .langs{display:block!important;width:100%;margin:0}
+#open-reg-form-btn{background:#00765e;min-height:50px;box-shadow:0 5px 14px #00765e22;border-radius:14px}
+#legalBox{width:min(91vw,420px);padding:24px;border:none;border-radius:22px;color:#123930;background:white;line-height:1.65;max-height:80dvh;overflow:auto}
+#legalBox::backdrop{background:#002a2399}#legalBox h2{margin-top:0;font-size:21px}
+#legalBox button{width:100%;background:#00765e;color:white;border:0;padding:13px;border-radius:12px}
+@keyframes ycPanel{from{transform:translateX(100%);opacity:.2}to{transform:translateX(0);opacity:1}}
+#adminMenu[open],#v-menu.open{animation:ycPanel .21s ease-out}
+#adminMenu[open]{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;max-width:min(360px,92vw)}
+@media(prefers-reduced-motion:reduce){#reg-welcome-view .reg-logo,#v-menu.open,#adminMenu[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -203,11 +229,11 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
           <div class="hdr-sub"><span id="live-dot" class="dot"></span><span id="hdr-sub-text">yeskpn.in • Offline</span></div>
         </div>
       </div>
-      <div class="hdr-actions">
+      <div class="hdr-actions"><button type="button" id="ycClock" aria-label="Auto delete">◷ 24h</button>
         <button id="hdr-qr-btn" class="hdr-pill" type="button">QR / Pay</button>
         <button id="hdr-video-btn" class="hdr-icon" type="button" title="Video Call"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>
         <button id="info-btn" class="hdr-icon" type="button" title="Info / History">i</button>
-        <button id="menu-toggle-btn" class="hdr-icon" type="button" title="Menu">&#8942;<span id="hdr-fb-badge" class="hdr-badge">0</span></button>
+        <button id="menu-toggle-btn" class="hdr-icon" type="button" title="Menu">&#9776;<span id="hdr-fb-badge" class="hdr-badge">0</span></button>
       </div>
     </header>
 
@@ -282,7 +308,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
   </div>
 
   <div id="backdrop" class="backdrop"></div>
-  <div id="v-menu" onclick="event.stopPropagation()">
+  <div id="v-menu" onclick="event.stopPropagation()"><button class="menu-row" type="button" id="ycSound">यारो चैट</button><button class="menu-row" type="button" id="ycExit">बाहर निकलें · Exit</button>
     <div style="font-size:13px;font-weight:700;color:var(--muted);padding:2px 4px;">भाषा / Language / भाषा</div>
     <div class="lang-row">
       <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
@@ -374,7 +400,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       en: { ph:"Type a message...", search:"Search...", newRoom:"New Group / Room ID", online:"Online", offline:"Offline", live:"Go Live / Offline", keep:"📌 Keep Permanent", safe:"🙈 Hide (Only for me)", ban:"🚫 Permanent Ban", select:"☑️ Select / Delete", info:"👥 Privacy Group / History", qr:"💳 QR / Pay Panel", wa:"📞 WhatsApp / SMS", lock:"🔒 App Lock (PIN)", rules:"⚙️ Settings & Rules", logout:"🚪 Logout", selCount:"selected", doc:"File", img:"Photo", loc:"Location", qrLbl:"QR", drawer:"Settings & Rules" },
       mr: { ph:"मेसेज लिहा...", search:"शोधा...", newRoom:"नवीन ग्रुप/रूम ID", online:"ऑनलाइन", offline:"ऑफ़लाइन", live:"ऑनलाइन करा (Live)", keep:"📌 सुरक्षित ठेवा (Keep)", safe:"🙈 लपवा (फक्त माझ्यासाठी)", ban:"🚫 कायमचा ब्लॉक", select:"☑️ निवडा / हटवा", info:"👥 प्रायव्हसी ग्रुप / हिस्ट्री", qr:"💳 QR / पे पॅनेल", wa:"📞 WhatsApp / SMS", lock:"🔒 अॅप लॉक (PIN)", rules:"⚙️ सेटिंग्ज आणि नियम", logout:"🚪 लॉगआउट", selCount:"निवडले", doc:"फाइल", img:"फोटो", loc:"लोकेशन", qrLbl:"QR", drawer:"सेटिंग्ज आणि नियम" }
     };
-    const prefs = { lang:"hi", autoLockMin:30, days:7, sound:false, upi:"kpndubey43@axl", hiddenRooms:[], ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
+    const prefs = { lang:"hi", autoLockMin:3, days:7, sound:false, upi:"kpndubey43@axl", hiddenRooms:[], ...JSON.parse(localStorage.getItem(PREF_KEY) || "{}") };
     const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
 
     let currentRoom = "", roomsCache = {}, msgsRef = null, isLive = false, listenersStarted = false;
@@ -409,7 +435,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       document.getElementById("att-loc-lbl").textContent = t.loc;
       document.getElementById("att-qr-lbl").textContent = t.qrLbl;
       document.getElementById("drawer-title").textContent = t.drawer;
-      document.getElementById("hdr-sub-text").textContent = `yeskpn.in • ${isLive ? t.online : t.offline}`;
+      presenceHeader();
       document.getElementById("live-chip").textContent = isLive ? t.online : "Status";
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === prefs.lang));
       updateSelectBar();
@@ -424,37 +450,36 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); attachSheet.classList.toggle("open"); };
     document.getElementById("back-rooms-btn").onclick = () => document.body.classList.remove("mobile-chat-open");
 
-    const touch = () => { lastActivity = Date.now(); };
+    const resumeKey="yc-session-time";
+    function remember(){if(pinUnlocked&&auth.currentUser)localStorage.setItem(resumeKey,JSON.stringify({uid:auth.currentUser.uid,time:lastActivity}))}
+    const touch=()=>{if(!pinUnlocked)return;lastActivity=Date.now();remember()};
+    window.addEventListener("storage",e=>{if(e.key===resumeKey&&pinUnlocked){if(!e.newValue)lockNow();else lastActivity=Math.max(lastActivity,Number(JSON.parse(e.newValue).time)||0)}});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&pinUnlocked&&!activeCallRoom&&Date.now()-lastActivity>=60000*prefs.autoLockMin)lockNow()});
     ["pointerdown","keydown","input","scroll"].forEach((ev) => document.addEventListener(ev, touch, { passive:true }));
 
-    function showAuth(w) { if(w==="pin"){document.getElementById("pin-inp").value="";document.getElementById("pin-err").textContent=""} document.getElementById("login-screen").classList.toggle("open", w === "login"); document.getElementById("pin-screen").classList.toggle("open", w === "pin"); document.getElementById("app").classList.toggle("open", w === "app"); }
-    function lockNow() { closePop(); pinUnlocked = false; showAuth("pin"); }
-    setInterval(() => { if (activeCallRoom || !pinUnlocked || !localStorage.getItem(PIN_KEY)) return; const ms = Number(prefs.autoLockMin ?? 30) * 60000; if (ms < 90000000 && Date.now() - lastActivity >= ms) lockNow(); }, 15000);
+    function showAuth(w) { if(w==="pin"){document.getElementById("pin-inp").value="";document.getElementById("pin-inp").setSelectionRange(0,0);document.getElementById("pin-err").textContent=""} document.getElementById("login-screen").classList.toggle("open", w === "login"); document.getElementById("pin-screen").classList.toggle("open", w === "pin"); document.getElementById("app").classList.toggle("open", w === "app"); }
+    function lockNow() { closePop(); localStorage.removeItem(resumeKey); pinUnlocked = false;publish(); showAuth("pin"); }
+    setInterval(() => { if (activeCallRoom || !pinUnlocked || !localStorage.getItem(PIN_KEY)) return; const ms = Number(prefs.autoLockMin ?? 3) * 60000; if (ms < 90000000 && Date.now() - lastActivity >= ms) lockNow(); }, 15000);
 
     document.getElementById("google-login-btn").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => (document.getElementById("login-err").textContent = e.message));
-    if(window===top){
-      if(!history.state?.yc)history.pushState({yc:true},"");
-      window.addEventListener("popstate",()=>{
-        if(document.body.classList.contains("mobile-chat-open"))document.body.classList.remove("mobile-chat-open");
-        else if(confirm("एडमिन से बाहर निकलें? / Exit Admin?")){if(pinUnlocked)lockNow();history.back();return}
-        history.pushState({yc:true},"");
-      });
-    }
-    const doLogout = () => { if(!confirm("लॉग आउट करें? / Sign out?"))return; closePop(); pinUnlocked = false; auth.signOut(); };
+    const doLogout = () => { if(!confirm("लॉग आउट करें? / Sign out?"))return; closePop(); localStorage.removeItem(resumeKey); pinUnlocked = false;publish(); auth.signOut(); };
     document.getElementById("pin-logout-btn").onclick = doLogout; document.getElementById("act-logout").onclick = doLogout; document.getElementById("act-lock").onclick = lockNow;
 
     async function unlockPin() {
       const v = document.getElementById("pin-inp").value.trim(), saved = localStorage.getItem(PIN_KEY);
-      if (!saved) { if (!/^\d{4,6}$/.test(v)) return (document.getElementById("pin-err").textContent = "4–6 digits"); localStorage.setItem(PIN_KEY, await sha256(v)); pinUnlocked = true; lastActivity = Date.now(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); return; }
-      if ((await sha256(v)) === saved) { pinUnlocked = true; lastActivity = Date.now(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); } else {showAuth("pin");document.getElementById("pin-err").textContent="गलत PIN";document.getElementById("pin-inp").focus()}
+      if (!saved) { if (!/^\d{4,6}$/.test(v)) return (document.getElementById("pin-err").textContent = "4–6 digits"); localStorage.setItem(PIN_KEY, await sha256(v)); pinUnlocked = true; touch(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); return; }
+      if ((await sha256(v)) === saved) { pinUnlocked = true; touch(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); } else {showAuth("pin");document.getElementById("pin-err").textContent="गलत PIN";document.getElementById("pin-inp").focus()}
     }
     document.getElementById("pin-unlock-btn").onclick = unlockPin;
+    document.getElementById("pin-inp").oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"");document.getElementById("pin-err").textContent=""};
     document.getElementById("pin-inp").onkeydown = (e) => { if (e.key === "Enter") unlockPin(); };
-    document.getElementById("pin-reset-btn").onclick = async () => { if(!auth.currentUser || auth.currentUser.email.toLowerCase()!==ADMIN_EMAIL)return; await auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(PIN_KEY); document.getElementById("pin-hint").textContent = "नया 4–6 अंक PIN सेट करें"; };
+    document.getElementById("pin-reset-btn").onclick = async () => { if(!auth.currentUser || auth.currentUser.email.toLowerCase()!==ADMIN_EMAIL)return; await auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(resumeKey);localStorage.removeItem(PIN_KEY); document.getElementById("pin-hint").textContent = "नया 4–6 अंक PIN सेट करें"; };
 
     auth.onAuthStateChanged(async (u) => {
-      if (!u) return showAuth("login");
+      if (!u){pinUnlocked=false;localStorage.removeItem(resumeKey);return showAuth("login")}
       if ((u.email || "").toLowerCase() !== ADMIN_EMAIL) { await auth.signOut(); return showAuth("login"); }
+      let savedTime;try{savedTime=JSON.parse(localStorage.getItem(resumeKey))}catch{}
+      if(savedTime&&savedTime.uid===u.uid&&localStorage.getItem(PIN_KEY)&&Date.now()>=savedTime.time&&Date.now()-savedTime.time<60000*prefs.autoLockMin){pinUnlocked=true;touch()}
       if (!pinUnlocked) { document.getElementById("pin-hint").textContent = localStorage.getItem(PIN_KEY) ? "PIN डालें" : "4–6 अंक का PIN सेट करें"; return showAuth("pin"); }
       showAuth("app"); applyLang(); startListeners();
     });
@@ -463,15 +488,15 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       closePop();const id=currentRoom;if(!id)return;
       const meta=roomsCache[id]?.meta||{},box=document.getElementById("info-body");
       box.textContent=displayName(id,meta)+" · "+(meta.visitorPhone?"+91 "+String(meta.visitorPhone).replace(/\D/g,"").slice(-10):"—");
-      const controls={text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
+      const controls={visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
       for(const [key,title] of Object.entries(controls)){
         const label=document.createElement("label"),input=document.createElement("input");
         label.textContent=title;label.style.cssText="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #8883";
         input.type="checkbox";input.style.cssText="accent-color:#007660;width:20px;height:20px";
-        input.checked=key==="banned"?!!meta.banned:(meta.permissions?.[key]??(key==="text"));
+        input.checked=key==="visible"?shareWith.has(id):key==="banned"?!!meta.banned:(meta.permissions?.[key]??(key==="text"));
         input.onchange=async()=>{
           input.disabled=true;
-          try{await db.ref(`${DB_ROOT}/${id}/meta/${key==="banned"?key:"permissions/"+key}`).set(input.checked)}
+          try{if(key==="visible"){if(input.checked)shareWith.add(id);else shareWith.delete(id);await publishOne(id);return}await db.ref(`${DB_ROOT}/${id}/meta/${key==="banned"?key:"permissions/"+key}`).set(input.checked)}
           catch(e){input.checked=!input.checked;alert("Save failed / बदलाव सेव नहीं हुआ")}
           finally{input.disabled=false}
         };label.append(input);box.append(label);
@@ -488,7 +513,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
 
     document.getElementById("info-btn").onclick = showInfo; document.getElementById("act-info").onclick = showInfo; document.getElementById("close-info").onclick = closePop;
 
-    document.getElementById("act-live").onclick = async () => { await db.ref("chatsConfig/presence").set({ status: isLive ? "offline" : "live", updatedAt: Date.now() }); closePop(); };
+
     document.getElementById("act-keep").onclick = async () => { if (currentRoom) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ keepPermanent:true, updatedAt:Date.now() }); closePop(); };
     document.getElementById("act-safe").onclick = () => { if (currentRoom && !prefs.hiddenRooms.includes(currentRoom)) { prefs.hiddenRooms.push(currentRoom); savePrefs(); renderRooms(); } closePop(); };
     document.getElementById("act-ban").onclick = async () => { if (currentRoom && confirm(`${currentRoom} ब्लॉक करें?`)) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ banned:true, updatedAt:Date.now() }); closePop(); };
@@ -500,7 +525,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     document.getElementById("autolock-min").onchange = (e) => { prefs.autoLockMin = Number(e.target.value); savePrefs(); };
     const tone=document.getElementById("tone");tone.value=prefs.tone||"660";
     tone.onchange=()=>{prefs.tone=tone.value;savePrefs()};
-    document.getElementById("sound-toggle").onchange = (e) => { prefs.sound = e.target.checked; savePrefs(); };
+    document.getElementById("sound-toggle").onchange = (e) => { prefs.sound = e.target.checked; if(!prefs.sound)setRingTone(false); savePrefs(); };
     document.getElementById("def-upi").onchange = (e) => { prefs.upi = e.target.value.trim() || "kpndubey43@axl"; savePrefs(); };
     document.getElementById("unban-room-btn").onclick = async () => { if (currentRoom) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ banned:false, updatedAt:Date.now() }); closePop(); };
     document.getElementById("clear-room-btn").onclick = async () => { const room = currentRoom || "support_general"; if (confirm("Clear room?")) { try { await db.ref(`${DB_ROOT}/${room}/messages`).remove(); } catch (e) { alert("Delete failed: " + e.message); } } closePop(); };
@@ -523,23 +548,25 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
 
     let ringCtx = null, ringInt = null;
     function setRingTone(on) {
-      clearInterval(ringInt); if (!on || !prefs.sound) return;
-      const beep = () => { try { ringCtx = ringCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = ringCtx.createOscillator(), g = ringCtx.createGain(); o.frequency.value = Number(prefs.tone)||660; g.gain.value = 0.06; o.connect(g); g.connect(ringCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 260); } catch {} };
+      if(on&&ringInt&&prefs.sound)return;clearInterval(ringInt);ringInt=null; if (!on || !prefs.sound) return;
+      const beep = () => { try { ringCtx = ringCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = ringCtx.createOscillator(), g = ringCtx.createGain(); o.frequency.value = Number(prefs.tone)||660; g.gain.value = 0.06; o.connect(g); g.connect(ringCtx.destination); o.start(); setTimeout(() => { o.stop(); g.disconnect(); }, 950); } catch {} };
       beep(); ringInt = setInterval(beep, 1400);
     }
     function startTimer() { clearInterval(callTimerInt); callSeconds = 0; document.getElementById("call-timer").textContent = "00:00"; callTimerInt = setInterval(() => { callSeconds++; document.getElementById("call-timer").textContent = `${String(Math.floor(callSeconds/60)).padStart(2,"0")}:${String(callSeconds%60).padStart(2,"0")}`; }, 1000); }
-    async function initMedia() { localStream?.getTracks().forEach((t) => t.stop()); localStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode }, audio:true }); document.getElementById("local-video").srcObject = localStream; return localStream; }
+    async function initMedia() { localStream?.getTracks().forEach((t) => t.stop()); localStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode }, audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); document.getElementById("local-video").srcObject = localStream; return localStream; }
+    let callListener;
     async function startCall(roomId, incomingOffer = null) {
+      if(activeCallRoom||!pinUnlocked)return;
       setRingTone(false); activeCallRoom = roomId || currentRoom || "support_general"; document.getElementById("ring-modal").classList.remove("open"); document.getElementById("call-screen").classList.add("open"); document.getElementById("call-peer-name").textContent = displayName(activeCallRoom, roomsCache[activeCallRoom]?.meta || {}); startTimer();
       pc = new RTCPeerConnection(RTC_CFG); pc.ontrack = (e) => { document.getElementById("remote-video").srcObject = e.streams[0]; };
-      try { const s = await initMedia(); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { alert("Camera/Mic अनुमति दें: " + e.message); }
-      const callRef = db.ref(`${CALL_ROOT}/${activeCallRoom}`); pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
+      try { const s = await initMedia(); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { alert("Camera/Mic अनुमति दें: " + e.message);return endCall(false); }
+      const callRef = callListener = db.ref(`${CALL_ROOT}/${activeCallRoom}`); pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
       if (incomingOffer) { await pc.setRemoteDescription(new RTCSessionDescription(incomingOffer)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await callRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
       else { const off = await pc.createOffer(); await pc.setLocalDescription(off); await callRef.set({ status:"ringing", from:"admin", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
       callRef.on("value", async (s) => { const v = s.val(); if (!v) return; if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); if (v.status === "ended" || v.status === "declined") endCall(false); });
       callRef.child("visitorCandidates").on("child_added", async (s) => { const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
     }
-    async function endCall(notify = true) { setRingTone(false); clearInterval(callTimerInt); if (notify && activeCallRoom) db.ref(`${CALL_ROOT}/${activeCallRoom}`).update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); pc?.close(); pc = null; localStream?.getTracks().forEach((t) => t.stop()); localStream = null; activeCallRoom = ""; torchOn = false; document.getElementById("call-screen").classList.remove("open"); }
+    async function endCall(notify = true) { setRingTone(false); clearInterval(callTimerInt); if (notify && activeCallRoom) db.ref(`${CALL_ROOT}/${activeCallRoom}`).update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); callListener?.off();callListener?.child("visitorCandidates").off();callListener=null;pc?.close(); pc = null; localStream?.getTracks().forEach((t) => t.stop()); localStream = null; activeCallRoom = ""; torchOn = false; document.getElementById("call-screen").classList.remove("open"); }
     let pendingCallRoom = "";
     document.getElementById("hdr-video-btn").onclick = () => { pendingCallRoom = currentRoom || "support_general"; document.getElementById("precall-room").textContent = displayName(pendingCallRoom, roomsCache[pendingCallRoom]?.meta || {}); preModal.classList.add("open"); backdrop.classList.add("open"); };
     document.getElementById("precall-cancel-btn").onclick = closePop;
@@ -550,7 +577,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     document.getElementById("call-more-btn").onclick = (e) => { e.stopPropagation(); document.getElementById("call-more").classList.toggle("open"); };
     document.getElementById("more-room-info").onclick = () => { document.getElementById("call-screen").classList.remove("open"); showInfo(); };
     document.getElementById("more-switch-room").onclick = () => { document.getElementById("call-screen").classList.remove("open"); document.body.classList.remove("mobile-chat-open"); };
-    document.getElementById("flip-cam-btn").onclick = async () => { facingMode = facingMode === "user" ? "environment" : "user"; if (!pc) return; const s = await initMedia(); const vt = s.getVideoTracks()[0]; const snd = pc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
+    document.getElementById("flip-cam-btn").onclick = async () => { facingMode = facingMode === "user" ? "environment" : "user"; if (!pc) return; const s=await navigator.mediaDevices.getUserMedia({video:{facingMode}});const vt=s.getVideoTracks()[0];localStream.getVideoTracks().forEach(t=>{t.stop();localStream.removeTrack(t)});localStream.addTrack(vt); const snd = pc.getSenders().find((x) => x.track?.kind === "video"); if (snd && vt) await snd.replaceTrack(vt); };
     document.getElementById("torch-btn").onclick = async () => { const t = localStream?.getVideoTracks()?.[0]; if (!t?.applyConstraints) return; torchOn = !torchOn; try { await t.applyConstraints({ advanced:[{ torch:torchOn }] }); } catch {} };
     document.getElementById("toggle-mic-btn").onclick = (e) => { micMuted = !micMuted; localStream?.getAudioTracks().forEach((t) => (t.enabled = !micMuted)); e.currentTarget.classList.toggle("active", !micMuted); };
     document.getElementById("toggle-cam-btn").onclick = (e) => { camOff = !camOff; localStream?.getVideoTracks().forEach((t) => (t.enabled = !camOff)); e.currentTarget.classList.toggle("active", !camOff); };
@@ -560,9 +587,13 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
 
     function startListeners() {
       if (listenersStarted) return; listenersStarted = true;
-      db.ref("chatsConfig/presence").on("value", (s) => { isLive = s.val()?.status === "live"; document.getElementById("live-dot").classList.toggle("live", isLive); applyLang(); });
-      db.ref(CALL_ROOT).on("value", (s) => { const entry = Object.entries(s.val() || {}).find(([id, v]) => pinUnlocked && roomsCache[id]?.meta?.permissions?.video && !roomsCache[id]?.meta?.banned && v && v.status === "ringing" && v.from !== "admin"); if (entry && !activeCallRoom) { incomingRoom = entry[0]; document.getElementById("ring-name").textContent = displayName(incomingRoom, roomsCache[incomingRoom]?.meta || {}); document.getElementById("ring-modal").classList.add("open"); setRingTone(true); } else if (!entry) { document.getElementById("ring-modal").classList.remove("open"); setRingTone(false); } });
-      db.ref(DB_ROOT).on("value", (s) => { roomsCache = s.val() || {}; renderRooms(); if (!currentRoom) selectRoom(Object.keys(roomsCache)[0] || "support_general", false); });
+
+      db.ref(CALL_ROOT).on("value", (s) => { const entry = Object.entries(s.val() || {}).find(([id, v]) => pinUnlocked && roomsCache[id]?.meta?.permissions?.video && !roomsCache[id]?.meta?.banned && v && v.status === "ringing" && v.from !== "admin"); if (entry && !activeCallRoom && Date.now()-Number(entry[1].updatedAt)<90000) { incomingRoom = entry[0]; document.getElementById("ring-name").textContent = displayName(incomingRoom, roomsCache[incomingRoom]?.meta || {}); document.getElementById("ring-modal").classList.add("open"); setRingTone(true); } else { document.getElementById("ring-modal").classList.remove("open"); setRingTone(false); } });
+      db.ref(DB_ROOT).on("value", (s) => { const fresh=s.val()||{};
+       if(firstSnapshot)for(const [id,r] of Object.entries(fresh)){
+         for(const [key,m] of Object.entries(r.messages||{}))if(m.senderRole==="visitor"&&!roomsCache[id]?.messages?.[key])yaro()
+       }
+       firstSnapshot=true;roomsCache=fresh;renderRooms();expireTimed(); if (!currentRoom) selectRoom(Object.keys(roomsCache)[0] || "support_general", false); });
       startFeedbackListener();
     }
 
@@ -573,13 +604,24 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       try { await db.ref(`${DB_ROOT}/${roomId}`).remove(); await db.ref(`${CALL_ROOT}/${roomId}`).remove().catch(() => {}); if (currentRoom === roomId) { currentRoom = "support_general"; document.body.classList.remove("mobile-chat-open"); } renderRooms(); } catch (e) { alert("Room delete failed: " + e.message); }
     };
 
+    const shareWith=new Set();
+    function publishOne(id){return db.ref(DB_ROOT+"/"+id+"/meta/agentUntil").set(pinUnlocked&&!document.hidden&&shareWith.has(id)?Date.now()+45000:0)}
+    function publish(){for(const id of shareWith)publishOne(id).catch(()=>{})}
+    function online(meta){return Number(meta?.visitorUntil)>Date.now()&&!meta.banned}
+    function presenceHeader(){
+      const count=Object.values(roomsCache).filter(r=>online(r.meta)).length;
+      document.getElementById("hdr-sub-text").textContent=count+" ऑनलाइन";
+      document.getElementById("live-dot").classList.toggle("live",count>0);
+      clockLabel(roomsCache[currentRoom]?.meta)
+    }
     function renderRooms() {
+      presenceHeader();
       const q = (document.getElementById("room-search").value || "").trim().toLowerCase(), sf = document.getElementById("source-filter").value, box = document.getElementById("rooms"); box.innerHTML = "";
       const ids = Object.keys(roomsCache).filter((k) => k !== "beta_feedback"); if (!ids.includes("support_general")) ids.unshift("support_general");
       ids.filter((id) => { if (prefs.hiddenRooms.includes(id)) return false; const meta = roomsCache[id]?.meta || {};  if (sf !== "ALL" && (meta.sourceType || "website") !== sf) return false; return !q || `${id} ${meta.visitorName || ""} ${meta.lastMessage || ""}`.toLowerCase().includes(q); }).forEach((id) => {
         const meta = roomsCache[id]?.meta || {}, count = Object.keys(roomsCache[id]?.messages || {}).length;
         const div = document.createElement("div"); div.className = `room-item ${id === currentRoom ? "active" : ""}`;
-        div.innerHTML = `<img class="room-avatar" src="./yarochat-192.png?v=2" alt="" /><div class="room-meta"><strong>${meta.banned?"⛔ ":""}${esc(displayName(id, meta))}</strong><small>${esc(meta.lastMessage || "No messages")}</small><div class="tags"><span class="tag">${esc(meta.sourceName || "yeskpn.in")}</span><span class="tag days">${prefs.days || 7}d</span></div></div><span class="count-pill">${count}</span>${id !== "support_general" ? `<button type="button" class="room-del" title="Delete Room" >🗑</button>` : ""}`;
+        div.innerHTML = `<img class="room-avatar" src="./yarochat-192.png?v=2" alt="" /><div class="room-meta"><strong><span style="color:${online(meta)?"#00a768":"#d24949"}">${online(meta)?"✔":"●"}</span> ${meta.banned?"⛔ ":""}${esc(displayName(id, meta))}</strong><small>${esc(meta.lastMessage || "No messages")}</small><div class="tags"><span class="tag">${esc(meta.sourceName || "yeskpn.in")}</span><span class="tag days">${dayCount(meta)}d</span></div></div><span class="count-pill">${count}</span>${id !== "support_general" ? `<button type="button" class="room-del" title="Delete Room" >🗑</button>` : ""}`;
         if(div.querySelector(".room-del"))div.querySelector(".room-del").onclick=e=>deleteRoomEntry(id,e); div.onclick = () => selectRoom(id, true); box.appendChild(div);
       });
     }
@@ -630,7 +672,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
 
     async function toggleRecord() {
       if (rec && rec.state === "recording") { rec.stop(); return; }
-      try { const stream = await navigator.mediaDevices.getUserMedia({ audio:true }); chunks = []; recSec = 0; rec = new MediaRecorder(stream); rec.ondataavailable = (e) => e.data.size && chunks.push(e.data); rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.classList.remove("open"); syncActionBtn(); if (!chunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAud.src = pendingAudio; pAud.style.display = "block"; pName.textContent = "Voice"; pBar.classList.add("open"); syncActionBtn(); }; r.readAsDataURL(new Blob(chunks, { type:"audio/webm" })); }; rec.start(); recBar.classList.add("open"); syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { alert("Mic permission denied"); }
+      try { const stream = await navigator.mediaDevices.getUserMedia({ audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} }); chunks = []; recSec = 0; rec = new MediaRecorder(stream); rec.ondataavailable = (e) => e.data.size && chunks.push(e.data); rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); clearInterval(recInt); recBar.classList.remove("open"); syncActionBtn(); if (!chunks.length) return; const r = new FileReader(); r.onload = () => { pendingAudio = r.result; pAud.src = pendingAudio; pAud.style.display = "block"; pName.textContent = "Voice"; pBar.classList.add("open"); syncActionBtn(); }; r.readAsDataURL(new Blob(chunks, { type:"audio/webm" })); }; rec.start(); recBar.classList.add("open"); syncActionBtn(); recInt = setInterval(() => { recSec++; recTimer.textContent = `${String(Math.floor(recSec/60)).padStart(2,"0")}:${String(recSec%60).padStart(2,"0")}`; }, 1000); } catch { alert("Mic permission denied"); }
     }
     actionBtn.onclick = () => { if (replyInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendAdminMsg(); else toggleRecord(); };
     document.getElementById("stop-rec").onclick = () => rec?.stop(); document.getElementById("cancel-rec").onclick = () => { chunks = []; rec?.stop(); resetPrev(); };
@@ -639,7 +681,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
       const roomId = currentRoom || "support_general", text = (extra.text ?? replyInp.value).trim(), imageUrl = extra.imageUrl || pendingImg || "";
       if (!text && !imageUrl && !pendingFile && !pendingAudio && !extra.lat) return;
       const now = Date.now();
-      try { await db.ref(`${DB_ROOT}/${roomId}/messages`).push({ type:pendingAudio?"audio":(imageUrl?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl, audioData:pendingAudio||"", fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", senderRole:"admin", visitorName:"yeskpn.in", createdAt:now }); await db.ref(`${DB_ROOT}/${roomId}/meta`).update({ roomId, lastMessage:`yeskpn.in: ${text || (pendingAudio?"Voice":"Media")}`, updatedAt:now }); if (!extra.text) replyInp.value = ""; resetPrev(); emojiBar.classList.remove("open"); } catch (err) { alert("Send failed: " + err.message); }
+      try { await db.ref(`${DB_ROOT}/${roomId}/messages`).push({ type:pendingAudio?"audio":(imageUrl?"image":(pendingFile?"file":(extra.lat?"location":"text"))), text, imageUrl, audioData:pendingAudio||"", fileName:pendingFile?pendingFile.name:"", fileData:pendingFile?pendingFile.data:"", lat:extra.lat||"", lng:extra.lng||"", timed:true,senderRole:"admin", visitorName:"yeskpn.in", createdAt:now }); await db.ref(`${DB_ROOT}/${roomId}/meta`).update({ roomId, lastMessage:text?"Reply":"Media", updatedAt:now }); if (!extra.text) replyInp.value = ""; resetPrev(); emojiBar.classList.remove("open"); } catch (err) { alert("Send failed: " + err.message); }
     }
     document.getElementById("reply-form").onsubmit = (e) => { e.preventDefault(); sendAdminMsg(); };
 
@@ -775,6 +817,76 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
         });
       };
     })();
+
+
+const ui=id=>document.getElementById(id);
+function sheetBox(title){
+ const box=document.createElement('dialog');box.className='yc-dialog';
+ const h=document.createElement('h3');h.textContent=title;box.append(h);
+ box.onclose=()=>box.remove();document.body.append(box);box.showModal();return box
+}
+function choice(box,label,fn){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+ btn.onclick=async()=>{btn.disabled=true;try{await fn();box.close()}catch(e){alert(e.message);btn.disabled=false}};
+ box.append(btn);return btn
+}
+const soundKey='yc-message-admin';
+let bellCtx;
+document.addEventListener('pointerdown',()=>{try{bellCtx??=new AudioContext();if(bellCtx.state==='suspended')bellCtx.resume()}catch{}},{passive:true});
+function yaro(){
+ if(localStorage.getItem(soundKey)==='off')return;
+ function bell(){if(!bellCtx)return;const a=bellCtx.createOscillator(),g=bellCtx.createGain();a.frequency.value=710;g.gain.value=.08;g.gain.exponentialRampToValueAtTime(.001,bellCtx.currentTime+.45);a.connect(g);g.connect(bellCtx.destination);a.start();a.stop(bellCtx.currentTime+.46)}
+ if(!window.speechSynthesis)return bell();
+ const voice=new SpeechSynthesisUtterance("यारो चैट");voice.lang='hi-IN';voice.onerror=bell;speechSynthesis.speak(voice)
+}
+function soundLabel(){ui('ycSound').textContent='यारो चैट • '+(localStorage.getItem(soundKey)==='off'?'🔕 OFF':'🔔 ON')}
+soundLabel();ui('ycSound').onclick=()=>{localStorage.setItem(soundKey,localStorage.getItem(soundKey)==='off'?'on':'off');soundLabel();yaro()};
+let leaving=false;
+function askExit(){
+ if(document.querySelector('dialog[open]'))return;
+ const box=sheetBox('बाहर निकलें? / Exit YaroChat?');
+ choice(box,'रुकें · Stay',()=>{});
+ choice(box,'बाहर निकलें · Exit',()=>{
+   leaving=true;if(activeCallRoom)endCall();remember();pinUnlocked=false;showAuth("login");publish();
+   if(window===top&&history.length>2)history.go(-2);
+   else{window.close();setTimeout(()=>{document.body.replaceChildren();const end=sheetBox('YaroChat');end.oncancel=e=>e.preventDefault();choice(end,'फिर खोलें · Open',()=>location.reload())},90)}
+ })
+}
+ui('ycExit').onclick=()=>{ui('v-menu').classList.remove('open');askExit()};
+if(window===top){
+ if(!history.state?.yc)history.pushState({yc:true},'');
+ window.addEventListener('popstate',()=>{
+   if(leaving)return;history.pushState({yc:true},'');
+   if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();return}
+   if(ui('v-menu').classList.contains('open')){ui('v-menu').classList.remove('open');return}
+   if(document.body.classList.contains("mobile-chat-open")){document.body.classList.remove("mobile-chat-open");return}
+   askExit()
+ })
+}
+const dayOptions=[1,7,8,10,15,20,30];
+function dayCount(meta){return dayOptions.includes(meta?.ttlDays)?meta.ttlDays:1}
+function clockLabel(meta){const d=dayCount(meta);ui('ycClock').textContent='◷ '+(d===1?'24h':d+'d')}
+ui('ycClock').onclick=()=>{
+ const id=currentRoom;if(!id)return;
+ const box=sheetBox('ऑटो डिलीट · Delete after');
+ for(const d of dayOptions)choice(box,(d===1?'24 घंटे / hours':d+' दिन / days'),async()=>{
+  if(!confirm("पुराने टाइमर वाले संदेश हट सकते हैं। जारी रखें? / Older timed messages may be deleted. Continue?"))return;
+  await db.ref(DB_ROOT+'/'+id+'/meta/ttlDays').set(d)
+ });
+ choice(box,'वापस · Back',()=>{})
+};
+
+let firstSnapshot=false;
+function expireTimed(){
+ if(!pinUnlocked)return;
+ for(const [id,r] of Object.entries(roomsCache)){
+   const cutoff=Date.now()-dayCount(r.meta)*86400000;
+   for(const [key,m] of Object.entries(r.messages||{}))if(m.timed===true&&m.createdAt>0&&m.createdAt<=cutoff)
+     db.ref(DB_ROOT+'/'+id+'/messages/'+key).remove().catch(()=>{});
+ }
+}
+setInterval(()=>{if(pinUnlocked){publish();renderRooms();expireTimed()}},20000);
+document.addEventListener('visibilitychange',publish);window.addEventListener('pagehide',()=>{for(const id of shareWith)db.ref(DB_ROOT+'/'+id+'/meta/agentUntil').set(0).catch(()=>{})});
 
   </script>
 </body>
