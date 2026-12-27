@@ -379,8 +379,8 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     window.addEventListener("error", (e) => { console.error("Admin Error:", e.message); });
-    const ADMIN_EMAIL = "digitalk43@gmail.com", DB_ROOT = "chats_yarochat_web", CALL_ROOT = "calls_yarochat_web";
-    const PIN_KEY = "yc_admin_pin_hash_v1", PREF_KEY = "yc_admin_prefs_v1";
+    const ADMIN_EMAIL = "skpn633@gmail.com", DB_ROOT = "chats_yarochat_web", CALL_ROOT = "calls_yarochat_web";
+    const PIN_KEY = "yc_admin_pin_hash_v1:"+ADMIN_EMAIL, PREF_KEY = "yc_admin_prefs_v1:"+ADMIN_EMAIL;
     const RTC_CFG = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
     const firebaseConfig = {
       apiKey: "AIzaSyC0b8RFDm-F1yAUjBSW1fJZgWD-YAWm3zk",
@@ -450,7 +450,7 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     document.getElementById("pin-btn").onclick = (e) => { e.stopPropagation(); vMenu.classList.remove("open"); attachSheet.classList.toggle("open"); };
     document.getElementById("back-rooms-btn").onclick = () => document.body.classList.remove("mobile-chat-open");
 
-    const resumeKey="yc-session-time";
+    const resumeKey="yc-session-time:"+ADMIN_EMAIL;
     function remember(){if(pinUnlocked&&auth.currentUser)localStorage.setItem(resumeKey,JSON.stringify({uid:auth.currentUser.uid,time:lastActivity}))}
     const touch=()=>{if(!pinUnlocked)return;lastActivity=Date.now();remember()};
     window.addEventListener("storage",e=>{if(e.key===resumeKey&&pinUnlocked){if(!e.newValue)lockNow();else lastActivity=Math.max(lastActivity,Number(JSON.parse(e.newValue).time)||0)}});
@@ -465,7 +465,9 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     const doLogout = () => { if(!confirm("लॉग आउट करें? / Sign out?"))return; closePop(); localStorage.removeItem(resumeKey); pinUnlocked = false;publish(); auth.signOut(); };
     document.getElementById("pin-logout-btn").onclick = doLogout; document.getElementById("act-logout").onclick = doLogout; document.getElementById("act-lock").onclick = lockNow;
 
+    function isAdmin(u){return u?.emailVerified===true && (u.email||"").toLowerCase()===ADMIN_EMAIL}
     async function unlockPin() {
+      if(!isAdmin(auth.currentUser))return showAuth("login");
       const v = document.getElementById("pin-inp").value.trim(), saved = localStorage.getItem(PIN_KEY);
       if (!saved) { if (!/^\d{4,6}$/.test(v)) return (document.getElementById("pin-err").textContent = "4–6 digits"); localStorage.setItem(PIN_KEY, await sha256(v)); pinUnlocked = true; touch(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); return; }
       if ((await sha256(v)) === saved) { pinUnlocked = true; touch(); document.getElementById("pin-inp").value = ""; showAuth("app"); applyLang(); startListeners(); } else {showAuth("pin");document.getElementById("pin-err").textContent="गलत PIN";document.getElementById("pin-inp").focus()}
@@ -473,11 +475,11 @@ button{cursor:pointer}button:focus-visible{outline:3px solid #ebac42}
     document.getElementById("pin-unlock-btn").onclick = unlockPin;
     document.getElementById("pin-inp").oninput=e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"");document.getElementById("pin-err").textContent=""};
     document.getElementById("pin-inp").onkeydown = (e) => { if (e.key === "Enter") unlockPin(); };
-    document.getElementById("pin-reset-btn").onclick = async () => { if(!auth.currentUser || auth.currentUser.email.toLowerCase()!==ADMIN_EMAIL)return; await auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(resumeKey);localStorage.removeItem(PIN_KEY); document.getElementById("pin-hint").textContent = "नया 4–6 अंक PIN सेट करें"; };
+    document.getElementById("pin-reset-btn").onclick = async () => { if(!isAdmin(auth.currentUser))return; await auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()); localStorage.removeItem(resumeKey);localStorage.removeItem(PIN_KEY); document.getElementById("pin-hint").textContent = "नया 4–6 अंक PIN सेट करें"; };
 
     auth.onAuthStateChanged(async (u) => {
       if (!u){pinUnlocked=false;localStorage.removeItem(resumeKey);return showAuth("login")}
-      if ((u.email || "").toLowerCase() !== ADMIN_EMAIL) { await auth.signOut(); return showAuth("login"); }
+      if (!isAdmin(u)) { pinUnlocked=false;showAuth("login");document.getElementById("login-err").textContent="कृपया अधिकृत Google खाते से लॉगिन करें।";await auth.signOut(); return showAuth("login"); }
       let savedTime;try{savedTime=JSON.parse(localStorage.getItem(resumeKey))}catch{}
       if(savedTime&&savedTime.uid===u.uid&&localStorage.getItem(PIN_KEY)&&Date.now()>=savedTime.time&&Date.now()-savedTime.time<60000*prefs.autoLockMin){pinUnlocked=true;touch()}
       if (!pinUnlocked) { document.getElementById("pin-hint").textContent = localStorage.getItem(PIN_KEY) ? "PIN डालें" : "4–6 अंक का PIN सेट करें"; return showAuth("pin"); }
