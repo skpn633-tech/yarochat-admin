@@ -1,6 +1,6 @@
 {
   "name": "YaroChat Admin",
-  "short_name": "Yaro Admin",
+  "short_name": "YaroChat Admin",
   "start_url": "./admin.html",
   "scope": "./",
   "display": "standalone",
