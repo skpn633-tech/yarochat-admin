@@ -777,7 +777,14 @@ function showRequests(){
       box.append(emailLine);
       if(id.startsWith('visitor_')){
         const note=document.createElement('p')
-        note.textContent='नंबर और ईमेल असत्यापित हैं। OTP से जाँच नहीं हुई है।'
+        note.textContent='Phone · Unverified'
+ const emailStatus=document.createElement('small');emailLine.append(document.createElement('br'),emailStatus)
+ emailStatus.textContent='Checking email…'
+ db.ref('y236/verified/'+id.slice(8)).once('value').then(s=>{
+ const ok=!!meta.visitorEmail&&s.val()?.email===meta.visitorEmail
+ emailStatus.textContent=ok?'✓ Email verified':'Email · Unverified'
+ emailStatus.style.color=ok?'#007448':'#995400'
+ }).catch(()=>emailStatus.textContent='Email · Unknown')
         note.style.color='#aa5400';box.append(note)
       }
       const details=document.createElement('div');details.className='details23'
@@ -1337,6 +1344,24 @@ for(const b of grid.querySelectorAll('button')){
 const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
 function label(en,hi,mr){return ({hi,mr})[language()]||en}
 const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
+add('dash236',()=>{
+ if(!pinUnlocked)return
+ menu.classList.remove('open')
+ const box=sheetBox('Dashboard · डैशबोर्ड')
+ const rows=document.createElement('div');box.append(rows)
+ function paint(){
+ if(!box.open||!pinUnlocked){box.close();return}
+ const users=Object.entries(roomsCache).filter(([id,r])=>id.startsWith('visitor_')&&r.meta?.registeredAt).map(x=>x[1])
+ rows.replaceChildren()
+ for(const [label,n] of [['Registrations · पंजीकरण',users.length],['Online · ऑनलाइन',users.filter(r=>online(r.meta)).length],['Pending · लंबित अनुमतियाँ',users.reduce((total,r)=>total+Object.values(r.messages||{}).filter(pendingRequest).length,0)]]){
+ const p=document.createElement('p');p.style.cssText='display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #81948644;padding:8px';p.textContent=label
+ const b=document.createElement('strong');b.textContent=n;p.append(b);rows.append(p)
+ }
+ }
+ paint();const timer=setInterval(paint,3000);box.addEventListener('close',()=>clearInterval(timer))
+ choice(box,'Requests · अनुरोध',()=>showRequests())
+ choice(box,'× Close',()=>{})
+}).textContent='Dashboard · डैशबोर्ड'
 add('requestQueue',showRequests).textContent='अनुरोध / Requests'
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');groups236()})
@@ -1361,7 +1386,7 @@ async function check(manual){
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
 update.textContent='YaroChat '+version+'  ↻';check(false);window.addEventListener('pageshow',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false)})
-const root='requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='dash236 requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
 const alertBtn24=add('alerts24',async()=>{
  if(alerts24()){await push236(false).catch(()=>{});localStorage.removeItem(alertKey24);clearRing24()}
  else{
