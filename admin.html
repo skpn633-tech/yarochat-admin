@@ -272,6 +272,45 @@ body:has(.recordNow) .input-bar,body:has(#msg-input:focus) #welcome-card{display
 #ycBack{border-bottom:1px solid #8883!important;font-weight:600}
 #v-menu #ycBack{font-size:17px!important}
 body #att-scan.ycHide{display:none!important}
+#v-menu{top:var(--menuY,58px);right:var(--menuX,8px);max-height:min(78dvh,calc(var(--vh,100dvh) - 74px))!important;transform-origin:top right}
+#v-menu button:not(.ycHide){border-radius:10px}
+#v-menu #ycSettings{justify-content:flex-start;align-items:center;display:flex}
+#v-menu #ycSettings.ycHide{display:none!important}
+#ycSettings:before{content:'⚙';font:20px system-ui;margin-right:10px;vertical-align:middle}
+#ycSettings,#requestQueue{border-top:1px solid #81948633!important}
+#ycBack{position:sticky;top:-6px;background:var(--ycBg)!important;z-index:1}
+#v-menu .menu-row:has(#palette){padding:12px}
+#v-menu select{max-width:55%}
+.hdr-left>div{flex:1;min-width:0}
+.version23{font:600 10px system-ui;color:#08735d;background:#dcf4e9;border-radius:6px;padding:2px 5px;white-space:nowrap}
+.hdr-left .name23{display:flex;align-items:center;gap:5px}
+#hdr-title{min-width:0}
+@media(max-width:370px){.name23{flex-wrap:wrap;gap:1px!important}#hdr-title{font-size:14px!important}.hdr-actions{gap:0!important}}
+.profile23{padding:18px;max-height:86dvh}
+.profile23 img{width:72px;height:72px;border-radius:50%;display:block;margin:auto;object-fit:cover}
+.profile23 label,.details23 label{display:block;margin:10px 0;font-weight:600;font-size:13px}
+.profile23 input:not([hidden]),.details23 input{width:100%;display:block;border:1px solid #879a954d;border-radius:11px;font:16px system-ui;background:transparent;color:inherit;padding:10px;margin-top:4px}
+.reqCard{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid #82969450;padding-top:9px}
+.reqCard strong,.requestState{display:block;width:100%;font-size:13px;margin-top:6px}
+.reqCard button,.yc-dialog .reqCard button{background:#04765b;color:white;flex:1;font-size:13px;padding:10px 5px;border:none;border-radius:10px;margin:0}
+.reqCard button:last-child,.yc-dialog .reqCard button:last-child{color:#be3847;background:#fce6e6}
+.yc-dialog button:disabled{opacity:.55}
+#results23{font-size:14px;text-align:center;color:var(--ycInk);background:var(--ycBg);padding:14px;border-radius:14px;margin:12px}
+#messages{min-height:0}
+#messages:has(#msg-stream:empty) #welcome-card{margin-block:auto;align-self:center;width:min(100%,440px);padding:22px 18px;border-radius:22px;border:1px solid #6387772b;text-align:center;box-shadow:0 6px 26px #143b3210}
+#messages:has(#msg-stream:empty) #welcome-card:before{content:"";display:block;background:url('./yarochat-192.png') center/contain;width:54px;height:54px;border-radius:50%;margin:0 auto 12px}
+#welcome-title{font-size:17px}
+#welcome-sub{margin:7px auto 15px!important;line-height:1.5}
+#faq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#faq-opts button{border-radius:12px;background:#00a88410;border-color:#00875c40;color:var(--ycInk);min-height:42px;font-size:13px}
+#messages:has(#msg-stream:not(:empty)) #welcome-card,#search-bar.open~#messages #welcome-card{display:none}
+#msg-stream{flex-shrink:0}
+#messages:has(#msg-stream:not(:empty)) #msg-stream{margin-top:auto}
+#attach-sheet .attach-grid button span{overflow-wrap:anywhere}
+#attach-sheet .attach-grid button.needsAccess>div:after{content:'+';font:bold 13px system-ui;color:#097e64;position:absolute;right:5px}
+#attach-sheet .attach-grid button>div{position:relative}
+#preview-bar{flex-shrink:0}
+#preview-name{min-width:0}
 </style>
 </head>
 <body>
@@ -418,11 +457,11 @@ body #att-scan.ycHide{display:none!important}
         <small>इस समय डेटाबेस में मौजूद ग्राहक चैट के आँकड़े।</small>
         <hr style="border:0;border-top:1px solid #bddacf">
         <a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer" style="color:#006454;font-weight:700">Google Analytics खोलें ↗</a>
-        <small style="display:block;margin-top:8px">Analytics · YaroChat Live · G-KMKHXM3XYT<br>चैट डेटाबेस · yarochat-live</small>
+        <small style="display:block;margin-top:8px">Analytics · YaroChat Live · G-KMKHXM3XYT<br>GTM-T95HVVNP<br>चैट डेटाबेस · yarochat-live</small>
       </section>
       <button class="rule-card" type="button" data-panel="p-ret"><div><strong>⏳ Retention &amp; Cleanup</strong><small>7/15/30 days from register, Keep, Manual Cleanup</small></div><span>&rsaquo;</span></button>
       <div id="p-ret" class="rule-panel"><div style="display:flex;gap:8px;"><select id="drawer-days" style="flex:1;padding:8px;border-radius:8px;"><option value="7">7 days</option><option value="15">15 days</option><option value="30">30 days</option></select><button id="clear-room-btn" class="btn-danger" type="button">Clear Room</button></div></div>
-      <button class="rule-card" type="button" data-panel="p-blk"><div><strong>🚫 Block &amp; Unblock Numbers</strong><small>Auto 12h &rarr; 24h &rarr; 48h &amp; Audit log</small></div><span>&rsaquo;</span></button>
+      <button class="rule-card" type="button" data-panel="p-blk"><div><strong>🚫 Unblock current chat</strong><small>Current Firebase chat · इस चैट का ब्लॉक हटाएँ</small></div><span>&rsaquo;</span></button>
       <div id="p-blk" class="rule-panel"><button id="unban-room-btn" class="btn-soft" type="button" style="width:100%;">Unban Current Room</button></div>
       <button class="rule-card" type="button" data-panel="p-snd"><div><strong>🔔 Notifications &amp; Ringtone</strong><small>No site name, repeat 1/2/3 times, custom tone</small></div><span>&rsaquo;</span></button>
       <div id="p-snd" class="rule-panel"><label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input id="sound-toggle" type="checkbox" checked /> कॉल की घंटी</label><select aria-label="Ringtone" style="padding:9px;border-radius:10px;margin-top:10px" id="tone"><option value="440">Soft</option><option value="660">Classic</option><option value="880">Bright</option></select></div>
@@ -480,7 +519,7 @@ body #att-scan.ycHide{display:none!important}
     let callSeconds = 0, callTimerInt = null, micMuted = false, camOff = false, spkMuted = false;
 
     const sha256 = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((x) => x.toString(16).padStart(2,"0")).join("");
-    const displayName = (id, meta = {}) => meta.visitorName ? meta.visitorName : (id === "support_general" ? "Support Desk" : id);
+    const displayName = (id, meta = {}) => meta.nickname || meta.visitorName ? (meta.nickname||meta.visitorName) : (id === "support_general" ? "Support Desk" : id);
 
     function applyLang() {
       const t = I18N[prefs.lang] || I18N.hi;
@@ -527,7 +566,7 @@ body #att-scan.ycHide{display:none!important}
     ["pointerdown","keydown","input","scroll"].forEach((ev) => document.addEventListener(ev, touch, { passive:true }));
 
     function showAuth(w) { if(w==="pin"){document.getElementById("pin-inp").value="";document.getElementById("pin-inp").setSelectionRange(0,0);document.getElementById("pin-err").textContent=""} document.getElementById("login-screen").classList.toggle("open", w === "login"); document.getElementById("pin-screen").classList.toggle("open", w === "pin"); document.getElementById("app").classList.toggle("open", w === "app"); }
-    function lockNow() { closePop(); localStorage.removeItem(resumeKey); pinUnlocked = false;publish(); showAuth("pin"); }
+    function lockNow() { document.querySelectorAll("dialog[open]").forEach(d=>d.close()); closePop(); localStorage.removeItem(resumeKey); pinUnlocked = false;publish(); showAuth("pin"); }
     setInterval(() => { if (activeCallRoom || !pinUnlocked || !localStorage.getItem(PIN_KEY)) return; const ms = Number(prefs.autoLockMin ?? 3) * 60000; if (ms < 90000000 && Date.now() - lastActivity >= ms) lockNow(); }, 15000);
 
     document.getElementById("google-login-btn").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => (document.getElementById("login-err").textContent = e.message));
@@ -555,15 +594,71 @@ body #att-scan.ycHide{display:none!important}
       showAuth("app"); applyLang(); startListeners();
     });
 
+const reqTypes={photo:'Photo · फोटो',audio:'Voice note · वॉइस मैसेज',voice:'Voice call · ऑडियो कॉल',video:'Video call · वीडियो कॉल',file:'File · फ़ाइल',location:'Location · स्थान',links:'Links · yeskpn.in',group:'Group chat · ग्रुप चैट'}
+function pendingRequest(m){return m?.type==='request'&&m.senderRole==='visitor'&&Object.hasOwn(reqTypes,m.requestKey)&&!m.decision}
+function requestCard(node,id,key,m){
+ if(!node||m?.type!=='request'||m.senderRole!=='visitor'||!Object.hasOwn(reqTypes,m.requestKey))return
+ node.querySelector('.reqCard')?.remove()
+ const box=document.createElement('div');box.className='reqCard'
+ const title=document.createElement('strong');title.textContent=reqTypes[m.requestKey];box.append(title);node.append(box)
+ if(!pendingRequest(m)){box.append(m.decision==='allow'?' ✓ मंज़ूर / Approved':' मना किया / Declined');return}
+ for(const allow of [true,false]){
+ const b=document.createElement('button');b.type='button';b.textContent=allow?'मंज़ूर · Allow':'मना करें · Deny'
+ b.onclick=async e=>{
+ e.stopPropagation()
+ if(!pinUnlocked||!isAdmin(auth.currentUser))return
+ const type=m.requestKey
+ box.querySelectorAll('button').forEach(x=>x.disabled=true)
+ try{
+ const updates={}
+ for(const [mid,entry] of Object.entries(roomsCache[id]?.messages||{})){
+   if(pendingRequest(entry)&&entry.requestKey===type)updates['messages/'+mid+'/decision']=allow?'allow':'deny'
+ }
+ if(!updates['messages/'+key+'/decision'])return
+ updates['meta/permissions/'+type]=allow
+ await db.ref(DB_ROOT+'/'+id).update(updates)
+ }catch(e){alert(e.message);box.querySelectorAll('button').forEach(x=>x.disabled=false)}
+ }
+ box.append(b)
+ }
+}
+function showRequests(){
+ closePop()
+ const dialog=sheetBox('अनुमति अनुरोध · Requests')
+ let n=0
+ for(const [id,r] of Object.entries(roomsCache)){
+ for(const [key,m] of Object.entries(r.messages||{})){
+ if(!pendingRequest(m))continue
+ n++;const card=document.createElement('div');card.textContent=displayName(id,r.meta)+' · '+String(m.text||'').slice(0,220)
+ card.dataset.reqPath=id+'/'+key;dialog.append(card);requestCard(card,id,key,m)
+ }}
+ if(!n)dialog.append('कोई अनुरोध बाकी नहीं है।')
+ choice(dialog,'वापस · Back',()=>{})
+ const off=db.ref(DB_ROOT).on('value',snap=>{
+ for(const el of dialog.querySelectorAll('[data-req-path]')){
+ const [id,key]=el.dataset.reqPath.split('/')
+ const m=snap.child(id+'/messages/'+key).val()
+ if(!m)el.remove();else if(m.decision)requestCard(el,id,key,m)
+ }
+ })
+ dialog.addEventListener('close',()=>db.ref(DB_ROOT).off('value',off))
+}
     const showInfo = () => {
       closePop();const id=currentRoom;if(!id)return;
       const meta=roomsCache[id]?.meta||{},box=document.getElementById("info-body");
-      box.textContent=displayName(id,meta)+" · "+(meta.visitorPhone?"+91 "+String(meta.visitorPhone).replace(/\D/g,"").slice(-10):"—");
+      box.textContent=(meta.visitorName||displayName(id,meta))+" · "+(meta.visitorPhone?"+91 "+String(meta.visitorPhone).replace(/\D/g,"").slice(-10):"—");
       const emailLine=document.createElement('div');
       emailLine.textContent='ईमेल / Email · '+(meta.visitorEmail||'—');
       emailLine.style.cssText='overflow-wrap:anywhere;margin:8px 0 12px';
       box.append(emailLine);
-      const controls={visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",voice:"ऑडियो कॉल शुरू करना",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
+      const details=document.createElement('div');details.className='details23'
+      if(meta.visitorAddress){const address=document.createElement('p');address.textContent=meta.visitorAddress;details.append(address)}
+      const edit=document.createElement('label'),alias=document.createElement('input')
+      edit.textContent='इस चैट का नाम / Chat nickname';alias.value=meta.nickname||'';alias.maxLength=60
+      const save=document.createElement('button');save.className='btn';save.textContent='सेव करें / Save';save.type='button'
+      save.onclick=async()=>{try{await db.ref(DB_ROOT+'/'+id+'/meta/nickname').set(alias.value.trim());closePop()}catch(e){alert(e.message)}}
+      edit.append(alias);details.append(edit,save);box.append(details)
+      const controls={group:"ग्रुप चैट की मंज़ूरी",visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",voice:"ऑडियो कॉल शुरू करना",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
       for(const [key,title] of Object.entries(controls)){
         const label=document.createElement("label"),input=document.createElement("input");
         label.textContent=title;label.style.cssText="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #8883";
@@ -586,6 +681,13 @@ body #att-scan.ycHide{display:none!important}
     document.addEventListener("visibilitychange",markRead);
     let readTimer;
 
+const avatar23=document.querySelector('.hdr-left img')
+avatar23.tabIndex=0;avatar23.role='button';avatar23.title='Profile / जानकारी';avatar23.style.cursor='pointer'
+avatar23.onclick=showInfo;avatar23.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showInfo()}}
+function showAvatar23(){
+ const src=roomsCache[currentRoom]?.meta?.visitorAvatar
+ avatar23.src=typeof src==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(src)?src:'./yarochat-192.png?v=2'
+}
     document.getElementById("info-btn").onclick = showInfo; document.getElementById("act-info").onclick = showInfo; document.getElementById("close-info").onclick = closePop;
 
 
@@ -697,6 +799,10 @@ body #att-scan.ycHide{display:none!important}
       clockLabel(roomsCache[currentRoom]?.meta)
     }
     function renderRooms() {
+      showAvatar23();
+      const queue=document.getElementById('requestQueue')
+      if(queue)queue.textContent='अनुरोध / Requests · '+Object.values(roomsCache).reduce((n,r)=>n+Object.values(r.messages||{}).filter(pendingRequest).length,0)
+      if(currentRoom&&roomsCache[currentRoom])document.getElementById('hdr-title').textContent=displayName(currentRoom,roomsCache[currentRoom].meta||{})
       presenceHeader();
       const q = (document.getElementById("room-search").value || "").trim().toLowerCase(), sf = document.getElementById("source-filter").value, box = document.getElementById("rooms"); box.innerHTML = "";
       const ids = Object.keys(roomsCache).filter((k) => k !== "beta_feedback"); if (!ids.includes("support_general")) ids.unshift("support_general");
@@ -704,8 +810,11 @@ body #att-scan.ycHide{display:none!important}
         const meta = roomsCache[id]?.meta || {}, count = Object.keys(roomsCache[id]?.messages || {}).length;
         const div = document.createElement("div"); div.className = `room-item ${id === currentRoom ? "active" : ""}`;
         div.innerHTML = `<img class="room-avatar" src="./yarochat-192.png?v=2" alt="" /><div class="room-meta"><strong><span style="color:${online(meta)?"#00a768":"#d24949"}">${online(meta)?"✔":"●"}</span> ${meta.banned?"⛔ ":""}${esc(displayName(id, meta))}</strong><small>${esc(meta.lastMessage || "No messages")}</small><div class="tags"><span class="tag">${esc(meta.sourceName || "yeskpn.in")}</span><span class="tag days">${dayCount(meta)}d</span></div></div><span class="count-pill">${count}</span>${id !== "support_general" ? `<button type="button" class="room-del" title="Delete Room" >🗑</button>` : ""}`;
+        const countReq=Object.values(roomsCache[id]?.messages||{}).filter(pendingRequest).length
+        if(countReq){const b=document.createElement('button');b.className='btn';b.textContent='अनुरोध '+countReq;b.onclick=e=>{e.stopPropagation();showRequests()};div.append(b)}
         if(div.querySelector(".room-del"))div.querySelector(".room-del").onclick=e=>deleteRoomEntry(id,e); div.onclick = () => selectRoom(id, true); box.appendChild(div);
       });
+      if(q&&!box.children.length){const empty=document.createElement('div');empty.id='results23';empty.textContent='कोई परिणाम नहीं / No results';box.append(empty)}
     }
     document.getElementById("room-search").oninput = renderRooms; document.getElementById("source-filter").onchange = renderRooms;
     document.getElementById("add-room-btn").onclick = async () => { const id = document.getElementById("new-room-inp").value.trim().replace(/\s+/g,"_"); if (!id) return; await db.ref(`${DB_ROOT}/${id}/meta`).update({ roomId:id, lastMessage:"Room created", updatedAt:Date.now() }); document.getElementById("new-room-inp").value = ""; selectRoom(id, true); };
@@ -735,9 +844,9 @@ body #att-scan.ycHide{display:none!important}
         if (/^data:[^,]*;base64,/i.test(m.fileData) && m.fileName) { const a = document.createElement("a"); a.className="file-link"; a.href=m.fileData; a.download=m.fileName; a.textContent=`📄 ${m.fileName}`; d.appendChild(a); }
         if (m.lat && m.lng) { const a = document.createElement("a"); a.className="file-link"; a.target="_blank"; a.href=`https://maps.google.com/?q=${m.lat},${m.lng}`; a.textContent="📍 Maps"; d.appendChild(a); }
         const metaRow = document.createElement("div"); metaRow.className = "meta"; metaRow.innerHTML = `<span>${esc(m.visitorName || "Visitor")}</span><span>${m.createdAt ? new Date(m.createdAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : ""}</span>`;
-        d.appendChild(metaRow); row.append(chk, d); if(m.senderRole!=="admin"){clearTimeout(readTimer);readTimer=setTimeout(markRead,300)} rowNodes.set(key, row); stream.appendChild(row); stream.scrollTop = 1e9;
+        requestCard(d,id,key,m);d.appendChild(metaRow); row.append(chk, d); if(m.senderRole!=="admin"){clearTimeout(readTimer);readTimer=setTimeout(markRead,300)} rowNodes.set(key, row); stream.appendChild(row); stream.scrollTop = 1e9;
       });
-      msgsRef.on("child_changed",s=>window.paintReaction(rowNodes.get(s.key)?.querySelector(".msg"),s.val()));
+      msgsRef.on("child_changed",s=>{const node=rowNodes.get(s.key)?.querySelector(".msg");window.paintReaction(node,s.val());requestCard(node,id,s.key,s.val())});
       msgsRef.on("child_removed", (s) => { selectedKeys.delete(s.key); rowNodes.get(s.key)?.remove(); rowNodes.delete(s.key); updateSelectBar(); });
     }
 
@@ -754,7 +863,7 @@ body #att-scan.ycHide{display:none!important}
     document.getElementById("att-loc").onclick = () => { attachSheet.classList.remove("open"); navigator.geolocation?.getCurrentPosition((p) => sendAdminMsg({ lat:p.coords.latitude.toFixed(6), lng:p.coords.longitude.toFixed(6), text:"Location" })); };
     const handleImg = (f) => { if (!f) return; const r = new FileReader(); r.onload = (ev) => { const im = new Image(); im.onload = () => { const s = im.width > 800 ? 800/im.width : 1, c = document.createElement("canvas"); c.width = im.width*s; c.height = im.height*s; c.getContext("2d").drawImage(im,0,0,c.width,c.height); pendingImg = c.toDataURL("image/jpeg",0.72); pImg.src = pendingImg; pImg.style.display = "block"; pName.textContent = f.name; pBar.classList.add("open"); syncActionBtn(); }; im.src = ev.target.result; }; r.readAsDataURL(f); };
     document.getElementById("img-inp").onchange = (e) => handleImg(e.target.files?.[0]); document.getElementById("cam-inp").onchange = (e) => handleImg(e.target.files?.[0]);
-    document.getElementById("file-inp").onchange = (e) => { const f = e.target.files?.[0]; if (!f || f.size > 900*1024) return; const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.classList.add("open"); syncActionBtn(); }; r.readAsDataURL(f); };
+    document.getElementById("file-inp").onchange = (e) => { const f = e.target.files?.[0]; e.target.value='';if(!f)return;if(f.size>900*1024)return alert('अधिकतम फ़ाइल आकार / Maximum file size 900 KB');if(pendingImg||pendingAudio)return alert('पहले पिछला अटैचमेंट हटाएँ / Clear previous attachment'); const r = new FileReader(); r.onload = () => { pendingFile = { name:f.name, data:r.result }; pName.textContent = f.name; pBar.classList.add("open"); syncActionBtn(); }; r.readAsDataURL(f); };
 
     function toggleRecord(){window.recordNote()}
     actionBtn.onclick = () => { if (replyInp.value.trim() || pendingImg || pendingFile || pendingAudio) sendAdminMsg(); else toggleRecord(); };
@@ -1021,10 +1130,11 @@ for(const b of grid.querySelectorAll('button')){
 const language=()=>String(desk?prefs.lang:store.lang).slice(0,2)
 function label(en,hi,mr){return ({hi,mr})[language()]||en}
 const add=(id,fn)=>{let b=btn('',fn);b.id=id;b.className='menu-row';menu.append(b);return b}
+add('requestQueue',showRequests).textContent='अनुरोध / Requests'
 const more=add('ycMore',()=>page('more')),settings=add('ycSettings',()=>page('settings')),back=add('ycBack',()=>page('main'))
 const group=add('ycGroup',()=>{menu.classList.remove('open');const who=prompt('ग्रुप के लिए सदस्यों के नाम / Member names');if(who?.trim())draft('Group request / ग्रुप अनुरोध — '+who)})
 if(desk)group.remove()
-const version='2.2.0',update=add('ycUpdate',()=>check(true))
+const version='2.3.0',update=add('ycUpdate',()=>check(true))
 async function check(manual){
  try{
  const res=await fetch('./version.json?t='+Date.now(),{cache:'no-store'})
@@ -1036,9 +1146,9 @@ async function check(manual){
  }catch{if(manual)alert('अपडेट जाँच नहीं हो सकी / Check connection')}
 }
 update.textContent='YaroChat '+version+' · संवाद  ↻';check(false)
-const root='act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='requestQueue act-info act-select m-profile m-search requestAccess ycGroup ycSettings ycMore ycExit'.split(' ')
 const cfg='ycSound chooseMenu analyticsOption act-rules act-lock act-logout ycUpdate'.split(' ')
-menu.prepend(back);menu.append($('ycExit'))
+menu.prepend(back);menu.append(group.isConnected?group:settings,settings,more,$('ycExit'))
 function page(p){
  more.textContent=label('More','और विकल्प','आणखी')+'   ›'
  settings.textContent=label('Settings','सेटिंग्स','सेटिंग्ज')+'   ›'
@@ -1050,6 +1160,18 @@ function page(p){
  }
  menu.scrollTop=0
 }
+const nameNode=$('hdr-title'),line=document.createElement('div')
+line.className='name23';nameNode.before(line);line.append(nameNode)
+const ver=document.createElement('span');ver.className='version23';ver.textContent='v'+version;line.append(ver)
+function align23(){
+ const r=trigger.getBoundingClientRect()
+ if(!r.width)return
+ menu.style.setProperty('--menuX',Math.max(5,innerWidth-r.right)+'px')
+ menu.style.setProperty('--menuY',r.bottom+3+'px')
+}
+trigger.addEventListener('click',align23)
+addEventListener('resize',align23);window.visualViewport?.addEventListener('resize',align23)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){if(desk)closePop();else menu.classList.remove('open');trigger.focus()}})
 trigger.addEventListener('click',()=>page('main'));page('main')
 syncActionBtn()
 if(!desk){
