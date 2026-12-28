@@ -313,7 +313,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.9';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.10';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -430,6 +430,26 @@ button.upgrade238[hidden]{display:none!important}
 #vc-full:has(#vc-local.ycHide) #vc-local-wrapper,#call-screen:has(#local-video.ycHide) #local-video-wrapper{display:none}
 .panel238 .peerlog{max-height:37dvh;overflow:auto}
 .panel238 .peerlog p{border-radius:12px;background:#00795718;padding:9px;white-space:pre-wrap}
+body dialog.access24 button[data-state]{opacity:1!important;margin:3px 0!important}
+body dialog.access24 button[data-state=ok]{background:#d6f6e6!important;color:#005e42!important}
+body dialog.access24 button[data-state=wait]{background:#fff1ce!important;color:#864709!important}
+#offer310{position:fixed;z-index:255;top:65px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:96vw;background:#063f38;color:white;border-radius:14px;box-shadow:0 5px 14px #0003;padding:8px;font-size:13px}
+#offer310 button{border:none;background:#e4fff5;color:#075c49;border-radius:8px;font:inherit;padding:9px}
+#offer310 button:last-child{background:none;color:white}
+.voice310{background:radial-gradient(ellipse at 50% 38%,#21504d,#101d28 70%)!important}
+.voice310 .pip310,.voice310>video{display:none!important}
+.identity310{position:absolute;inset:20% 6% 25%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;color:#fff;pointer-events:none}
+.identity310 img,.caller310{width:min(39vw,25dvh,175px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #ffffff64;box-shadow:0 8px 40px #0003}
+.identity310 strong{font-size:23px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.identity310 span{font-size:16px;color:#c6dfde}
+.mode310{font-size:13px;color:#fff;display:block}
+.connected310{color:#70ffc3}
+.callTool310{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px!important;min-width:42px}
+.callTool310 small{font-size:10px;font-weight:600}
+.callTool310[aria-pressed=true]{background:#007d63!important;color:#fff!important}
+#vc-end,#end-call-btn,#decline-call-btn,#vc-decline{background:#d52840!important;color:white!important}
+#accept-call-btn,#vc-accept{background:#068755!important;color:white!important}
+dialog.callOptions310{z-index:1000}
 </style>
 </head>
 <body>
@@ -804,6 +824,31 @@ function showRequests(){
       const save=document.createElement('button');save.className='btn';save.textContent='सेव करें / Save';save.type='button'
       save.onclick=async()=>{try{await db.ref(DB_ROOT+'/'+id+'/meta/nickname').set(alias.value.trim());closePop()}catch(e){alert(e.message)}}
       edit.append(alias);details.append(edit,save);box.append(details)
+      if(id.startsWith('visitor_'))button238(details,'☎ कॉल पर मेरी पहचान · Caller ID',()=>{
+       if(!pinUnlocked)return
+       const b=box238('Caller ID · इस चैट के लिए')
+       el238(b,'p','यह नाम, फ़ोन और फ़ोटो इस व्यक्ति को दिखाई देंगे। केवल सार्वजनिक संपर्क विवरण दें।')
+       const name=field238(b,'Support Desk',meta.agentName||'',50)
+       const phone=field238(b,'Phone · वैकल्पिक',meta.agentPhone||'',16);phone.type='tel'
+       const file=el238(b,'input');file.type='file';file.accept='image/jpeg,image/png,image/webp'
+       const preview=el238(b,'img');preview.src=meta.agentAvatar||'./yarochat-192.png';preview.width=78
+       let photo=meta.agentAvatar||null
+       file.onchange=async()=>{
+        if(!file.files.length)return
+        try{const bmp=await createImageBitmap(file.files[0]),c=document.createElement('canvas'),side=Math.min(bmp.width,bmp.height)
+        c.width=c.height=240;c.getContext('2d').drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,240,240);bmp.close()
+        preview.src=photo=c.toDataURL('image/jpeg',.8)}catch{alert('Invalid photo')}
+       }
+       button238(b,'Remove photo · फोटो हटाएँ',()=>{photo=null;preview.src='./yarochat-192.png';file.value=''})
+       button238(b,'Save · सेव',async()=>{
+        if(!pinUnlocked||currentRoom!==id)return b.close()
+        const num=phone.value.trim().replace(/[ ()-]/g,'')
+        if(num&&!/^\+?\d{7,15}$/.test(num))throw Error('Check phone number')
+        await db.ref(DB_ROOT+'/'+id+'/meta').update({agentName:name.value.trim()||null,agentPhone:num||null,agentAvatar:photo})
+        b.close();closePop()
+       })
+       choice(b,'Back · वापस',()=>{})
+      })
       const gps=meta.location,loc=document.createElement('p')
       loc.textContent='स्थान साझा नहीं किया गया'
       if(gps?.source==='gps'&&Number.isFinite(gps.lat)&&Number.isFinite(gps.lng)){
@@ -904,15 +949,15 @@ function showAvatar23(){
       for(const id of "flip-cam-btn torch-btn toggle-cam-btn local-video".split(" "))document.getElementById(id)?.classList.toggle("ycHide",voiceOnly);
       if(activeCallRoom||!pinUnlocked)return;
       setRingTone(false); activeCallRoom = roomId || currentRoom || "support_general";window.callState236(true,voiceOnly); document.getElementById("ring-modal").classList.remove("open"); document.getElementById("call-screen").classList.add("open"); document.getElementById("call-peer-name").textContent = displayName(activeCallRoom, roomsCache[activeCallRoom]?.meta || {}); startTimer();
-      pc = new RTCPeerConnection(RTC_CFG); pc.ontrack = (e) => { document.getElementById("remote-video").srcObject = e.streams[0]; };
+      pc = new RTCPeerConnection(RTC_CFG); attach310(pc,voiceOnly,activeCallRoom);
       try { const s = await initMedia(voiceOnly); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { alert("Camera/Mic अनुमति दें: " + e.message);return endCall(false); }
-      const callRef = callListener = db.ref(`${CALL_ROOT}/${activeCallRoom}`); if(voiceOnly){if(!incomingOffer)reserve238(pc,localStream,false);upgrade238(pc,localStream,document.getElementById('call-screen'),()=>pinUnlocked&&roomsCache[activeCallRoom]?.meta?.permissions?.video,()=>{for(const id of "flip-cam-btn torch-btn toggle-cam-btn local-video".split(" "))document.getElementById(id)?.classList.remove('ycHide');window.callState236(true,false)},()=>endCall(true))} pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
+      const callRef = callListener = db.ref(`${CALL_ROOT}/${activeCallRoom}`); if(voiceOnly){if(!incomingOffer)reserve238(pc,localStream,false);upgrade238(pc,localStream,document.getElementById('call-screen'),()=>pinUnlocked&&roomsCache[activeCallRoom]?.meta?.permissions?.video,()=>{for(const id of "flip-cam-btn torch-btn toggle-cam-btn local-video".split(" "))document.getElementById(id)?.classList.remove('ycHide');view310(false);window.callState236(true,false)},()=>endCall(true))} pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
       if (incomingOffer) { await pc.setRemoteDescription(new RTCSessionDescription(incomingOffer));if(voiceOnly)reserve238(pc,localStream,true); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await callRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
       else { const off = await pc.createOffer(); await pc.setLocalDescription(off); const at=Date.now(),destination=activeCallRoom;await callRef.set({ status:"ringing", voiceOnly, from:"admin", offer:{ type:off.type, sdp:off.sdp }, updatedAt:at });push239(destination,{kind:"call",at}); }
       callRef.on("value", async (s) => { const v = s.val(); if (!v) return; if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); if (v.status === "ended" || v.status === "declined") endCall(false); });
-      callRef.child("visitorCandidates").on("child_added", async (s) => { const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
+      callRef.child("visitorCandidates").on("child_added", async (s) => { const c = s.val(); ice310(pc,c); });
     }
-    async function endCall(notify = true) { setRingTone(false); clearInterval(callTimerInt); if (notify && activeCallRoom) db.ref(`${CALL_ROOT}/${activeCallRoom}`).update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); callListener?.off();callListener?.child("visitorCandidates").off();callListener=null;pc?.close(); pc = null; localStream?.getTracks().forEach((t) => t.stop()); localStream = null; activeCallRoom = "";window.callState236(false); torchOn = false; document.getElementById("call-screen").classList.remove("open"); }
+    async function endCall(notify = true) { setRingTone(false); clearInterval(callTimerInt); if (notify && activeCallRoom) db.ref(`${CALL_ROOT}/${activeCallRoom}`).update({ status:"ended", updatedAt:Date.now() }).catch(() => {}); callListener?.off();callListener?.child("visitorCandidates").off();callListener=null;pc?.close(); pc = null; localStream?.getTracks().forEach((t) => t.stop()); localStream = null; activeCallRoom = "";stop310();window.callState236(false); torchOn = false; document.getElementById("call-screen").classList.remove("open"); }
     let pendingCallRoom = "";
     document.getElementById("hdr-video-btn").onclick = () => { pendingCallRoom = currentRoom || "support_general"; document.getElementById("precall-room").textContent = displayName(pendingCallRoom, roomsCache[pendingCallRoom]?.meta || {}); preModal.classList.add("open"); backdrop.classList.add("open"); };
     document.getElementById("precall-cancel-btn").onclick = closePop;
@@ -935,7 +980,7 @@ function showAvatar23(){
       latestCalls=s
       if(!isAdmin(auth.currentUser))return
       const entry = Object.entries(s.val() || {}).find(([id, v]) => Date.now()-Number(v?.updatedAt)<90000 && roomsCache[id]?.meta?.permissions?.[v?.voiceOnly?"voice":"video"] && !roomsCache[id]?.meta?.banned && v && v.status === "ringing" && v.from !== "admin"); if (entry && !activeCallRoom && Date.now()-Number(entry[1].updatedAt)<90000) { if(!pinUnlocked){if(prefs.sound)void 0;return}
-      incomingRoom = entry[0];document.querySelector(".ring-card div").textContent=entry[1].voiceOnly?"Incoming voice call":"Incoming video call"; document.getElementById("ring-name").textContent = displayName(incomingRoom, roomsCache[incomingRoom]?.meta || {}); document.getElementById("ring-modal").classList.add("open"); setRingTone(true); } else { document.getElementById("ring-modal").classList.remove("open"); setRingTone(false); }
+      incomingRoom = entry[0];document.querySelector(".ring-card div").textContent=entry[1].voiceOnly?"Incoming voice call":"Incoming video call"; document.getElementById("ring-name").textContent = displayName(incomingRoom, roomsCache[incomingRoom]?.meta || {}); document.getElementById("ring-modal").classList.add("open"); ring310(incomingRoom);setRingTone(true); } else { document.getElementById("ring-modal").classList.remove("open"); setRingTone(false); }
     }
     let latestCalls
     function startListeners() {
@@ -1388,8 +1433,8 @@ const lang24=document.createElement('select')
  lang24.value=prefs.lang
  lang24.onchange=()=>{menu.querySelector('[data-lang="'+lang24.value+'"]').click();page('settings')}
  menu.querySelector('.lang-row').append(lang24)
-const version='2.3.9',update=add('ycUpdate',()=>check(true))
-let apkVersion='2.3.9',lastTouch237=0,loading237=false
+const version='2.3.10',update=add('ycUpdate',()=>check(true))
+let apkVersion='2.3.10',lastTouch237=0,loading237=false
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const apkBtn237=desk?null:add('apk237',()=>{
  const link=document.createElement('a')
@@ -1854,7 +1899,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.9'})
+ await api236('subscribe',{subscription:sub,version:'2.3.10'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2070,7 +2115,7 @@ function contacts238(code='',prefill=''){
  button238(b,'एक नंबर चुनें · Pick one',()=>nativeAction238('pick'))
  }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
  const url=base238+(code?'#join='+code:'')
- const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.9.apk'
+ const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.10.apk'
  button238(b,'WhatsApp पर भेजें',()=>open238('https://wa.me/'+(f.value.trim()?normalize238(f.value):'')+'?text='+encodeURIComponent(text)))
  button238(b,'शेयर करें · Share / SMS',()=>shareText238(text))
  button238(b,'लिंक कॉपी करें · Copy',async()=>{await navigator.clipboard.writeText(text);alert('Copied')})
@@ -2226,11 +2271,112 @@ async function push239(room,event){
  if(!roomsCache[room]?.meta?.push239||!pinUnlocked||!auth.currentUser||!/^visitor_[-\w]+$/.test(room))return
  try{
   const url='https://script.google.com/macros/s/AKfycbxt7eInyBniD5mn5zndE7ybIJwo4_HvVdpsf7IOeMNSQxLk8XZxFsOgmH-Ni1OIWPZG/exec'
+ if(event.kind==='message'){
+   const ref=db.ref(DB_ROOT+'/'+room+'/messages/'+event.key+'/senderRole')
+   await new Promise(r=>setTimeout(r,550))
+   if((await ref.once('value')).val()!=='admin')return
+ }
  const token=await auth.currentUser.getIdToken()
  const response=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pushEvent',token,room,...event}),signal:AbortSignal.timeout(35000)})
  const data=await response.json()
- if(!data.ok&&!data.reason)console.warn('Live push pending')
+ if(!data.ok&&!data.reason)throw Error('push pending')
  }catch{console.warn('Live push unavailable')}
+}
+const desk310=isDesk236,remote310=ui(desk310?'remote-video':'vc-remote'),panel310=ui(desk310?'call-screen':'vc-full')
+const local310=ui(desk310?'local-video':'vc-local'),spk310=ui(desk310?'toggle-spk-btn':'vc-spk'),mic310=ui(desk310?'toggle-mic-btn':'vc-mic')
+local310.parentElement.classList.add('pip310')
+const sound310=document.createElement('audio');sound310.autoplay=true;document.body.append(sound310)
+const mode310=el238(ui(desk310?'call-peer-name':'vc-title').parentElement,'span');mode310.className='mode310'
+const identity310=el238(panel310,'div');identity310.className='identity310'
+identity310.style.display='none'
+function identityData310(room){
+ const m=desk310?roomsCache[room]?.meta||{}:liveMeta
+ const name=desk310?displayName(room,m):m.agentName||'Support Desk'
+ const phone=desk310?m.visitorPhone:m.agentPhone
+ const image=desk310?m.visitorAvatar:m.agentAvatar
+ return {name,phone:phone||'',image:/^data:image\/(png|jpeg|webp|jpg);base64,/i.test(image||'')?image:'./yarochat-192.png'}
+}
+function ring310(room){
+ const who=identityData310(room),title=ui(desk310?'ring-name':'vc-ring-name')
+ title.textContent=who.name
+ let img=ui('ringImage310')
+ if(!img){img=document.createElement('img');img.id='ringImage310';img.className='caller310';title.before(img)}
+ img.src=who.image
+ if(who.phone){const line=el238(title,'small',who.phone);line.style.cssText='display:block;font-weight:400;margin-top:6px'}
+}
+let pc310,voice310=false,speaker310=false
+function paintMode310(){
+ const connected=pc310?.connectionState==='connected'||['connected','completed'].includes(pc310?.iceConnectionState)
+ mode310.classList.toggle('connected310',connected)
+ mode310.textContent=(voice310?lang236('Voice call','वॉइस कॉल','व्हॉइस कॉल'):lang236('Video call','वीडियो कॉल','व्हिडिओ कॉल'))+' · '+(connected?lang236('Connected','जुड़ी','जोडली'):lang236('Connecting…','जोड़ रहे हैं…','जोडत आहे…'))
+}
+function view310(voice){
+ voice310=voice;panel310.classList.toggle('voice310',voice)
+ identity310.style.display=voice?'flex':'none'
+ paintMode310()
+}
+function attach310(c,voice,room){
+ pc310=c;view310(voice)
+ const who=identityData310(room)
+ ui(desk310?'call-peer-name':'vc-title').textContent=who.name
+ identity310.replaceChildren();el238(identity310,'img').src=who.image;el238(identity310,'strong',who.name)
+ if(who.phone)el238(identity310,'span',who.phone)
+ for(const name of ['connectionstatechange','iceconnectionstatechange'])c.addEventListener(name,()=>{if(pc310===c)paintMode310()})
+ remote310.muted=true;remote310.srcObject=null
+ sound310.srcObject=null;sound310.muted=false;sound310.volume=1
+ speaker310=false;spk310.setAttribute('aria-pressed','false');mic310.setAttribute('aria-pressed','false');mic310.style.opacity='1'
+ if(desk310)micMuted=false
+ c.ontrack=e=>{
+ if(c!==pc310)return
+ const isAudio=e.track.kind==='audio',player=isAudio?sound310:remote310
+ player.srcObject=new MediaStream([e.track])
+ const play=()=>{if(c===pc310)player.play().catch(()=>{if(isAudio&&c===pc310)mode310.textContent=lang236('Tap for sound','आवाज़ के लिए दबाएँ','आवाजासाठी दाबा')})}
+ e.track.onunmute=play;play()
+ }
+}
+function stop310(){
+ pc310=null;sound310.pause();sound310.srcObject=null;remote310.srcObject=null
+ if(!desk310&&native310)nativeAction238('audioRoute',{stop:true})
+}
+mode310.onclick=()=>sound310.play().then(paintMode310).catch(()=>{})
+function tool310(b,symbol,label){
+ b.classList.add('callTool310');b.textContent=symbol;el238(b,'small',label);b.title=label
+}
+tool310(mic310,'🎙',lang236('Mute','म्यूट','म्यूट'))
+tool310(spk310,'🔊',lang236('Speaker','स्पीकर','स्पीकर'))
+tool310(ui(desk310?'call-more-btn':'vc-more'),'•••',lang236('More','और','अधिक'))
+mic310.addEventListener('click',()=>{const track=pc310?.getSenders().find(x=>x.track?.kind==='audio')?.track;mic310.setAttribute('aria-pressed',String(!!track&&!track.enabled));mic310.style.opacity='1'})
+spk310.onclick=async()=>{
+ try{
+ if(sound310.srcObject)await sound310.play()
+ if(!desk310&&native310){
+ if(!nativeAction238('audioRoute',{speaker:!speaker310}))return
+ speaker310=!speaker310
+ }else if(navigator.mediaDevices.selectAudioOutput&&sound310.setSinkId){
+ const out=await navigator.mediaDevices.selectAudioOutput();await sound310.setSinkId(out.deviceId);speaker310=!!out.deviceId
+ }else return alert(lang236('Use device audio output settings.','फ़ोन या कंप्यूटर से ऑडियो आउटपुट चुनें।','डिव्हाइसवर ऑडिओ आउटपुट निवडा.'))
+ spk310.setAttribute('aria-pressed',String(speaker310))
+ }catch(e){if(e.name!=='NotAllowedError')alert('Audio output unavailable')}
+}
+function more310(){
+ const b=box238(lang236('Call options','कॉल विकल्प','कॉल पर्याय'));b.classList.add('callOptions310')
+ choice(b,lang236('Resume audio','आवाज़ फिर चालू करें','आवाज सुरू करा'),()=>sound310.play())
+ choice(b,lang236('Minimize','छोटा करें','लहान करा'),()=>ui(desk310?'call-minimize-btn':'vc-min').click())
+ const upgrade=panel310.querySelector('.upgrade238:not([hidden])')
+ if(voice310&&upgrade)choice(b,lang236('Request video','वीडियो माँगें','व्हिडिओ विनंती'),()=>upgrade.click())
+ choice(b,lang236('Back','वापस','मागे'),()=>{})
+}
+if(!desk310)ui('vc-more').onclick=more310
+else button238(ui('call-more'),'Audio · ऑडियो',more310)
+function ice310(conn,c){
+ if(!conn||!c||conn.signalingState==='closed')return
+ const receive=()=>{
+ if(conn.signalingState==='closed'||conn.remoteDescription){
+ conn.removeEventListener('signalingstatechange',receive)
+ if(conn.remoteDescription&&conn.signalingState!=='closed')conn.addIceCandidate(c).catch(()=>{})
+ }
+ }
+ conn.addEventListener('signalingstatechange',receive);receive()
 }
 </script>
 </body>
