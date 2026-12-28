@@ -313,7 +313,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.8';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat   v2.3.9';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -908,7 +908,7 @@ function showAvatar23(){
       try { const s = await initMedia(voiceOnly); s.getTracks().forEach((tr) => pc.addTrack(tr, s)); } catch (e) { alert("Camera/Mic अनुमति दें: " + e.message);return endCall(false); }
       const callRef = callListener = db.ref(`${CALL_ROOT}/${activeCallRoom}`); if(voiceOnly){if(!incomingOffer)reserve238(pc,localStream,false);upgrade238(pc,localStream,document.getElementById('call-screen'),()=>pinUnlocked&&roomsCache[activeCallRoom]?.meta?.permissions?.video,()=>{for(const id of "flip-cam-btn torch-btn toggle-cam-btn local-video".split(" "))document.getElementById(id)?.classList.remove('ycHide');window.callState236(true,false)},()=>endCall(true))} pc.onicecandidate = (e) => { if (e.candidate) callRef.child("adminCandidates").push(e.candidate.toJSON()); };
       if (incomingOffer) { await pc.setRemoteDescription(new RTCSessionDescription(incomingOffer));if(voiceOnly)reserve238(pc,localStream,true); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await callRef.update({ status:"accepted", answer:{ type:ans.type, sdp:ans.sdp }, updatedAt:Date.now() }); }
-      else { const off = await pc.createOffer(); await pc.setLocalDescription(off); await callRef.set({ status:"ringing", voiceOnly, from:"admin", offer:{ type:off.type, sdp:off.sdp }, updatedAt:Date.now() }); }
+      else { const off = await pc.createOffer(); await pc.setLocalDescription(off); const at=Date.now(),destination=activeCallRoom;await callRef.set({ status:"ringing", voiceOnly, from:"admin", offer:{ type:off.type, sdp:off.sdp }, updatedAt:at });push239(destination,{kind:"call",at}); }
       callRef.on("value", async (s) => { const v = s.val(); if (!v) return; if (v.answer && pc && !pc.currentRemoteDescription) await pc.setRemoteDescription(new RTCSessionDescription(v.answer)).catch(() => {}); if (v.status === "ended" || v.status === "declined") endCall(false); });
       callRef.child("visitorCandidates").on("child_added", async (s) => { const c = s.val(); if (c && pc) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {}); });
     }
@@ -948,6 +948,9 @@ function showAvatar23(){
         if(id.startsWith('visitor_')&&!Object.keys(r.messages||{}).length&&!r.meta?.registeredAt&&!r.meta?.visitorPhone&&!r.meta?.visitorName&&!r.meta?.nickname)delete fresh[id]
        }
        if(firstSnapshot)for(const [id,r] of Object.entries(fresh)){
+         if(pinUnlocked&&id.startsWith('visitor_')&&roomsCache[id])for(const [key,m] of Object.entries(r.messages||{})){
+           if(m.senderRole==='admin'&&!roomsCache[id].messages?.[key]&&Math.abs(Date.now()-m.createdAt)<15000)push239(id,{kind:'message',key})
+         }
          if(pinUnlocked&&r.meta?.visitorUntil===-1&&roomsCache[id]?.meta?.visitorUntil!==-1){
            exit235.textContent=displayName(id,r.meta)+' · साइन आउट किया'
            clearTimeout(exitTimer235);exitTimer235=setTimeout(()=>exit235.textContent='',6000)
@@ -1385,8 +1388,8 @@ const lang24=document.createElement('select')
  lang24.value=prefs.lang
  lang24.onchange=()=>{menu.querySelector('[data-lang="'+lang24.value+'"]').click();page('settings')}
  menu.querySelector('.lang-row').append(lang24)
-const version='2.3.8',update=add('ycUpdate',()=>check(true))
-let apkVersion='2.3.8',lastTouch237=0,loading237=false
+const version='2.3.9',update=add('ycUpdate',()=>check(true))
+let apkVersion='2.3.9',lastTouch237=0,loading237=false
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const apkBtn237=desk?null:add('apk237',()=>{
  const link=document.createElement('a')
@@ -1851,7 +1854,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.8'})
+ await api236('subscribe',{subscription:sub,version:'2.3.9'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2067,7 +2070,7 @@ function contacts238(code='',prefill=''){
  button238(b,'एक नंबर चुनें · Pick one',()=>nativeAction238('pick'))
  }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
  const url=base238+(code?'#join='+code:'')
- const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.8.apk'
+ const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Live · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Live-2.3.9.apk'
  button238(b,'WhatsApp पर भेजें',()=>open238('https://wa.me/'+(f.value.trim()?normalize238(f.value):'')+'?text='+encodeURIComponent(text)))
  button238(b,'शेयर करें · Share / SMS',()=>shareText238(text))
  button238(b,'लिंक कॉपी करें · Copy',async()=>{await navigator.clipboard.writeText(text);alert('Copied')})
@@ -2218,6 +2221,17 @@ async function sync238(){
  }catch(e){console.warn('Sync delayed',e.code)}finally{syncing238=false}
 }
 
+
+async function push239(room,event){
+ if(!roomsCache[room]?.meta?.push239||!pinUnlocked||!auth.currentUser||!/^visitor_[-\w]+$/.test(room))return
+ try{
+  const url='https://script.google.com/macros/s/AKfycbxt7eInyBniD5mn5zndE7ybIJwo4_HvVdpsf7IOeMNSQxLk8XZxFsOgmH-Ni1OIWPZG/exec'
+ const token=await auth.currentUser.getIdToken()
+ const response=await fetch(url,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pushEvent',token,room,...event}),signal:AbortSignal.timeout(35000)})
+ const data=await response.json()
+ if(!data.ok&&!data.reason)console.warn('Live push pending')
+ }catch{console.warn('Live push unavailable')}
+}
 </script>
 </body>
 </html>
