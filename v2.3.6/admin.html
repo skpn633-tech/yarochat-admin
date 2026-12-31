@@ -1484,7 +1484,7 @@ update.textContent='YaroChat '+version+'  ↻'
 window.addEventListener('pageshow',()=>check(false,true))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false,true)})
 setInterval(()=>{if(!document.hidden)check(false)},300000)
-const root='dash236 requestQueue act-info act-select m-profile m-search requestAccess contacts238 ycGroup ycSettings ycMore ycExit'.split(' ')
+const root='screen314 dash236 requestQueue act-info act-select m-profile m-search requestAccess contacts238 ycGroup ycSettings ycMore ycExit'.split(' ')
 window.alertReady238=enabled=>{if(enabled)localStorage.setItem(alertKey24,'yes');else localStorage.removeItem(alertKey24);page('settings')}
 const alertBtn24=add('alerts24',async()=>{
  if(native238){if(alerts24()){clearRing24();window.alertReady238(false)}else nativeAction238('enableAlerts');return}
@@ -2378,6 +2378,90 @@ function ice310(conn,c){
  }
  conn.addEventListener('signalingstatechange',receive);receive()
 }
+</script>
+<!-- Admin display controls. Installed mode retains the existing origin, manifest and Google session. -->
+<style>
+#v-menu #screen314[hidden],.screen314[hidden],.screen314 [hidden]{display:none!important}
+.auth-card .screen314{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:14px 0 -8px;padding-top:10px;border-top:1px solid #dcece5}
+.auth-card .screen314 button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ecf7f3;color:#006151;font-size:14px!important;font-weight:650!important;padding:8px 9px;min-height:44px;line-height:1.3;border-radius:12px;border:0}
+.screen314 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#v-menu #screen314{gap:9px;justify-content:flex-start}
+#help314{max-width:min(350px,92vw);max-height:85dvh;overflow:auto;padding:23px;border-radius:22px;background:white;color:#103f36;margin:auto;border:0;box-shadow:0 12px 40px #002b2340}
+#help314::backdrop{background:#021c19a6}
+#help314 h3{font-size:20px;line-height:1.35;margin:0 0 12px}
+#help314 p{font-size:16px;line-height:1.65;margin:12px 0;text-align:start}
+#help314 button{width:100%;min-height:44px;font-weight:650;border:none;background:#007764;color:white;border-radius:14px;padding:10px;margin-top:8px}
+#help314 button:last-child{color:#075e54;background:#e6f4ee}
+#login-screen.open,#pin-screen.open{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain}
+@media(display-mode:standalone){.screen314{display:none!important}}
+</style>
+<script>
+;(()=>{
+ const installed=matchMedia('(display-mode: standalone)')
+ if(installed.matches||navigator.standalone||window!==window.top)return
+ const mobile=matchMedia('(max-width:900px), (pointer:coarse)').matches||/Android/i.test(navigator.userAgent)
+ if(!mobile)return
+ const doc=document,el=(tag,parent,txt)=>{const item=doc.createElement(tag);if(txt)item.textContent=txt;parent.append(item);return item}
+ const tr=(en,hi,mr)=>({hi,mr,en})[typeof prefs==='object'?prefs.lang:'hi']||en
+ const point=(b,name,label)=>{
+  const path={full:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',exit:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',install:'M13 3H6v18h12v-6M9 18h2m7-16v9m-3-3 3 3 3-3'}[name]
+  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+  el('span',b,label)
+ }
+ let promptEvent=null,completed=false
+ addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();promptEvent=ev;paint()})
+ addEventListener('appinstalled',()=>{completed=true;promptEvent=null;paint();help.close()})
+ const help=el('dialog',doc.body);help.id='help314';help.setAttribute('aria-labelledby','title314')
+ function guide(){
+  help.replaceChildren()
+  el('h3',help,tr('Open without the address bar','ऊपर का लिंक हटाएँ','वरची लिंक काढा')).id='title314'
+  el('p',help,tr('In Chrome, tap ⋮ → Add to Home screen → Install. If the page opened inside another app, choose Open in Chrome first.','Chrome में ⋮ → होम स्क्रीन पर जोड़ें → इंस्टॉल करें चुनें। अगर पेज किसी ऐप में खुला है तो पहले ⋮ → Chrome में खोलें चुनें।','Chrome मध्ये ⋮ → होम स्क्रीनवर जोडा → इंस्टॉल करा निवडा. आधी गरज असल्यास Chrome मध्ये उघडा.'))
+  el('p',help,tr('Open the new YaroChat Admin icon. A plain shortcut may still show the address.','फिर होम स्क्रीन से नया YaroChat Admin आइकन खोलें। केवल शॉर्टकट बनाने पर लिंक दिख सकती है।','नवीन YaroChat Admin चिन्ह वापरा. फक्त शॉर्टकट केल्यास पत्ता दिसू शकतो.'))
+  el('button',help,tr('Close','बंद करें','बंद करा')).onclick=()=>help.close()
+  if(!help.open)help.showModal()
+ }
+ async function install(){
+  const ev=promptEvent
+  if(!ev)return guide()
+  promptEvent=null
+  try{await ev.prompt();await ev.userChoice}catch{guide()}
+ }
+ async function toggle(){
+  try{
+   if(doc.fullscreenElement)return await doc.exitFullscreen()
+   if(doc.fullscreenEnabled&&doc.documentElement.requestFullscreen)return await doc.documentElement.requestFullscreen()
+   guide()
+  }catch{guide()}
+ }
+ const rows=[]
+ for(const card of doc.querySelectorAll('#login-screen .auth-card,#pin-screen .auth-card')){
+  const row=el('div',card);row.className='screen314'
+  const full=el('button',row),save=el('button',row)
+  full.type=save.type='button';full.onclick=toggle;save.onclick=install;rows.push({row,full,save})
+ }
+ const menu=doc.querySelector('#v-menu'),holder=el('div',menu)
+ holder.className='screen314';holder.id='screen314';holder.style.padding='6px'
+ const menuFull=el('button',holder),menuSave=el('button',holder)
+ for(const b of [menuFull,menuSave]){b.type='button';b.className='menu-row';b.style.cssText='display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:44px;width:100%;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:start;padding:8px'}
+ menuFull.onclick=()=>{closePop();toggle()};menuSave.onclick=()=>{closePop();install()}
+ menu.querySelector('#ycSettings')?.before(holder)
+ rows.push({row:holder,full:menuFull,save:menuSave})
+ function paint(){
+  const active=!!doc.fullscreenElement
+  for(const {row,full,save} of rows){
+   full.hidden=!doc.fullscreenEnabled&&!active
+   save.hidden=active||completed
+   row.hidden=installed.matches||full.hidden&&save.hidden
+   point(full,active?'exit':'full',active?tr('Exit full screen','फुल स्क्रीन हटाएँ','पूर्ण स्क्रीन बंद करा'):tr('Full screen','फुल स्क्रीन','पूर्ण स्क्रीन'))
+   point(save,'install',tr('Install app','इंस्टॉल करें','इंस्टॉल करा'))
+  }
+ }
+ doc.addEventListener('fullscreenchange',paint)
+ doc.getElementById('menu-toggle-btn')?.addEventListener('click',paint)
+ doc.getElementById('lang24')?.addEventListener('change',paint)
+ installed.addEventListener?.('change',paint)
+ paint()
+})()
 </script>
 </body>
 </html>
