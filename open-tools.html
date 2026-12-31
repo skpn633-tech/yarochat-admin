@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>YaroChat · Chrome में खोलें</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#123734;font:17px/1.55 system-ui,sans-serif}main,header div{max-width:550px;margin:auto;padding:18px}header{background:#075e54;color:white}header div{font-weight:700;display:flex;align-items:center;justify-content:space-between}header small{font-size:14px;font-weight:500;color:#ccf7ea}
+h1{font-size:25px;margin:0 0 8px}p{margin:4px 0 14px}section{background:white;border-radius:20px;padding:18px;border:1px solid #d7e6e1;margin:18px 0;box-shadow:0 4px 18px #07393108}h2{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.25;margin:0 0 12px}h2 span{background:#daf6ea;color:#005949;border-radius:10px;min-width:32px;text-align:center;line-height:32px;font-size:16px}
+textarea{font:14px/1.5 monospace;resize:none;display:block;overflow-wrap:anywhere;background:#f6f9f9;color:#284743;padding:10px;width:100%;border:1px solid #d6e5df;border-radius:12px;margin:8px 0 12px}
+button,a{font:inherit;font-weight:650;cursor:pointer;min-height:48px;text-decoration:none;border:0;text-align:center;display:flex;align-items:center;justify-content:center;width:100%;padding:11px 6px;margin-top:8px;border-radius:13px;color:#065c4c;background:#e3f3ee}
+.primary{background:#006654;color:white}a.alt{background:white;font-size:15px;text-decoration:underline;text-underline-offset:4px;margin:0}small{font-size:15px}output{display:block;color:#075e54;font-weight:600;margin-top:6px}aside{border-radius:14px;background:#fff2d9;color:#664814;padding:14px}a:focus-visible,button:focus-visible{outline:3px solid #db8900}
+</style>
+</head>
+<body>
+<header><div>YaroChat <small>Admin · Android</small></div></header>
+<main><h1>Chrome में अलग खोलें</h1>
+<p>बटन से Chrome न खुले तो लिंक कॉपी करें। फ़ोन पर Chrome खोलकर नए टैब में पेस्ट करें।</p>
+<div id="list"></div>
+<aside>केवल Google की वेबसाइट पर लॉगिन करें। Firebase में बदलाव से पहले मौजूदा नियम सुरक्षित रखें। <b>Data → Import JSON</b> न चुनें।</aside>
+<p style="margin-top:18px">इस चैट में लौटने के लिए फ़ोन में हाल के ऐप खोलें और ChatGPT चुनें।</p>
+<noscript>ऊपर दाएँ ⋮ दबाकर Open in Chrome चुनें।</noscript>
+</main>
+<script>
+'use strict';
+const targets=[
+ ['Firebase Rules','Realtime Database में Rules खोलें।','https://console.firebase.google.com/project/yarochat-live/database/yarochat-live-default-rtdb/rules'],
+ ['Google Apps Script','अपनी मौजूदा YaroChat OTP परियोजना चुनें।','https://script.google.com/home'],
+ ['Google Cloud Console','प्रोजेक्ट का नाम yarochat-live जाँचें।','https://console.cloud.google.com/home/dashboard?project=yarochat-live']
+];
+function make(parent,tag,txt){const el=document.createElement(tag);if(txt)el.textContent=txt;parent.append(el);return el}
+for(const [i,[title,hint,url]] of targets.entries()){
+ const card=make(document.querySelector('#list'),'section'),head=make(card,'h2')
+ make(head,'span',String(i+1));head.append(title);make(card,'small',hint)
+ const field=make(card,'textarea');field.readOnly=true;field.value=url;field.rows=2;field.setAttribute('aria-label',title+' URL');field.onclick=()=>field.select()
+ const chrome=make(card,'a','Chrome में खोलें  ↗');chrome.className='primary'
+ const android=/Android/i.test(navigator.userAgent)
+ chrome.href=android?'intent://'+url.slice(8)+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end':url
+ if(!android){chrome.target='_blank';chrome.rel='noopener noreferrer';chrome.textContent='ब्राउज़र में खोलें  ↗'}
+ const copy=make(card,'button','लिंक कॉपी करें'),msg=make(card,'output')
+ msg.setAttribute('aria-live','polite')
+ const tab=make(card,'a','नए टैब में खोलें');tab.href=url;tab.target='_blank';tab.rel='noreferrer noopener';tab.className='alt'
+ copy.onclick=async()=>{
+  let ok=false
+  try{await navigator.clipboard.writeText(url);ok=true}catch{field.focus();field.select();field.setSelectionRange(0,url.length);try{ok=document.execCommand('copy')}catch{}}
+  msg.textContent=ok?'✓ कॉपी हो गया। अब Chrome में पेस्ट करें।':'ऊपर का पता दबाकर रखें और Copy चुनें।'
+ }
+ function fit(){field.style.height='auto';field.style.height=(field.scrollHeight+3)+'px'}
+ requestAnimationFrame(fit);window.addEventListener('resize',fit)
+}
+</script>
+</body>
+</html>
