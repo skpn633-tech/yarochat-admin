@@ -1,0 +1,51 @@
+<!doctype html><html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e54">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./admin-192.png">
+<title>YaroChat Admin · इंस्टॉल करें</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:linear-gradient(157deg,#075e54 4%,#008171 31%,#eaf5f0 31.1%);color:#113932;display:grid;place-items:center;font:16px/1.6 system-ui,sans-serif;padding:18px}
+main{border-radius:28px;background:white;width:min(100%,410px);text-align:center;box-shadow:0 20px 46px #0b41351c;padding:28px 21px}img{border-radius:22px;box-shadow:0 5px 18px #0b453b24}h1{font-size:24px;margin:10px 0 4px}p{margin:0 0 16px}button{width:100%;border:none;background:#007764;border-radius:15px;color:#fff;padding:14px;font:700 17px system-ui}button:disabled{opacity:.74}small{color:#476660;font-size:14px;display:block}section{margin:18px 0 14px;padding:14px;border-radius:14px;background:#eaf6f2;text-align:left}section p{margin:5px 0}#notice{font-size:15px;margin:10px 0;font-weight:600;color:#086052}a{display:block;color:#006455;font-weight:700;padding:8px}
+</style>
+</head>
+<body>
+<main>
+<img src="./admin-192.png" alt="" width="80" height="80">
+<h1>YaroChat Admin</h1>
+<p>ऊपर समय, नेटवर्क और बैटरी दिखेंगे। इनबॉक्स में Chrome का पता नहीं दिखेगा।</p>
+<button type="button" id="save">ऐप इंस्टॉल करें</button>
+<div id="notice" role="status"></div>
+<section id="steps"><strong>अगर इंस्टॉल का संदेश न आए</strong>
+<p>Chrome के ऊपर दाएँ <b>⋮</b> दबाएँ। <b>Add to Home screen</b> चुनें और फिर <b>Install</b> दबाएँ।</p>
+<p>इसके बाद होम स्क्रीन से नया <b>YaroChat Admin</b> आइकन खोलें।</p>
+</section>
+<small>सिर्फ़ Create shortcut चुनने पर लिंक दिख सकती है। मौजूदा ऐप और Chrome का डेटा न हटाएँ।</small>
+</main>
+<script>
+(()=>{
+const save=document.getElementById('save'),notice=document.getElementById('notice')
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){location.replace('./admin.html');return}
+let offer,done=false
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./notify-sw.js').catch(()=>{})
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;save.disabled=false;notice.textContent='इंस्टॉल करने के लिए ऊपर का बटन दबाएँ।'})
+function installed(){
+ done=true;save.disabled=true;save.textContent='इंस्टॉल की पुष्टि मिली'
+ notice.textContent='इंस्टॉल पूरा होने पर होम स्क्रीन से नया YaroChat Admin आइकन खोलें।'
+ document.getElementById('steps').hidden=true
+}
+addEventListener('appinstalled',installed)
+save.onclick=async()=>{
+ if(done)return
+ if(!offer){notice.textContent='Chrome के ⋮ मेनू से नीचे दिए चरण पूरे करें।';return}
+ const event=offer;offer=null
+ try{
+  await event.prompt()
+  const choice=await event.userChoice
+  if(!done)notice.textContent=choice.outcome==='accepted'?'इंस्टॉल पूरा होने तक रुकें।':'बाद में Chrome के ⋮ मेनू से इंस्टॉल कर सकते हैं।'
+ }catch{if(!done)notice.textContent='नीचे दिए चरण आज़माएँ।'}
+}
+})()
+</script></body></html>
