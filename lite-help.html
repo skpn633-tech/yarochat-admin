@@ -1,0 +1,96 @@
+<!doctype html><html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e54"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>YaroChat Lite • फ़ोन की जाँच</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f3;color:#173932;font:18px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#075e54;color:white}header>div,main{max-width:550px;margin:auto;padding:16px}header>div{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:750}header svg{width:29px;height:29px}header small{margin-left:auto;color:#d0f6e9;font-size:14px}
+article{padding:20px;background:white;border:1px solid #d8e6de;border-radius:22px;box-shadow:0 5px 18px #16393206}#head{display:flex;align-items:center;gap:12px;color:#086555;font-weight:650;font-size:15px}#bars{display:flex;gap:5px;flex:1}#bars i{background:#deeae5;flex:1;height:6px;border-radius:5px}#bars i.here{background:#0d735f}#bars i.done{background:#57b892}#bars i.issue{background:#d48b28}
+h1{font-size:25px;line-height:1.35;margin:18px 0 12px}ol{padding:0;margin:0;counter-reset:row}li{display:flex;gap:11px;margin:15px 0;align-items:flex-start}li:before{counter-increment:row;content:counter(row);background:#e7f4ee;border-radius:50%;color:#086351;font:bold 15px/28px system-ui;min-width:28px;text-align:center}li span{min-width:0}b{font-weight:680}aside{font-size:16px;background:#f1f7f4;padding:12px;border-radius:12px;color:#34534d}p{margin:10px 0}
+button,a{font:inherit;font-weight:650;color:#075e54;border-radius:14px;cursor:pointer;min-height:48px;text-decoration:none}button{background:white;border:1px solid #ccdcd5;flex:1;padding:9px 6px;font-size:16px}button[aria-pressed=true]{background:#d9f4e7;border-color:#168567}#issue[aria-pressed=true]{background:#fff2db;color:#75420c;border-color:#d99733}
+#actions{display:flex;gap:8px;margin-top:18px}#result{font-size:15px;color:#316155;text-align:center;margin:7px 0}a{display:flex;align-items:center;gap:10px;padding:10px 14px}#next{background:#007563;color:white;justify-content:center;margin-top:10px}details{background:white;border-radius:15px;padding:12px 15px;margin:13px 0}summary{cursor:pointer;font-weight:640;color:#185646;padding:4px 0}nav a{border-top:1px solid #e7efed;border-radius:0;font-size:16px;padding-left:1px}nav a[aria-current]{color:#142f2a;background:#eff6f3}nav a span{margin-left:auto}footer{font-size:15px;color:#455f59;padding:0 5px 24px}#resume{background:#e2eee9;margin:0 0 12px;font-size:16px}a[hidden]{display:none}button:focus-visible,a:focus-visible{outline:3px solid #c18214}
+a:after{content:"";display:inline-block;width:16px;height:16px;flex:none;background:currentColor;clip-path:polygon(20% 0,100% 0,100% 80%,87% 80%,87% 23%,10% 100%,0 90%,77% 13%,20% 13%)} </style></head><body>
+<header><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.8A9 9 0 0 1 8 20L3 21l1.1-5A9 9 0 1 1 21 11.8Z"/><path d="m8 11 3 3 5-5"/></svg> YaroChat Lite <small>फ़ोन की जाँच</small></div></header>
+<main>
+<a id="resume" hidden target="_blank" rel="noopener noreferrer"></a>
+<article>
+<div id="head"><span id="step"></span><div id="bars" aria-hidden="true"></div></div>
+<h1 id="title">फ़ोन की जाँच</h1><noscript>कदम देखने के लिए इस पेज को Chrome में खोलें और JavaScript चालू रखें।</noscript>
+<ol id="list"></ol><aside id="tip"></aside>
+<div id="actions"><button id="done">✓ जाँच हो गई</button><button id="issue">दिक्कत है</button></div>
+<p role="status" id="result"></p>
+<a id="next" target="_blank" rel="noopener noreferrer"></a>
+</article>
+<details><summary id="summary">सभी पेज</summary><nav id="pages"></nav></details>
+<footer><p><b>यहाँ वापस आने के लिए</b> फ़ोन के नीचे चौकोर बटन □ दबाकर Chrome चुनें। अगर बटन नहीं हैं तो नीचे से ऊपर स्वाइप करके थोड़ा रुकें।</p>
+<p id="memo">हर अगला पेज नए टैब में खुलता है। आपकी जगह और लगाए हुए निशान इसी ब्राउज़र में सेव होते हैं। सामान्य Chrome में इस पेज को बुकमार्क कर लें।</p>
+<p>यह गाइड फ़ोन की सेटिंग अपने आप नहीं बदलती।</p></footer>
+</main>
+<script>
+(()=>{
+ const items=[
+ ['बैटरी','बैटरी की सेटिंग देखें',[
+ 'होम स्क्रीन पर <b>YaroChat Lite</b> का आइकन दबाकर रखें। फिर <b>ⓘ App info</b> पर टैप करें।',
+ 'नीचे <b>App battery usage</b> खोलें। <b>Allow background usage</b> दिखे तो चालू रखें।',
+ 'अगर <b>Restricted</b> चुना है तो पहले <b>Optimized</b> चुनें। पहले से चालू है तो आगे बढ़ें।'],
+ 'स्क्रीन लॉक करने पर कॉल देर से आए तो सिर्फ़ Lite के लिए <b>Unrestricted</b> आज़माएँ। इससे बैटरी ज़्यादा खर्च हो सकती है।'],
+ ['सूचनाएँ','कॉल और मैसेज की आवाज़ जाँचें',[
+ '<b>YaroChat Lite</b> का आइकन दबाकर रखें। <b>ⓘ App info → Notifications</b> खोलें।',
+ '<b>Allow notifications</b> चालू रखें। <b>Calls</b> और <b>Messages</b> दिखें तो दोनों पर अलग-अलग टैप करें।',
+ 'आवाज़ के लिए <b>Alerting</b> या <b>Default</b> चुनें। <b>Sound</b> में कोई धुन चुनें।'],
+ 'अगर लॉक स्क्रीन का विकल्प मिले तो सूचनाएँ दिखने दें। निजी संदेश का पूरा टेक्स्ट छिपा सकते हैं। Calls न दिखे तो पेज 4 पर ऐप की सूचनाएँ चालू करें।'],
+ ['मोबाइल डेटा','स्क्रीन बंद होने पर डेटा की जाँच',[
+ 'Lite आइकन दबाकर रखें। <b>ⓘ App info → Mobile data usage</b> खोलें।',
+ '<b>Background data</b> चालू है या नहीं देखें। बंद है तो चालू करें।',
+ 'यदि फ़ोन का <b>Data Saver</b> चालू है और कॉल छूटती है तो Lite में <b>Unrestricted data usage</b> चालू करके जाँचें।'],
+ 'डेटा सेवर बंद है तो आखिरी विकल्प बदलने की ज़रूरत नहीं है। मोबाइल डेटा का शुल्क लग सकता है।'],
+ ['आवाज़ का टेस्ट','Lite से एक टेस्ट सूचना भेजें',[
+ '<b>YaroChat Lite</b> खोलें। ऊपर <b>⋮</b> में <b>Ringtones & alerts</b> या <b>रिंगटोन और सूचनाएँ</b> चुनें। Settings में भी देखें।',
+ 'अगर <b>OFF</b> दिखे तो <b>Enable / reconnect alerts</b> दबाकर सूचनाओं की अनुमति दें।',
+ 'पहले <b>Test this phone</b> दबाएँ। फिर <b>Test server alert</b> दबाएँ। दोनों बार देखें कि सूचना और आवाज़ आई या नहीं।'],
+ 'पहली जाँच फ़ोन की आवाज़ के लिए है। दूसरी जाँच में सर्वर से सूचना आती है। विकल्प न मिलें तो ऊपर दिख रहे Lite के APK वर्ज़न को नोट करें।'],
+ ['लॉक स्क्रीन','अब एक असली कॉल जाँचें',[
+ 'Lite में इंटरनेट चालू रखें और फ़ोन की स्क्रीन लॉक करें। फ़ोन चालू ही रहने दें।',
+ 'किसी परिचित से दूसरे फ़ोन पर अधिकृत खाते से एक मैसेज और फिर एक वॉइस कॉल करवाएँ।',
+ 'देखें कि स्क्रीन खोले बिना मैसेज की आवाज़ और कॉल की घंटी आई या नहीं।'],
+ 'अगर घंटी न आए तो “दिक्कत है” दबाएँ। सहायता के लिए सिर्फ़ पेज नंबर और कौन सी जाँच रुकी, यह बताएँ। PIN, OTP या निजी चैट साझा न करें।']
+ ]
+ const $=s=>document.getElementById(s),key='yc.lite.guide.hi.1.',mem={}
+ let local=true
+ function read(k){try{return localStorage.getItem(key+k)}catch{local=false;return mem[k]}}
+ function save(k,v){mem[k]=v;try{localStorage.setItem(key+k,v)}catch{local=false}}
+ function num(v){return /^[1-5]$/.test(v||'')?Number(v):0}
+ const last=()=>num(read('last'))||1, n=num(new URL(location.href).searchParams.get('p'))||last()
+ function path(i){return '?p='+i}
+ const item=items[n-1]
+ document.title=n+' · '+item[0]+' | YaroChat Lite'
+ $('step').textContent='पेज '+n+' / '+items.length
+ $('title').textContent=item[1]
+ for(const line of item[2]){const li=document.createElement('li');li.innerHTML='<span>'+line+'</span>';$('list').append(li)}
+ $('tip').innerHTML=item[3]
+ function paint(){
+  const states=items.map((a,i)=>read('step'+(i+1))),state=states[n-1]
+  $('bars').replaceChildren();$('pages').replaceChildren()
+  items.forEach(([short],i)=>{
+    const bar=document.createElement('i');bar.className=states[i]==='ok'?'done':states[i]==='issue'?'issue':i+1===n?'here':'';$('bars').append(bar)
+    const a=document.createElement('a');a.href=path(i+1);a.target='_blank';a.rel='noopener noreferrer';if(i+1===n)a.setAttribute('aria-current','page')
+    a.textContent=(i+1)+'. '+short
+    const b=document.createElement('span');b.textContent=states[i]==='ok'?'✓':states[i]==='issue'?'जाँच बाकी':'';a.append(b);$('pages').append(a)
+  })
+  $('done').setAttribute('aria-pressed',state==='ok');$('issue').setAttribute('aria-pressed',state==='issue')
+  const finished=states.filter(x=>x==='ok').length
+  $('summary').textContent='सभी पेज · '+finished+' / 5 पूरे'
+  $('result').textContent=finished===5?'सभी जाँच पूरी हो गईं।':state==='issue'?'इस पेज पर दोबारा जाँच करनी है।':state==='ok'?'यह जाँच पूरी हुई।':''
+  const next=n<5?n+1:states.findIndex(s=>s!=='ok')+1
+  $('next').hidden=!next
+  if(next){$('next').href=path(next);$('next').textContent=(n===5?'बाकी जाँच':'अगला पेज')+' · '+items[next-1][0]+''}
+  const back=last();$('resume').hidden=back===n||!local||finished===5;$('resume').href=path(back);$('resume').textContent='पिछली जगह खोलें · '+back+'. '+items[back-1][0]+''
+  if(!local)$('memo').textContent='इस ब्राउज़र में जगह सेव नहीं हो रही है। पेज नंबर याद रखें और सामान्य Chrome में खोलें।'
+ }
+ function mark(v){const k='step'+n;save(k,read(k)===v?'':v);save('last',n);paint()}
+ $('done').onclick=()=>mark('ok');$('issue').onclick=()=>mark('issue')
+ save('last',n);paint();addEventListener('pageshow',paint);addEventListener('storage',paint)
+})()
+</script></body></html>
