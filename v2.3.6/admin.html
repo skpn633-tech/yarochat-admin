@@ -313,7 +313,7 @@ body #att-scan.ycHide{display:none!important}
 #preview-name{min-width:0}
 
 #reg-gate.restoring .reg-shell{display:none}
-.reg-shell:before,.auth-card:before{content:'YaroChat Admin   v2.3.16';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
+.reg-shell:before,.auth-card:before{content:'YaroChat Admin   v2.3.17';display:block;text-align:right;color:#08735d;font:bold 13px system-ui;margin-bottom:3px}
 body .version23{font-size:12px;flex:none}
 body #v-menu{width:min(222px,66vw)!important;max-height:min(80dvh,calc(100dvh - 85px))!important;padding:5px!important;border-radius:15px!important}
 body #v-menu>button{font-size:16px!important;line-height:1.35!important;padding:9px 11px!important;min-height:43px;overflow-wrap:anywhere}
@@ -541,7 +541,20 @@ body .panel238 p.hint316{font-size:14px;line-height:1.55;margin:10px 0}
 #calls312 .offline316{padding:5px;color:var(--muted313);font-size:13px}
 #calls312 .offline316:empty{display:none}
 @media(max-height:620px){#calls312 .quick313{display:none}}
-</style></head>
+</style><style>
+#calls312 .missedGrid316{margin:16px 0 4px;gap:9px}
+#calls312 .missedGrid316 button{padding:12px 2px;gap:5px;font-size:14px;line-height:1.3;border-radius:16px;color:var(--accent313)}
+#calls312 .missedGrid316 button b{font-size:23px;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#calls312 .missedGrid316 svg{width:18px;height:18px}
+#calls312 .offline316{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#calls312 .row313 small{flex-wrap:wrap;font-size:13px;gap:4px}
+#calls312 .row313 .dial313{color:var(--accent313)}
+#calls312 .quick313{margin:13px 0}
+#calls312 .row313 .identity313{justify-content:flex-start}
+#calls312 .row313 em{font-size:12px;line-height:1.6}
+@media(max-height:510px){#calls312 .missedGrid316 button{padding:5px;min-height:36px;flex-direction:row;font-size:12px}#calls312 .missedGrid316 svg{display:none}#calls312 h3{margin:3px 0}}
+</style>
+</head>
 <body>
   <div id="login-screen" class="auth-screen"><div class="auth-card"><img src="./admin-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">YaroChat Admin</h2><p style="margin:0 0 14px;font-size:13px;color:var(--muted);">yeskpn.in Admin Sign-In</p><button id="google-login-btn" class="btn" type="button" style="width:100%;">Google से लॉगिन करें</button><p id="login-err" style="margin:10px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
   <div id="pin-screen" class="auth-screen"><div class="auth-card"><img src="./admin-192.png?v=2" alt="YaroChat" /><h2 style="margin:0 0 6px;">App PIN Lock</h2><p id="pin-hint" style="margin:0 0 8px;font-size:13px;color:var(--muted);">PIN डालें</p><input id="pin-inp" class="pin-inp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onfocus="this.select()" /><button id="pin-unlock-btn" class="btn" type="button" style="width:100%;">Unlock</button><div style="display:flex;gap:8px;margin-top:8px;"><button id="pin-reset-btn" class="btn-soft" type="button" style="flex:1;">Reset PIN</button><button id="pin-logout-btn" class="btn-soft" type="button" style="flex:1;">Logout</button></div><p id="pin-err" style="margin:8px 0 0;font-size:12px;color:var(--danger);"></p></div></div>
@@ -998,7 +1011,7 @@ function showRequests(){
         box.append(loc,revoke)
       }
       const perm=document.createElement('strong');perm.id='perm235';perm.textContent='ग्राहक की अनुमतियाँ';box.append(perm)
-      const controls={group:"ग्रुप चैट की मंज़ूरी",visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",voice:"ऑडियो कॉल शुरू करना",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चैट ब्लॉक करें"};
+      const controls={group:"ग्रुप चैट की मंज़ूरी",visible:"इस ग्राहक को मैं ऑनलाइन दिखूँ",text:"संदेश",photo:"फ़ोटो और कैमरा",audio:"वॉइस मैसेज",file:"फ़ाइल",location:"स्थान",voice:"ऑडियो कॉल शुरू करना",video:"वीडियो कॉल शुरू करना",links:"yeskpn.in लिंक",banned:"चेतावनी / खाता ब्लॉक"};
       for(const [key,title] of Object.entries(controls)){
         const label=document.createElement("label"),input=document.createElement("input");
         label.textContent=title;label.style.cssText="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #8883";
@@ -1006,7 +1019,7 @@ function showRequests(){
         input.checked=key==="visible"?shareWith.has(id):key==="banned"?!!meta.banned:(meta.permissions?.[key]??(key==="text"));
         input.onchange=async()=>{
           input.disabled=true;
-          try{if(key==="visible"){if(input.checked)shareWith.add(id);else shareWith.delete(id);await publishOne(id);return}const patch={};patch['meta/'+(key==='banned'?key:'permissions/'+key)]=input.checked;notice311(patch,'',key==='banned'?!input.checked:input.checked,key==='banned'?'text':key);await db.ref(DB_ROOT+'/'+id).update(patch)}
+          try{if(key==='banned'){if(!await ban317(id,input.checked))input.checked=!input.checked;return}if(key==="visible"){if(input.checked)shareWith.add(id);else shareWith.delete(id);await publishOne(id);return}const patch={};patch['meta/'+(key==='banned'?key:'permissions/'+key)]=input.checked;notice311(patch,'',key==='banned'?!input.checked:input.checked,key==='banned'?'text':key);await db.ref(DB_ROOT+'/'+id).update(patch)}
           catch(e){input.checked=!input.checked;alert("Save failed / बदलाव सेव नहीं हुआ")}
           finally{input.disabled=false}
         };label.append(input);box.append(label);
@@ -1033,7 +1046,7 @@ function showAvatar23(){
 
     document.getElementById("act-keep").onclick = async () => { if (currentRoom) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ keepPermanent:true, updatedAt:Date.now() }); closePop(); };
     document.getElementById("act-safe").onclick = () => { if (currentRoom && !prefs.hiddenRooms.includes(currentRoom)) { prefs.hiddenRooms.push(currentRoom); savePrefs(); renderRooms(); } closePop(); };
-    document.getElementById("act-ban").onclick = async () => { if (currentRoom && confirm(`${currentRoom} ब्लॉक करें?`)) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ banned:true, updatedAt:Date.now() }); closePop(); };
+    document.getElementById("act-ban").onclick = async () => { if(currentRoom)try{await ban317(currentRoom,true)}catch(e){alert(e.message)} closePop(); };
     document.getElementById("act-wa").onclick = () => { closePop(); const p = (roomsCache[currentRoom]?.meta?.visitorPhone || "").replace(/\D/g,""); window.open(p ? `https://wa.me/91${p}` : "https://web.whatsapp.com", "_blank", "noopener"); };
     document.getElementById("act-rules").onclick = () => { vMenu.classList.remove("open"); document.getElementById("drawer-days").value = String(prefs.days || 7); document.getElementById("autolock-min").value = String(prefs.autoLockMin ?? 5); document.getElementById("sound-toggle").checked = Boolean(prefs.sound); document.getElementById("def-upi").value = prefs.upi || ""; rulesDrawer.classList.add("open"); backdrop.classList.add("open"); };
     document.querySelectorAll("#rules-drawer .rule-card").forEach((btn) => { btn.onclick = () => { const panel = document.getElementById(btn.dataset.panel); if (panel) panel.classList.toggle("open"); }; });
@@ -1044,7 +1057,7 @@ function showAvatar23(){
     tone.onchange=()=>{prefs.tone=tone.value;savePrefs()};
     document.getElementById("sound-toggle").onchange = (e) => { prefs.sound = e.target.checked; if(!prefs.sound)setRingTone(false); savePrefs(); };
     document.getElementById("def-upi").onchange = (e) => { prefs.upi = e.target.value.trim() || "kpndubey43@axl"; savePrefs(); };
-    document.getElementById("unban-room-btn").onclick = async () => { if (currentRoom) await db.ref(`${DB_ROOT}/${currentRoom}/meta`).update({ banned:false, updatedAt:Date.now() }); closePop(); };
+    document.getElementById("unban-room-btn").onclick = async () => { if(currentRoom)try{await ban317(currentRoom,false)}catch(e){alert(e.message)} closePop(); };
     document.getElementById("clear-room-btn").onclick = async () => { const room = currentRoom || "support_general"; if (confirm("Clear room?")) { try { await db.ref(`${DB_ROOT}/${room}/messages`).remove(); } catch (e) { alert("Delete failed: " + e.message); } } closePop(); };
 
     const openQr = () => { closePop(); const upi = prefs.upi || "kpndubey43@axl"; document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(`upi://pay?pa=${upi}&pn=Kamlesh%20Dubey&cu=INR`)}`; document.getElementById("qr-upi-lbl").textContent = upi; qrModal.classList.add("open"); backdrop.classList.add("open"); };
@@ -1120,7 +1133,7 @@ function showAvatar23(){
     function startListeners() {
       if(!historyRef312){historyStart312();if(location.search.includes('calls=1'))queueMicrotask(openHistory312)}
       if(listenersStarted&&latestCalls)renderCalls(latestCalls)
-      if(listenersStarted){sync238();renderRooms();return}; listenersStarted = true;launch238();
+      if(listenersStarted){settle317();sync238();renderRooms();return}; listenersStarted = true;launch238();
 
       db.ref(CALL_ROOT).on('value',renderCalls)
       const inbox313=db.ref(DB_ROOT)
@@ -1129,7 +1142,7 @@ function showAvatar23(){
         window.render313=null
         if(!pinUnlocked||!firstSnapshot)return
         sync238();if(latestCalls)renderCalls(latestCalls);renderRooms();expireTimed()
-        const pending=matches311(roomsCache).filter(({a,b,x,y})=>!(a.r.meta.denied311?.[b.phone]===x.token&&b.r.meta.denied311?.[a.phone]===y.token)&&!Object.values(a.r.meta.links311||{}).some(z=>z.other===b.id)).length
+        settle317();const pending=requests317(roomsCache).length+reports317().length
         if(pending)ui('contacts313').dataset.n=pending;else delete ui('contacts313').dataset.n
         if(historyPanel312?.open)drawHistory312()
         if(!currentRoom)selectRoom(Object.keys(roomsCache).find(id=>!roomsCache[id]?.meta?.archived235||roomsCache[id]?.messages)||"support_general",false)
@@ -1587,7 +1600,7 @@ const lang24=document.createElement('select')
  lang24.value=prefs.lang
  lang24.onchange=()=>{menu.querySelector('[data-lang="'+lang24.value+'"]').click();page('settings')}
  menu.querySelector('.lang-row').append(lang24)
-const version='2.3.16',update=add('ycUpdate',()=>check(true))
+const version='2.3.17',update=add('ycUpdate',()=>check(true))
 let apkVersion='2.3.10',lastTouch237=0,loading237=false
 const valid237=v=>typeof v==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(v)
 const apkBtn237=desk?null:add('apk237',()=>{
@@ -2247,7 +2260,7 @@ async function push236(on){
  const {key}=await api236('pushKey')
  if(!key)throw Error('Push service unavailable')
  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
- await api236('subscribe',{subscription:sub,version:'2.3.16'})
+ await api236('subscribe',{subscription:sub,version:'2.3.17'})
 }
 let alertAt236=0
 document.addEventListener('visibilitychange',()=>{
@@ -2463,7 +2476,7 @@ function contacts238(code='',prefill=''){
  button238(b,'एक नंबर चुनें · Pick one',()=>nativeAction238('pick'))
  }else if(navigator.contacts?.select)button238(b,'संपर्क चुनें · Pick contact',async()=>{const [c]=await navigator.contacts.select(['tel'],{multiple:false});if(c?.tel?.length)f.value=c.tel[0]})
  const url=base238+(code?'#join='+code:'')
- const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Lite · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Lite-2.3.16.apk'
+ const text=(code?'Join my YaroChat group · निमंत्रण कोड '+code:'YaroChat Lite · ईमेल से जुड़ें')+'\n'+url+'\n\nAndroid APK ↓\n'+base238+'YaroChat-Lite-2.3.17.apk'
  button238(b,'WhatsApp पर भेजें',()=>open238('https://wa.me/'+(f.value.trim()?normalize238(f.value):'')+'?text='+encodeURIComponent(text)))
  button238(b,'शेयर करें · Share / SMS',()=>shareText238(text))
  button238(b,'लिंक कॉपी करें · Copy',async()=>{await navigator.clipboard.writeText(text);alert('Copied')})
@@ -2522,7 +2535,7 @@ const codeOK238=k=>typeof k==='string'&&/^[0-9a-f]{16}$/.test(k)
 function notice311(patch,base,allow,scope,peer='',rights){
  const fields={scope,allow,peer:String(peer||'').slice(0,50)}
  if(rights)Object.assign(fields,rights)
- patch[base+'messages/'+db.ref().push().key]={type:'notice311',senderRole:'admin',visitorName:'YaroChat Lite',timed:true,createdAt:firebase.database.ServerValue.TIMESTAMP,notice311:fields,text:(allow?'Approved · ':'Declined · ')+scope+(peer?' · '+peer:'')}
+ patch[base+'messages/'+db.ref().push().key]={type:'notice311',senderRole:'admin',visitorName:'YaroChat Lite',timed:true,createdAt:firebase.database.ServerValue.TIMESTAMP,notice311:fields,text:({ask317:'Chat request · चैट अनुरोध',wait317:'Awaiting acceptance · स्वीकृति बाकी',connected317:'Connected · जुड़ गए',declined317:'Request declined · मना किया'}[scope]||((allow?'Approved · ':'Declined · ')+scope))+(peer?' · '+peer:'')}
 }
 function matches311(cache){
  const out=[],index=new Map()
@@ -2537,53 +2550,244 @@ function matches311(cache){
  }
  return out
 }
+// Number is self-reported. Only an unlocked administrator can decide a ban.
+// Never use a reporter's arbitrary target ID, or treat a report as proof.
+function reports317(){
+ const rows=[]
+ for(const [id,r] of Object.entries(roomsCache))if(/^visitor_[\w-]+$/.test(id))
+  for(const [key,m] of Object.entries(r.messages||{}))if(m?.senderRole==='visitor'&&m.type==='report317'&&!m.reviewed317&&/^91[6-9]\d{9}$/.test(m.number317)&&typeof m.reason317==='string'&&m.reason317.trim())
+   rows.push({id,key,m})
+ return rows
+}
+function email317(m){return String(m.visitorEmail||'').toLowerCase().replaceAll('.',',')}
+function prior317(meta){
+ const w=meta?.warning317
+ return w&&w.phone===meta.visitorPhone&&w.email===meta.visitorEmail&&w.at>(meta.unblocked317||0)?w:null
+}
+function warn317(id,done,report=false){
+ const view=roomsCache[id]?.meta
+ if(!pinUnlocked||!view||view.banned||view.revokedAt)return
+ const b=box238('चेतावनी · '+view.visitorName)
+ button238(b,'‹ वापस',()=>b.close())
+ el238(b,'strong',view.visitorPhone+' · '+view.visitorEmail)
+ el238(b,'p','सही खाता जाँचें। शिकायत करने वाले का नाम और निजी विवरण संदेश में नहीं जाएँगे।')
+ const options=[
+  ['बार-बार अनुरोध','मना करने के बाद दोबारा चैट अनुरोध न भेजें।'],
+  ['अनचाहे संदेश या कॉल','बिना सहमति बार-बार मैसेज या कॉल न करें।'],
+  ['स्पैम या धोखाधड़ी','स्पैम, भ्रामक लिंक या पैसे माँगने वाले संदेश न भेजें।'],
+  ['आपत्तिजनक भाषा','अपमानजनक या धमकी भरे संदेश भेजना बंद करें।'],
+  ['अंतिम चेतावनी','यह अंतिम चेतावनी है। अनचाहे अनुरोध, मैसेज और कॉल तुरंत बंद करें।']
+ ]
+ const choices=el238(b,'select')
+ choices.ariaLabel='चेतावनी का कारण';choices.style.cssText='width:100%;padding:12px;border-radius:12px;font:inherit'
+ options.forEach(([label],i)=>choices.add(new Option(label,String(i))))
+ const preview=el238(b,'p')
+ choices.onchange=()=>{preview.textContent='⚠ YaroChat Admin · '+(report?'आपके खाते के बारे में शिकायत मिली है। ':'')+options[choices.selectedIndex][1]+' ऐसा फिर होने पर आपका खाता पूरे YaroChat में ब्लॉक किया जा सकता है।'}
+ choices.onchange()
+ button238(b,'चेतावनी भेजें',async()=>{
+  if(!pinUnlocked||!confirm('यह चेतावनी '+view.visitorPhone+' पर YaroChat में भेजें?'))return
+  const ref=db.ref(DB_ROOT+'/'+id),m=(await ref.child('meta').once('value')).val()
+  if(!pinUnlocked||!b.open||!m||m.banned||m.revokedAt||m.visitorPhone!==view.visitorPhone||m.visitorEmail!==view.visitorEmail)throw Error('खाता बदल गया। फिर जाँचें।')
+  const key=ref.child('messages').push().key,now=firebase.database.ServerValue.TIMESTAMP
+  await ref.update({['messages/'+key]:{type:'text',senderRole:'admin',visitorName:'YaroChat Admin',text:preview.textContent,timed:true,createdAt:now},
+   'meta/warning317':{key,phone:m.visitorPhone,email:m.visitorEmail,at:now,reason:options[choices.selectedIndex][0],count:(prior317(m)?.count||0)+1}})
+  b.close();alert('चेतावनी भेजी गई।');done?.()
+ })
+}
+function actions317(card,id,reopen,report=false){
+ const meta=roomsCache[id].meta,prior=prior317(meta)
+ if(prior)el238(card,'p','चेतावनी × '+prior.count+' · '+prior.reason+' · '+new Date(prior.at).toLocaleString('hi-IN')).className='wait316'
+ const same=()=>{const m=roomsCache[id]?.meta;if(!m||m.visitorPhone!==meta.visitorPhone||m.visitorEmail!==meta.visitorEmail)throw Error('खाता बदल गया। फिर जाँचें।')}
+ button238(card,prior?'फिर चेतावनी दें':'चेतावनी दें',()=>{same();warn317(id,reopen,report)})
+ if(prior)button238(card,'Block across YaroChat · सभी चैट में ब्लॉक',async()=>{same();if(await ban317(id,true))reopen()})
+}
+
+async function ban317(id,yes){
+ if(!pinUnlocked||!/^visitor_[\w-]+$/.test(id))throw Error('Select a Lite account')
+ const view=roomsCache[id]?.meta
+ if(!view)throw Error('Refresh contacts')
+ if(yes&&!prior317(view)){warn317(id,()=>{closePop()});return false}
+ const phone=view.visitorPhone,email=email317(view)
+ if(!confirm([view.visitorName,phone,view.visitorEmail,yes?'चेतावनी के बाद भी समस्या जारी है? पहचान और सबूत जाँचने के बाद ही पुष्टि करें। इससे खाता, नंबर और ईमेल पूरे YaroChat Lite में ब्लॉक होंगे।':'इस खाते का ब्लॉक हटाएँ?'].join('\n')))return false
+ const [people,sanctions]=await Promise.all([db.ref(DB_ROOT).once('value'),db.ref('blocks317/rooms').once('value')])
+ const cache=people.val()||{},all=sanctions.val()||{},m=cache[id]?.meta
+ if(!pinUnlocked||!m||yes&&!prior317(m)||m.visitorPhone!==phone||email317(m)!==email)throw Error('Account changed. Refresh.')
+ const patch={},key=yes?id:(m.global317||id),record=yes?{phone:/^\+91[6-9]\d{9}$/.test(phone)?phone:'',email:/^[-a-z0-9_,+@]+$/.test(email)?email:'',at:Date.now()}:all[key]
+ if(yes)all[key]=record;else delete all[key]
+ if(record){
+  patch['blocks317/rooms/'+key]=yes?record:null
+  for(const k of ['phone','email'])if(record[k])patch['blocks317/'+k+'/'+record[k]+'/'+key]=yes?true:null
+ }
+ for(const [rid,r] of Object.entries(cache)){
+  const a=r.meta
+  if(!/^visitor_[\w-]+$/.test(rid)||!a||rid!==id&&(!yes&&a.global317!==key||yes&&(a.revokedAt||a.banned&&!a.global317)))continue
+  const found=Object.keys(all).find(k=>k===rid||all[k].phone&&all[k].phone===a.visitorPhone||all[k].email&&all[k].email===email317(a))
+  if(!found&&yes)continue
+  const path=DB_ROOT+'/'+rid+'/meta/'
+  patch[path+'banned']=!!found;patch[path+'global317']=found||null
+  patch[path+'updatedAt']=firebase.database.ServerValue.TIMESTAMP
+  if(found)patch[CALL_ROOT+'/'+rid]=null;else patch[path+'unblocked317']=firebase.database.ServerValue.TIMESTAMP
+ }
+ await db.ref().update(patch)
+ return true
+}
+function moderation317(box,reopen){
+ const reports=reports317()
+ if(reports.length)el238(box,'h3','Reports · रिपोर्ट ('+reports.length+')')
+ for(const {id,key,m} of reports){
+  const card=el238(box,'article');card.className='pair316'
+  el238(card,'strong','⚑ +'+m.number317)
+  el238(card,'p','कारण · '+m.reason317.slice(0,400))
+  el238(card,'small','रिपोर्ट भेजी · '+roomsCache[id].meta?.visitorName+' · '+roomsCache[id].meta?.visitorPhone)
+  const candidates=Object.entries(roomsCache).filter(([uid,r])=>uid!==id&&/^visitor_[\w-]+$/.test(uid)&&r.meta?.visitorPhone==='+'+m.number317&&!r.meta.revokedAt)
+  if(candidates.length!==1)el238(card,'p','पहचान की जाँच करें। एक निश्चित खाता नहीं मिला।')
+  else{
+   const [uid,{meta}]=candidates[0]
+   el238(card,'p',meta.visitorName+' · '+meta.visitorEmail)
+   if(meta.banned)el238(card,'strong','Blocked · ब्लॉक है')
+   else actions317(card,uid,reopen,true)
+  }
+  button238(card,'Mark reviewed · जाँच पूरी',async()=>{if(pinUnlocked&&roomsCache[id]?.messages?.[key]){await db.ref(DB_ROOT+'/'+id+'/messages/'+key+'/reviewed317').set(true);reopen()}})
+ }
+ const users=Object.entries(roomsCache).filter(([id,r])=>/^visitor_[\w-]+$/.test(id)&&r.meta?.registeredAt&&!r.meta?.revokedAt)
+ const tools=el238(box,'details');el238(tools,'summary','चेतावनी और ब्लॉक · खाते और नंबर')
+ const search=field238(tools,'Name or mobile · नाम या नंबर'),list=el238(tools,'div')
+ search.oninput=()=>{
+  list.replaceChildren()
+  const q=search.value.trim().toLowerCase()
+  for(const [id,{meta}] of users){
+   if(q?![meta.visitorPhone,meta.visitorName].join(' ').toLowerCase().includes(q):!meta.banned&&!prior317(meta))continue
+   if(meta.banned)button238(list,'Unblock · ब्लॉक हटाएँ · '+meta.visitorName+' '+meta.visitorPhone,async()=>{if(await ban317(id,false))reopen()})
+   else{
+    const card=el238(list,'article');card.className='pair316'
+    el238(card,'strong',meta.visitorName+' · '+meta.visitorPhone)
+    actions317(card,id,reopen)
+   }
+  }
+ }
+ search.oninput()
+}
+
+function requests317(cache){
+ const index=new Map(),pairs=new Map()
+ for(const [id,r] of Object.entries(cache)){
+  if(!/^visitor_[\w-]+$/.test(id)||!active238(r.meta)||!r.meta.visitorEmail||!/^\+91[6-9]\d{9}$/.test(r.meta.visitorPhone))continue
+  const phone=r.meta.visitorPhone.slice(1)
+  index.set(phone,index.has(phone)?null:{id,r,phone})
+ }
+ for(const a of index.values())if(a)for(const [n,x] of Object.entries(a.r.book311||{})){
+  const b=index.get(n),y=b?.r.book311?.[a.phone]
+  if(!b||b===a||!x.token||!x.name||x.blocked||y?.blocked||a.r.meta.denied311?.[n]===x.token)continue
+  if([a,b].some((u,i)=>Object.values(u.r.meta.links311||{}).some(l=>l.other===(i?a:b).id||l.phone===(i?a:b).phone)))continue
+  const key=[a.phone,n].sort().join('-')
+  const time=Object.values(a.r.messages||{}).filter(m=>m?.senderRole==='visitor'&&m.type==='text'&&typeof m.text==='string'&&m.text.endsWith(' · +'+n)).at(-1)?.createdAt||0
+  const old=pairs.get(key)
+  if(!old||time<old.time||time===old.time&&a.id<old.a.id)pairs.set(key,{a,b,x,y,time})
+ }
+ return [...pairs.values()]
+}
+// The recipient's contact token unlocks the existing Firebase rules. Admin
+// reconciles the two status labels and messages when the inbox is available.
+const settling317=new Set()
+function settle317(){
+ if(!pinUnlocked)return
+ for(const [id,r] of Object.entries(roomsCache))for(const [g,x] of Object.entries(r.meta?.links311||{})){
+  if(!x.accept317||settling317.has(g)||r.meta.banned)continue
+  const peer=roomsCache[x.other],out=peer?.meta?.links311?.[g],c=r.book311?.[x.phone]
+  if(!out?.waiting317||out.other!==id||!c)continue
+  const yes=c.token===x.accept317
+  if(!yes&&c.token!==x.no317)continue
+  const patch={}
+  for(const [room,l] of [[id,x],[x.other,out]]){
+   const base=DB_ROOT+'/'+room+'/',path=base+'meta/links311/'+g
+   if(yes){
+    for(const k of ['waiting317','accept317','no317'])patch[path+'/'+k]=null
+   }else{
+    patch[path]=null
+    const token=roomsCache[room].book311?.[l.phone]?.token
+    if(token)patch[base+'meta/denied311/'+l.phone]=token
+   }
+   notice311(patch,base,yes,yes?'connected317':'declined317',l.peerName)
+  }
+  if(!yes)patch['links311/'+g]=null
+  settling317.add(g)
+  db.ref().update(patch).catch(()=>console.warn('Contact decision pending')).finally(()=>settling317.delete(g))
+ }
+}
 function connect311(box){
- const rows=matches311(roomsCache),seen=new Set()
+ const rows=matches311(roomsCache),seen=new Set(),pending=requests317(roomsCache)
  box.id='pairs316'
- button238(box,'↻ Refresh · फिर जाँचें',()=>{box.close();people238()})
- el238(box,'small','Admin Web 2.3.16')
- const recalc=()=>{const n=matches311(roomsCache).filter(p=>!Object.values(p.a.r.meta.links311||{}).some(l=>l.other===p.b.id)&&!(p.a.r.meta.denied311?.[p.b.phone]===p.x.token&&p.b.r.meta.denied311?.[p.a.phone]===p.y.token)).length
- const tab=ui('contacts313');if(tab){if(n)tab.dataset.n=n;else delete tab.dataset.n}}
- recalc()
+ const reopen=()=>{if(pinUnlocked&&box.open){box.close();people238()}}
+ button238(box,'↻ Refresh · फिर जाँचें',reopen)
+ el238(box,'small','Admin Web 2.3.17');moderation317(box,reopen)
  el238(box,'h3','Direct chats · सीधी चैट')
- el238(box,'p',l313('Check both identities. Phone numbers are self-reported. Both people must save each other in Lite. Duplicate numbers are excluded.','पहले दोनों की पहचान जाँचें। नंबर लोगों ने खुद भरे हैं। दोनों Lite में एक-दूसरे को सेव करें। एक ही नंबर के दो सक्रिय खातों को नहीं जोड़ा जाता।')).className='hint316'
- if(!rows.length)el238(box,'p',l313('No matching requests. In Lite use Contacts → + Contact on both phones. If saving fails, check Firebase rules.','कोई जोड़ी नहीं मिली। दोनों फ़ोन में Lite → संपर्क → + संपर्क से नंबर सेव करें। सेव न हो तो Firebase के नियम जाँचें।')).className='wait316'
- const idx316=new Map()
- for(const r of Object.values(roomsCache))if(active238(r.meta)&&r.meta.visitorPhone)idx316.set(r.meta.visitorPhone,(idx316.get(r.meta.visitorPhone)||0)+1)
- for(const r of Object.values(roomsCache))if(active238(r.meta)&&r.book311&&!rows.some(z=>z.a.r===r||z.b.r===r))el238(box,'small',r.meta.visitorName+(idx316.get(r.meta.visitorPhone)>1?' · Duplicate number / एक नंबर कई खातों में':' · Waiting for match / दूसरे संपर्क की प्रतीक्षा')).className='wait316'
- for(const {a,b,x,y} of rows){
-  if(a.r.meta.denied311?.[b.phone]===x.token&&b.r.meta.denied311?.[a.phone]===y.token)continue
-  if(Object.values(a.r.meta.links311||{}).some(z=>z.other===b.id))continue
-  const card=el238(box,'article')
-  card.className='pair316'
+ el238(box,'p',l313('Verify both identities. Numbers are self-reported. After approval the other person must accept.','दोनों की पहचान जाँचें। नंबर लोगों ने खुद भरे हैं। आपकी मंज़ूरी के बाद दूसरे व्यक्ति की सहमति ज़रूरी है।')).className='hint316'
+ const phones=new Map()
+ for(const r of Object.values(roomsCache))if(active238(r.meta))phones.set(r.meta.visitorPhone,(phones.get(r.meta.visitorPhone)||0)+1)
+ for(const r of Object.values(roomsCache))if(active238(r.meta))for(const [n,c] of Object.entries(r.book311||{})){
+  if(c.blocked||Object.values(r.meta.links311||{}).some(l=>l.phone===n)||r.meta.denied311?.[n]===c.token)continue
+  if(Object.values(roomsCache).some(z=>z.meta?.visitorPhone==='+'+n&&z.meta?.banned))continue
+  if(!phones.has('+'+n)||phones.get('+'+n)>1||phones.get(r.meta.visitorPhone)>1)
+   el238(box,'p',r.meta.visitorName+' → '+c.name+' · +'+n+(!phones.has('+'+n)?' · Waiting for registration / पंजीकरण बाकी':' · Duplicate number / एक नंबर कई खातों में')).className='wait316'
+ }
+ if(!pending.length)el238(box,'p',l313('No new approvals','नई मंज़ूरी बाकी नहीं है।'))
+ for(const {a,b,x,y} of pending){
+  const card=el238(box,'article');card.className='pair316'
   el238(card,'small',l313('Pending approval','मंज़ूरी बाकी है')).className='wait316'
-  el238(card,'strong',a.r.meta.visitorName+' ↔ '+b.r.meta.visitorName)
-  for(const [u,v] of [[a,x],[b,y]])el238(card,'p',u.r.meta.visitorEmail+' · +'+u.phone+' → '+v.name)
+  el238(card,'strong',a.r.meta.visitorName+' → '+b.r.meta.visitorName)
+  for(const u of [a,b])el238(card,'p',u.r.meta.visitorEmail+' · +'+u.phone)
   const controls=rights311(card,{},[a.r,b.r])
-  if([a,b].some(z=>z.r.meta.permissions?.text===false)){el238(card,'p','Text disabled · पहले दोनों के लिए संदेश खोलें।').className='wait316';continue}
-  button238(card,'Approve chat · मंज़ूर करें',async()=>{
-   if(!pinUnlocked||!confirm('I have verified both contacts. Approve this chat?'))return
-   const current=matches311(roomsCache).find(z=>z.a.id===a.id&&z.b.id===b.id&&z.x.token===x.token&&z.y.token===y.token)
-   if(!current||[current.a,current.b].some(z=>z.r.meta.permissions?.text===false)||current.a.r.meta.visitorEmail!==a.r.meta.visitorEmail||current.b.r.meta.visitorEmail!==b.r.meta.visitorEmail||current.a.phone!==a.phone||current.b.phone!==b.phone||Object.values(current.a.r.meta.links311||{}).some(z=>z.other===b.id))throw Error('Contact changed. Reopen contacts.')
-   const id=db.ref('links311').push().key,rights=controls(),patch={}
-   controls.grant(patch,[a.id,b.id])
-   for(const [u,peer] of [[a,b],[b,a]])notice311(patch,DB_ROOT+'/'+u.id+'/',true,'direct',peer.r.meta.visitorName,{...rights,sharing:controls.file()})
-   patch['links311/'+id]={a:a.id,b:b.id,pa:a.phone,pb:b.phone,emaila:a.r.meta.visitorEmail,emailb:b.r.meta.visitorEmail,ta:x.token,tb:y.token,approved:Date.now(),...rights}
-   for(const [self,peer] of [[a,b],[b,a]])patch[DB_ROOT+'/'+self.id+'/meta/links311/'+id]={phone:peer.phone,other:peer.id,peerName:String(peer.r.meta.visitorName||'').slice(0,50),...rights}
-   await db.ref().update(patch);if(pinUnlocked&&box.open){box.close();people238()}
-  }).className='approve316'
-  button238(card,'Decline request',async()=>{
-   if(!pinUnlocked||!confirm('Decline and notify both contacts?'))return
-   const patch={}
-   for(const [u,v,c] of [[a,b,x],[b,a,y]]){patch[u.id+'/meta/denied311/'+v.phone]=c.token;notice311(patch,u.id+'/',false,'direct',c.name)}
-   await db.ref(DB_ROOT).update(patch);card.remove()
-  })
+  async function review(yes){
+   if(!pinUnlocked||!confirm(yes?'Identities verified? Send request for acceptance?':'Decline this request?'))return
+   const cache=(await db.ref(DB_ROOT).once('value')).val()||{}
+   const cur=requests317(cache).find(p=>p.a.id===a.id&&p.b.id===b.id&&p.x.token===x.token&&p.y?.token===y?.token)
+   if(!pinUnlocked||!box.open||!cur||[a,b].some((u,i)=>{const v=i?cur.b:cur.a;return v.phone!==u.phone||v.r.meta.visitorEmail!==u.r.meta.visitorEmail||v.r.meta.visitorName!==u.r.meta.visitorName||yes&&v.r.meta.permissions?.text===false}))throw Error('Contact changed. Refresh contacts.')
+   const patch={},from=DB_ROOT+'/'+a.id+'/',to=DB_ROOT+'/'+b.id+'/'
+   if(!yes){
+    patch[from+'meta/denied311/'+b.phone]=x.token
+    notice311(patch,from,false,'direct',x.name)
+    if(y){patch[to+'meta/denied311/'+a.phone]=y.token;notice311(patch,to,false,'direct',y.name)}
+   }else{
+    const id=db.ref('links311').push().key,rights=controls(),tb=id312()
+    controls.grant(patch,[a.id,b.id])
+    patch['links311/'+id]={a:a.id,b:b.id,pa:a.phone,pb:b.phone,emaila:a.r.meta.visitorEmail,emailb:b.r.meta.visitorEmail,ta:x.token,tb,approved:Date.now(),...rights}
+    for(const [base,peer,mode] of [[from,b,'wait317'],[to,a,'ask317']]){
+     const peerName=String(peer.r.meta.visitorName||'+'+peer.phone).slice(0,50)
+     patch[base+'meta/links311/'+id]={phone:peer.phone,other:peer.id,peerName,...rights,...(mode==='ask317'?{accept317:tb,no317:id312()}:{waiting317:true})}
+     patch[base+'meta/denied311/'+peer.phone]=null
+     notice311(patch,base,true,mode,peerName)
+    }
+   }
+   await db.ref().update(patch);reopen()
+  }
+  if([a,b].some(z=>z.r.meta.permissions?.text===false))el238(card,'p','Text disabled · पहले दोनों के लिए संदेश खोलें।').className='wait316'
+  else button238(card,'Approve chat · मंज़ूर करें',()=>review(true)).className='approve316'
+  button238(card,'Decline request',()=>review(false))
+  actions317(card,a.id,reopen)
  }
  for(const [id,r] of Object.entries(roomsCache))for(const [g,x] of Object.entries(r.meta?.links311||{})){
   if(seen.has(g))continue
   seen.add(g)
   const peer=roomsCache[x.other],card=el238(box,'article')
   card.className='pair316';el238(card,'strong',(r.meta.visitorName||id)+' ↔ '+(peer?.meta?.visitorName||'Unavailable'))
+  if(x.waiting317||x.accept317){
+   el238(card,'p',l313('Waiting for recipient','स्वीकृति बाकी है')).className='wait316'
+   button238(card,'Cancel request · अनुरोध रद्द करें',async()=>{
+    if(!pinUnlocked||!roomsCache[id]?.meta?.links311?.[g]||!confirm('Cancel this request?'))return
+    const patch={['links311/'+g]:null}
+    for(const who of [id,x.other]){
+     const base=DB_ROOT+'/'+who+'/',r=roomsCache[who],l=r?.meta?.links311?.[g]
+     if(!l?.waiting317&&!l?.accept317)throw Error('Refresh contacts')
+     const c=r.book311?.[l.phone]
+     if(l.accept317&&c?.token===l.accept317)throw Error('Already accepted. Refresh contacts')
+     patch[base+'meta/links311/'+g]=null
+     if(c)patch[base+'meta/denied311/'+l.phone]=c.token
+     notice311(patch,base,false,'direct',l.peerName)
+    }
+    await db.ref().update(patch);reopen()
+   })
+   continue
+  }
   const pair=rows.find(z=>[z.a.id,z.b.id].includes(id)&&[z.a.id,z.b.id].includes(x.other))
   const ok316=pair&&peer?.meta?.links311?.[g]?.other===id&&[r,peer].every(t=>t.meta.permissions?.text!==false)
   const status=el238(card,'p',ok316?'✓ Approved · चैट मंज़ूर':'Paused · संपर्क और अनुमति जाँचें')
@@ -2633,7 +2837,7 @@ function connect311(box){
   function valid(){
    const user=roomsCache[id],group=user?.meta?.groups238?.[m.code],link=user?.meta?.links311?.[m.link],dst=roomsCache[link?.other]
    const c=dst?.book311?.[user.meta.visitorPhone.slice(1)]
-   if(!group?.owner||group.closed||!user.meta.permissions?.group||!dst?.meta?.links311?.[m.link]||dst.meta.groups238?.[m.code]||!c?.group||dst.prefs311?.group===false)return
+   if(link?.waiting317||link?.accept317||!group?.owner||group.closed||!user.meta.permissions?.group||!dst?.meta?.links311?.[m.link]||dst.meta.groups238?.[m.code]||!c?.group||dst.prefs311?.group===false)return
    if(matches311(roomsCache).some(p=>[p.a.id,p.b.id].includes(id)&&[p.a.id,p.b.id].includes(link.other)))return {group,dst,link}
   }
   const v=valid();if(!v)continue
@@ -2740,7 +2944,7 @@ async function sync238(){
  for(const {id,r,x} of members){
  const rosterText=JSON.stringify(roster.map(entry=>{
  const other=members.find(u=>u.x.member===entry.key)?.id
- const direct=Object.keys(r.meta.links311||{}).find(code=>r.meta.links311[code].other===other)
+ const direct=Object.keys(r.meta.links311||{}).find(code=>r.meta.links311[code].other===other&&!r.meta.links311[code].waiting317&&!r.meta.links311[code].accept317)
  return direct?{...entry,direct}:entry
  }))
  if(x.roster!==rosterText)patch[id+'/meta/groups238/'+g+'/roster']=rosterText
@@ -2754,6 +2958,7 @@ async function sync238(){
  if(signal)Object.assign(payload,{video312:!!m.video312,kind:m.kind,sdp:m.sdp,sid:String(m.sid||'').slice(0,32)})
  else payload.text=m.text
  for(const dst of members){
+ if(dst.r.book311?.[r.meta.visitorPhone?.slice(1)]?.blocked||r.book311?.[dst.r.meta.visitorPhone?.slice(1)]?.blocked)continue
  if(dst.x.joined>at+5000||signal&&(dst.x.member!==m.target||!dst.r.meta.permissions.voice||dst.id===id))continue
  patch[dst.id+'/inbox238/'+key]=payload
  }
@@ -2880,7 +3085,7 @@ function ice310(conn,c){
 }
 
 ;
-// 2.3.16 — persistent tabs inside the existing chat shell.
+// 2.3.17 — persistent tabs inside the existing chat shell.
 const home313=document.querySelector(isDesk236?'#app':'.wrap')
 const l313=(en,hi,mr,te)=>!isDesk236&&store.lang==='te-IN'&&te?te:lang236(en,hi,mr||hi)
 const glyphs313={
@@ -2946,6 +3151,7 @@ function dial313(r){
 }
 function details313(list){
  const r=list[0],{title,id}=display313(r)
+ list=rows312().filter(v=>display313(v).id===id&&(isDesk236&&r.from!=='admin'&&r.to!=='admin'?v.context===r.context:true))
  const b=box238(title)
  button238(b,l313('Back','वापस','मागे','వెనుకకు'),()=>b.close())
  const key=star313(id),liked=localStorage.getItem(key)
@@ -2953,9 +3159,10 @@ function details313(list){
   if(liked)localStorage.removeItem(key);else localStorage.setItem(key,'1')
   b.close();drawHistory312()
  })
+ const total=el238(b,'p',l313('Total calls','कुल कॉल')+' '+list.length+' · '+word312('missed')+' '+list.filter(v=>v.to===account312()&&stateOf312(v)==='missed').length)
  for(const v of list){
   const card=el238(b,'article');card.className='event313'
-  el238(card,'strong',word312(stateOf312(v))+' · '+(v.video?l313('Video','वीडियो'):l313('Voice','वॉइस')))
+  el238(card,'strong',(v.from===account312()&&stateOf312(v)==='missed'?l313('No answer','उत्तर नहीं मिला'):word312(stateOf312(v)))+' · '+(v.video?l313('Video','वीडियो'):l313('Voice','वॉइस')))
   el238(card,'p',identify312(v.from,v)+'\n→ '+identify312(v.to,v))
   el238(card,'small',new Date(v.start).toLocaleString()+' · '+readable312(v.connected?Math.max(0,Math.floor(((v.end||Date.now())-v.connected)/1000)):0))
  }
@@ -2996,10 +3203,10 @@ function openHistory312(){
  f.onchange=drawHistory312;f.ariaLabel=historyTitle312()
  const q=field238(b,l313('Search name or number','नाम या नंबर खोजें'));q.hidden=true;q.oninput=drawHistory312
  const grid=el238(b,'div');grid.className='missedGrid316'
- for(const [filter,t] of [['missed',word312('missed')],['missAudio',l313('Voice','वॉइस','आवाज','ఆడియో')],['missVideo',l313('Video','वीडियो','व्हिडिओ','వీడియో')]]){
-  if(filter!=='missed')f.add(new Option(word312('missed')+' · '+t,filter))
+ for(const [filter,t] of [['missed',word312('missed')],['audio',l313('Voice','वॉइस','आवाज','ఆడియో')],['video',l313('Video','वीडियो','व्हिडिओ','వీడియో')]]){
+  if(filter!=='missed')f.add(new Option(word312('missed')+' · '+t,filter==='video'?'missVideo':'missAudio'))
   const chip=button238(grid,'',()=>{f.value=f.value===filter?'':filter;q.value='';drawHistory312()})
-  chip.dataset.filter=filter;el238(chip,'b','–');el238(chip,'span',t)
+  chip.dataset.filter=filter;const metric=el238(chip,'b');metric.append(svg313(filter==='audio'?'phone':filter));el238(metric,'span','–');el238(chip,'span',t)
  }
  el238(b,'div').className='offline316'
  const tools=el238(b,'div');tools.className='quick313'
@@ -3022,11 +3229,14 @@ function drawHistory312(){
  const f=b.querySelector('select').value,q=b.querySelector('input').value.trim().toLowerCase(),grouped=[]
  const missed=records.filter(r=>r.to===me&&stateOf312(r)==='missed')
  for(const chip of b.querySelectorAll('.missedGrid316 button')){
-  const k=chip.dataset.filter,n=missed.filter(r=>k==='missed'||(k==='missVideo')===!!r.video).length
-  chip.dataset.has=n?'yes':'no';chip.setAttribute('aria-pressed',f===k)
-  chip.querySelector('b').textContent=logError316?'–':String(n)
+  const k=chip.dataset.filter,n=k==='missed'?missed.length:records.filter(r=>!!r.video===(k==='video')).length
+  chip.dataset.has=k==='missed'&&n?'yes':'no';chip.setAttribute('aria-pressed',f===k)
+  chip.querySelector('b span').textContent=logError316?'–':String(n)
  }
- b.querySelector('.offline316').textContent=logError316?l313('History unavailable. Check Firebase Rules.','हिस्ट्री लोड नहीं हुई। Firebase नियम जाँचें।'):l313('Missed incoming calls in saved history','सेव हिस्ट्री में छूटी हुई इनकमिंग कॉल','नोंदीतील सुटलेले कॉल','మిస్ అయిన ఇన్‌కమింగ్ కాల్‌లు')
+ const totals=b.querySelector('.offline316')
+ totals.replaceChildren()
+ if(logError316)totals.textContent=l313('History unavailable. Check Firebase Rules.','हिस्ट्री लोड नहीं हुई। Firebase नियम जाँचें।')
+ else for(const [label,n] of [[l313('Total','कुल','एकूण','మొత్తం'),records.length],[l313('Outgoing','की गई','केलेले','చేసినవి'),records.filter(r=>r.from===me).length],[l313('Incoming','आईं','आलेले','వచ్చినవి'),records.filter(r=>r.to===me).length]])el238(totals,'span',label+'  '+n)
  for(const r of records){
   const {id,title}=display313(r),state=stateOf312(r),direction=r.from===me?'out':r.to===me?'in':'peer'
   if(['missed','missAudio','missVideo'].includes(f)){
@@ -3053,7 +3263,9 @@ function drawHistory312(){
   const lang=isDesk236?prefs.lang:store.lang
   const day=date.toDateString()===today.toDateString()?l313('Today','आज','आज','ఈ రోజు'):date.toDateString()===yesterday.toDateString()?l313('Yesterday','कल','काल','నిన్న'):date.toLocaleDateString(lang,{month:'short',day:'numeric'})
   meta.append(day+', '+date.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'}))
-  if(state!=='received')el238(info,'em',direction==='out'&&state==='missed'?l313('No answer','उत्तर नहीं मिला','उत्तर नाही','స్పందన లేదు'):word312(state))
+  const duration=r.connected&&r.end>r.connected?' · '+readable312(Math.floor((r.end-r.connected)/1000)):''
+  const way=direction==='peer'?l313('Between contacts','संपर्कों के बीच'):direction==='in'?l313('Incoming','इनकमिंग','आलेला','ఇన్‌కమింగ్'):l313('Outgoing','आउटगोइंग','केलेला','అవుట్‌గోయింగ్')
+  el238(info,'em',state==='received'?way+duration:direction==='out'&&state==='missed'?l313('No answer','उत्तर नहीं मिला','उत्तर नाही','స్పందన లేదు'):word312(state))
   const right=button238(row,'',()=>dial313(r));right.className='dial313';right.append(svg313(r.video?'video':'phone'))
   right.ariaLabel=(direction==='peer'?historyTitle312():r.video?'Video':'Call')+' · '+title
  }
@@ -3090,7 +3302,7 @@ function settings313(){
  if(isDesk236){
   button238(b,l313('Lite updates · All users','Lite अपडेट · सभी लोग'),async()=>{
    if(!pinUnlocked)return
-   const dialog=box238('YaroChat Lite · Web 2.3.16');clear313(dialog)
+   const dialog=box238('YaroChat Lite · Web 2.3.17');clear313(dialog)
    const state=el238(dialog,'p')
    const ref=db.ref('mediaPolicy313/updateNotice316')
    const watch=ref.on('value',s=>{state.textContent=s.val()===false?'Reminders paused · सूचना बंद':'✓ Enabled · अपडेट सूचना चालू';state.className=s.val()===false?'wait316':'ok316'})
